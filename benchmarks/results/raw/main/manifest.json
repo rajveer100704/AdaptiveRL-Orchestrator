@@ -1,0 +1,341 @@
+{
+  "runs": [
+    {
+      "run_id": "20261214T142929Z-8e60db83",
+      "started_utc": "2026-12-14T14:29:29.654260+00:00",
+      "finished_utc": "2026-12-14T14:37:50.360594+00:00",
+      "episodes_run_ok": 720,
+      "episodes_run_error": 0,
+      "episodes_reused": 0,
+      "wall_time_s": 490.5
+    },
+    {
+      "run_id": "20261214T143957Z-9ebcb3ca",
+      "started_utc": "2026-12-14T14:39:57.468521+00:00",
+      "finished_utc": "2026-12-14T14:40:11.564424+00:00",
+      "episodes_run_ok": 0,
+      "episodes_run_error": 0,
+      "episodes_reused": 720,
+      "wall_time_s": 1.1
+    },
+    {
+      "run_id": "20261214T144656Z-5c53182b",
+      "started_utc": "2026-12-14T14:46:56.479545+00:00",
+      "finished_utc": "2026-12-14T14:47:11.180674+00:00",
+      "episodes_run_ok": 0,
+      "episodes_run_error": 0,
+      "episodes_reused": 720,
+      "wall_time_s": 1.3
+    },
+    {
+      "run_id": "20261214T154358Z-0ea2394b",
+      "started_utc": "2026-12-14T15:43:58.970691+00:00",
+      "finished_utc": "2026-12-14T15:46:13.051496+00:00",
+      "episodes_run_ok": 0,
+      "episodes_run_error": 0,
+      "episodes_reused": 720,
+      "wall_time_s": 2.0
+    },
+    {
+      "run_id": "20261216T080621Z-d31ebdf1",
+      "started_utc": "2026-12-16T08:06:21.979129+00:00",
+      "finished_utc": "2026-12-16T08:07:04.308350+00:00",
+      "episodes_run_ok": 0,
+      "episodes_run_error": 0,
+      "episodes_reused": 720,
+      "wall_time_s": 5.3
+    }
+  ],
+  "experiment": "main",
+  "experiment_config": {
+    "name": "main",
+    "description": "PPO vs heuristic routing and capacity control, 4 scenario families x 20 seeds",
+    "scenarios": [
+      "normal_nonstationary",
+      "traffic_burst",
+      "worker_failures",
+      "delayed_provisioning"
+    ],
+    "evaluation_seeds": {
+      "start": 0,
+      "count": 20
+    },
+    "checkpoints": {
+      "routing": "models/ppo_v2.zip",
+      "capacity": "models/ppo_capacity_v1.zip"
+    },
+    "strategies": {
+      "random_static": {
+        "router": "random",
+        "scaler": "static",
+        "groups": [
+          "routing"
+        ]
+      },
+      "round_robin_static": {
+        "router": "round_robin",
+        "scaler": "static",
+        "groups": [
+          "routing"
+        ]
+      },
+      "least_loaded_static": {
+        "router": "least_loaded",
+        "scaler": "static",
+        "groups": [
+          "routing"
+        ]
+      },
+      "cache_aware_static": {
+        "router": "cache_aware",
+        "scaler": "static",
+        "groups": [
+          "routing"
+        ]
+      },
+      "ppo_static": {
+        "router": "ppo",
+        "scaler": "static",
+        "groups": [
+          "routing"
+        ]
+      },
+      "ll_threshold": {
+        "router": "least_loaded",
+        "scaler": "threshold",
+        "groups": [
+          "ablation"
+        ]
+      },
+      "ppo_threshold": {
+        "router": "ppo",
+        "scaler": "threshold",
+        "groups": [
+          "ablation"
+        ]
+      },
+      "ll_ppo_capacity": {
+        "router": "least_loaded",
+        "scaler": "ppo",
+        "groups": [
+          "ablation"
+        ]
+      },
+      "hierarchical_ppo": {
+        "router": "ppo",
+        "scaler": "ppo",
+        "groups": [
+          "ablation"
+        ]
+      }
+    },
+    "comparisons": [
+      [
+        "ppo_static",
+        "least_loaded_static"
+      ],
+      [
+        "ppo_static",
+        "cache_aware_static"
+      ],
+      [
+        "ppo_static",
+        "round_robin_static"
+      ],
+      [
+        "ppo_static",
+        "random_static"
+      ],
+      [
+        "hierarchical_ppo",
+        "ll_threshold"
+      ],
+      [
+        "ppo_threshold",
+        "ll_threshold"
+      ],
+      [
+        "ll_ppo_capacity",
+        "ll_threshold"
+      ],
+      [
+        "hierarchical_ppo",
+        "ppo_threshold"
+      ],
+      [
+        "hierarchical_ppo",
+        "ll_ppo_capacity"
+      ]
+    ],
+    "workers": 6,
+    "save_request_traces": false
+  },
+  "experiment_config_path": "configs/experiments/main.yaml",
+  "code_fingerprint": "72d079644d021a59f000a591371bafa5f674205eda92d958984fd60dc29a6494",
+  "fingerprint_files": [
+    "rl/scenarios.py",
+    "rl/cluster_sim.py",
+    "rl/policies.py",
+    "routing/policy_core.py",
+    "evaluation/metrics.py"
+  ],
+  "git": {
+    "commit": "37aa4bc338b5dae19fcca36c7cf5fbfa5d557438",
+    "branch": "research/reproducible-evaluation",
+    "simulation_code_dirty": true
+  },
+  "environment": {
+    "python": "3.11.0",
+    "implementation": "CPython",
+    "os": "Windows-10-10.0.26100-SP0",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.4.4",
+      "gymnasium": "1.2.3",
+      "stable-baselines3": "2.8.0",
+      "torch": "2.11.0+cpu",
+      "pyyaml": "6.0.4",
+      "matplotlib": "3.10.9",
+      "pandas": "3.0.2"
+    }
+  },
+  "versions": {
+    "sim": "cluster-sim-v1",
+    "trace": "trace-v1",
+    "metrics": "metrics-v1",
+    "record_schema": "episode-record-v1"
+  },
+  "checkpoints": {
+    "capacity": {
+      "path": "models/ppo_capacity_v1.zip",
+      "sha256": "96da3cc6118d320eef934c7717edbcf027c490f5d9cf2509053ca3e232c9eb5e",
+      "sb3_version": "2.8.0",
+      "system_info": "- OS: Windows-11-10.0.26100-SP0 10.0.26100\n- Python: 3.14.3\n- Stable-Baselines3: 2.8.0\n- PyTorch: 2.11.0+cpu\n- GPU Enabled: False\n- Numpy: 2.4.4\n- Cloudpickle: 3.1.2\n- Gymnasium: 1.2.3",
+      "training": {
+        "training_seed": null,
+        "note": "not recorded when this checkpoint was trained"
+      }
+    },
+    "routing": {
+      "path": "models/ppo_v2.zip",
+      "sha256": "472df9cbbcd8bec164aa93c0f13c877252f832dae7ef3b260187bd26682e2fcf",
+      "sb3_version": "2.8.0",
+      "system_info": "- OS: Windows-11-10.0.26100-SP0 10.0.26100\n- Python: 3.14.3\n- Stable-Baselines3: 2.8.0\n- PyTorch: 2.11.0+cpu\n- GPU Enabled: False\n- Numpy: 2.4.4\n- Cloudpickle: 3.1.2\n- Gymnasium: 1.2.3",
+      "training": {
+        "training_seed": null,
+        "note": "not recorded when this checkpoint was trained"
+      }
+    }
+  },
+  "scenarios": {
+    "normal_nonstationary": {
+      "hash": "1bc7ac34bb8381d98c6d5268a9970298567a7d4145f4091e3d9d8984d3a59455",
+      "family": "normal"
+    },
+    "traffic_burst": {
+      "hash": "ea01755adbfdb9db1949afb517bb1335e0ff7b582f0eb0864520cf4908211372",
+      "family": "burst"
+    },
+    "worker_failures": {
+      "hash": "f1acc24f09dbd82aac589342a68890d82ce1171c59a8ad65033076d5f7434b50",
+      "family": "failures"
+    },
+    "delayed_provisioning": {
+      "hash": "eb4a6ae34d95ec0196762ae135d7303338e1473cd7e107895d40486a4d999c7e",
+      "family": "provisioning"
+    }
+  },
+  "evaluation_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "strategies": {
+    "random_static": {
+      "router": "random",
+      "scaler": "static",
+      "groups": [
+        "routing"
+      ]
+    },
+    "round_robin_static": {
+      "router": "round_robin",
+      "scaler": "static",
+      "groups": [
+        "routing"
+      ]
+    },
+    "least_loaded_static": {
+      "router": "least_loaded",
+      "scaler": "static",
+      "groups": [
+        "routing"
+      ]
+    },
+    "cache_aware_static": {
+      "router": "cache_aware",
+      "scaler": "static",
+      "groups": [
+        "routing"
+      ]
+    },
+    "ppo_static": {
+      "router": "ppo",
+      "scaler": "static",
+      "groups": [
+        "routing"
+      ]
+    },
+    "ll_threshold": {
+      "router": "least_loaded",
+      "scaler": "threshold",
+      "groups": [
+        "ablation"
+      ]
+    },
+    "ppo_threshold": {
+      "router": "ppo",
+      "scaler": "threshold",
+      "groups": [
+        "ablation"
+      ]
+    },
+    "ll_ppo_capacity": {
+      "router": "least_loaded",
+      "scaler": "ppo",
+      "groups": [
+        "ablation"
+      ]
+    },
+    "hierarchical_ppo": {
+      "router": "ppo",
+      "scaler": "ppo",
+      "groups": [
+        "ablation"
+      ]
+    }
+  },
+  "expected_episodes": 720,
+  "completed_episodes": 720,
+  "complete": true,
+  "episodes_file": "episodes.jsonl",
+  "episodes_file_sha256": "d4d9e13ead89586e9e96e314e14c2f0e6e2a950465a8644fb5c4f607374d8a11",
+  "episodes_file_records": 720
+}
