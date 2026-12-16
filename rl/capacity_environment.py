@@ -1,10 +1,28 @@
+"""Capacity-control environment (v1 family) used to train ``models/ppo_capacity_v1.zip``.
+
+Observation (15 dims = 5 per pool, pools ordered cpu, gpu, quantized):
+    [active/10, queue/(active*50), has_active, pending/10, queue/1000]
+Action: MultiDiscrete([3, 3, 3]) -> per pool 0=terminate, 1=no-op, 2=spawn.
+
+ENV_VERSION history
+-------------------
+* ``capacity-v1``   original implementation.
+* ``capacity-v1.1`` identical dynamics, spaces and reward. The dynamics were already fully
+                    deterministic (fixed traffic profile, no random draws); this revision
+                    removes the unused global ``random`` import, seeds the action space on
+                    ``reset(seed=...)`` and reports per-step accounting in ``info``.
+"""
+
 import gymnasium as gym
-from gymnasium import spaces
 import numpy as np
-import random
-from collections import deque
+from gymnasium import spaces
+
+ENV_VERSION = "capacity-v1.1"
+
 
 class CapacitySimulationEnv(gym.Env):
+    metadata = {"render_modes": []}
+
     def __init__(self, max_steps=600): # 10 minutes simulation
         super().__init__()
         self.max_steps = max_steps
@@ -30,6 +48,8 @@ class CapacitySimulationEnv(gym.Env):
         
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
+        if seed is not None:
+            self.action_space.seed(seed)
         self.current_step = 0
         
         self.workers = {0: [], 1: [], 2: []} # 0: CPU, 1: GPU, 2: Quantized
@@ -40,8 +60,8 @@ class CapacitySimulationEnv(gym.Env):
         
         self.traffic_rate = 10 # req/sec
         
-        return self._get_obs(), {}
-        
+        return self._get_obs(), {"env_version": ENV_VERSION}
+
     def _get_obs(self):
         obs = []
         for p_idx in [0, 1, 2]:
@@ -68,6 +88,10 @@ class CapacitySimulationEnv(gym.Env):
     def step(self, action):
         self.current_step += 1
         reward = 0.0
+        step_cost = 0.0
+        step_timeouts = 0
+        step_spawns = 0
+        step_terminations = 0
         
         # Traffic variation (simulate a burst halfway)
         if 250 < self.current_step < 350:
@@ -91,10 +115,13 @@ class CapacitySimulationEnv(gym.Env):
                     if can_spawn:
                         self.workers[p_idx].append({"state": "PROVISIONING", "timer": self.provisioning_time, "cooldown": self.cooldown_time})
                         reward -= self.spawn_cost
+                        step_cost += self.spawn_cost
+                        step_spawns += 1
             elif act == 0: # TERMINATE
                 active_workers = [w for w in self.workers[p_idx] if w["state"] == "ACTIVE"]
                 if active_workers:
                     self.workers[p_idx].remove(active_workers[0])
+                    step_terminations += 1
             
             # Update workers
             active_count = 0
@@ -115,6 +142,7 @@ class CapacitySimulationEnv(gym.Env):
                 if w["state"] == "ACTIVE":
                     active_count += 1
                     reward -= self.idle_cost[p_idx] # idle/running cost
+                    step_cost += self.idle_cost[p_idx]
             
             # Process queue
             throughput = active_count * 20 # 20 req/sec per worker
@@ -125,8 +153,15 @@ class CapacitySimulationEnv(gym.Env):
             if self.queues[p_idx] > 500:
                 timeouts = self.queues[p_idx] - 500
                 reward -= (timeouts * self.timeout_penalty)
+                step_timeouts += timeouts
                 self.queues[p_idx] = 500 # drop
                 
         terminated = self.current_step >= self.max_steps
         
-        return self._get_obs(), float(reward), terminated, False, {}
+        info = {
+            "cost": step_cost,
+            "timeouts": step_timeouts,
+            "spawns": step_spawns,
+            "terminations": step_terminations,
+        }
+        return self._get_obs(), float(reward), terminated, False, info

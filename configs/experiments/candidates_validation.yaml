@@ -1,0 +1,45 @@
+# Phase 2 candidate SELECTION on validation seeds (1000-1009), disjoint from the training
+# scenario generator (rl.sim_env.sample_training_scenario) and from the test seeds (0-19)
+# used by configs/experiments/candidates_test.yaml.
+#
+# Pre-registered selection rule (fixed before any candidate was evaluated):
+#   capacity candidates (paired with least-loaded routing): lowest mean objective
+#       J = cost_total + 0.05 * (n_offered - n_success)        (the training reward's cost/loss trade-off)
+#     averaged over the 4 families; ties -> lower mean p95.
+#   routing candidates (paired with the threshold autoscaler): highest mean success_rate over the
+#     4 families; ties (< 0.1 pp) -> lower mean p95.
+# One candidate per kind is promoted to the test experiment; the others are reported too.
+name: candidates_validation
+description: "Phase 2: select retrained candidates on validation seeds"
+scenarios: [normal_nonstationary, traffic_burst, worker_failures, delayed_provisioning]
+evaluation_seeds: {start: 1000, count: 10}
+checkpoints:
+  routing: models/ppo_v2.zip
+  capacity: models/ppo_capacity_v1.zip
+  routing_s11: models/candidates/routing_sim_s11.zip
+  routing_s12: models/candidates/routing_sim_s12.zip
+  routing_s13: models/candidates/routing_sim_s13.zip
+  capacity_s21: models/candidates/capacity_sim_s21.zip
+  capacity_s22: models/candidates/capacity_sim_s22.zip
+  capacity_s23: models/candidates/capacity_sim_s23.zip
+  capacity_v1env_s31: models/candidates/capacity_v1env_s31.zip
+  capacity_v1env_s32: models/candidates/capacity_v1env_s32.zip
+  capacity_v1env_s33: models/candidates/capacity_v1env_s33.zip
+strategies:
+  ll_threshold:          {router: least_loaded, scaler: threshold, groups: [baseline]}
+  ppo_threshold:         {router: ppo, scaler: threshold, groups: [routing]}
+  ppo_threshold_s11:     {router: ppo, scaler: threshold, routing_checkpoint: routing_s11, groups: [routing]}
+  ppo_threshold_s12:     {router: ppo, scaler: threshold, routing_checkpoint: routing_s12, groups: [routing]}
+  ppo_threshold_s13:     {router: ppo, scaler: threshold, routing_checkpoint: routing_s13, groups: [routing]}
+  ll_ppo_capacity:       {router: least_loaded, scaler: ppo, groups: [capacity]}
+  ll_ppocap_s21:         {router: least_loaded, scaler: ppo, capacity_checkpoint: capacity_s21, groups: [capacity]}
+  ll_ppocap_s22:         {router: least_loaded, scaler: ppo, capacity_checkpoint: capacity_s22, groups: [capacity]}
+  ll_ppocap_s23:         {router: least_loaded, scaler: ppo, capacity_checkpoint: capacity_s23, groups: [capacity]}
+  ll_ppocap_v1env_s31:   {router: least_loaded, scaler: ppo, capacity_checkpoint: capacity_v1env_s31, groups: [capacity]}
+  ll_ppocap_v1env_s32:   {router: least_loaded, scaler: ppo, capacity_checkpoint: capacity_v1env_s32, groups: [capacity]}
+  ll_ppocap_v1env_s33:   {router: least_loaded, scaler: ppo, capacity_checkpoint: capacity_v1env_s33, groups: [capacity]}
+comparisons:
+  - [ppo_threshold_s11, ll_threshold]
+  - [ll_ppocap_s21, ll_threshold]
+workers: 6
+save_request_traces: false

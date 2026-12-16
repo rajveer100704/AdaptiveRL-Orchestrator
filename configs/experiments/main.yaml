@@ -1,0 +1,39 @@
+# Main research matrix: PPO vs heuristics on four scenario families.
+#
+#   * routing-only strategies keep the initial topology fixed (static capacity) so that only
+#     the routing rule differs;
+#   * the four ablation strategies cross {least-loaded, PPO} routing with {threshold, PPO}
+#     capacity control; "ll_threshold" is the fully heuristic system and "hierarchical_ppo"
+#     the fully learned one.
+#
+# Policies are frozen checkpoints; nothing is trained here.
+name: main
+description: "PPO vs heuristic routing and capacity control, 4 scenario families x 20 seeds"
+scenarios: [normal_nonstationary, traffic_burst, worker_failures, delayed_provisioning]
+evaluation_seeds: {start: 0, count: 20}
+checkpoints:
+  routing: models/ppo_v2.zip
+  capacity: models/ppo_capacity_v1.zip
+strategies:
+  random_static:       {router: random,       scaler: static,    groups: [routing]}
+  round_robin_static:  {router: round_robin,  scaler: static,    groups: [routing]}
+  least_loaded_static: {router: least_loaded, scaler: static,    groups: [routing]}
+  cache_aware_static:  {router: cache_aware,  scaler: static,    groups: [routing]}
+  ppo_static:          {router: ppo,          scaler: static,    groups: [routing]}
+  ll_threshold:        {router: least_loaded, scaler: threshold, groups: [ablation]}
+  ppo_threshold:       {router: ppo,          scaler: threshold, groups: [ablation]}
+  ll_ppo_capacity:     {router: least_loaded, scaler: ppo,       groups: [ablation]}
+  hierarchical_ppo:    {router: ppo,          scaler: ppo,       groups: [ablation]}
+# Paired comparisons reported with CIs, permutation p-values (Holm-adjusted) and effect sizes.
+comparisons:
+  - [ppo_static, least_loaded_static]
+  - [ppo_static, cache_aware_static]
+  - [ppo_static, round_robin_static]
+  - [ppo_static, random_static]
+  - [hierarchical_ppo, ll_threshold]
+  - [ppo_threshold, ll_threshold]
+  - [ll_ppo_capacity, ll_threshold]
+  - [hierarchical_ppo, ppo_threshold]
+  - [hierarchical_ppo, ll_ppo_capacity]
+workers: 6
+save_request_traces: false

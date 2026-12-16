@@ -1,0 +1,9 @@
+# Reference lifecycle scenario: the original assumptions of rl/capacity_environment.py
+# (30 s provisioning, 15 s warming, 30 s cooldown, burst between t=250 s and t=350 s with
+# 5x traffic). Kept as an unmodified baseline; used for smoke tests and regression gating.
+name: reference_lifecycle
+family: reference
+workload:
+  base_rate: 10.0
+  rate_profile:
+    - {type: burst, start_s: 250, duration_s: 100, multiplier: 5.0}

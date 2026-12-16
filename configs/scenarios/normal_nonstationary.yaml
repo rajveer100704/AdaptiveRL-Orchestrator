@@ -1,0 +1,14 @@
+# Scenario family 1: normal, non-stationary traffic.
+# Diurnal-style sinusoidal load, a gradual ramp, and a mid-episode shift in model popularity
+# towards heavier models. Reference lifecycle (30 s provisioning, 15 s warming). No injected
+# worker failures beyond the base per-request error probability.
+name: normal_nonstationary
+family: normal
+workload:
+  base_rate: 30.0
+  rate_profile:
+    - {type: sinusoid, amplitude: 0.35, period_s: 300, phase_s: 0}
+    - {type: ramp, start_s: 200, end_s: 450, to_multiplier: 1.5}
+  popularity_shifts:
+    - at_s: 300
+      popularity: {model_tiny: 0.25, model_medium: 0.30, model_large: 0.30, default: 0.15}

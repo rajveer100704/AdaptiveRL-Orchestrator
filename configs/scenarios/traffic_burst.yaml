@@ -1,0 +1,12 @@
+# Scenario family 2: sudden traffic bursts.
+# A short spike, a sustained burst, a traffic drop and a train of repeated bursts.
+# Reference lifecycle (30 s provisioning, 15 s warming).
+name: traffic_burst
+family: burst
+workload:
+  base_rate: 25.0
+  rate_profile:
+    - {type: burst, start_s: 120, duration_s: 15, multiplier: 4.0}     # short burst
+    - {type: burst, start_s: 220, duration_s: 90, multiplier: 3.0}     # sustained burst
+    - {type: drop, start_s: 340, duration_s: 40, multiplier: 0.3}      # traffic drop
+    - {type: repeated_burst, start_s: 420, period_s: 45, count: 3, duration_s: 12, multiplier: 3.5}
