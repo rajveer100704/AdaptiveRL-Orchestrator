@@ -1,0 +1,27 @@
+# Phase 2 four-way ablation on FRESH test seeds 2000-2019.
+# Disjoint from: training (randomized rl.sim_env training scenarios, training seeds 11-13, 21-22),
+# validation (1000-1009), Phase 1 main experiment (0-19), regression (3000-3009).
+# Candidates were selected on candidates_validation_partial by the pre-registered rule BEFORE this
+# config was written: routing_sim_s13 and capacity_sim_s22. BOTH FAILED the existing regression
+# guardrails on validation (see aggregated/candidates_validation_partial/selection.json) and are
+# labelled REJECTED; they are evaluated here anyway, with no substitution.
+name: candidates_test_ablation
+description: "Phase 2: 2x2 ablation with selected (rejected) candidates on fresh test seeds"
+scenarios: [normal_nonstationary, traffic_burst, worker_failures, delayed_provisioning]
+evaluation_seeds: {start: 2000, count: 20}
+checkpoints:
+  routing: models/candidates/routing_sim_s13.zip
+  capacity: models/candidates/capacity_sim_s22.zip
+strategies:
+  ll_threshold:      {router: least_loaded, scaler: threshold, groups: [ablation, baseline]}
+  ppo13_threshold:   {router: ppo, scaler: threshold, groups: [ablation]}
+  ll_ppocap22:       {router: least_loaded, scaler: ppo, groups: [ablation]}
+  ppo13_ppocap22:    {router: ppo, scaler: ppo, groups: [ablation]}
+comparisons:
+  - [ppo13_threshold, ll_threshold]
+  - [ll_ppocap22, ll_threshold]
+  - [ppo13_ppocap22, ll_threshold]
+  - [ppo13_ppocap22, ppo13_threshold]
+  - [ppo13_ppocap22, ll_ppocap22]
+workers: 2
+save_request_traces: false

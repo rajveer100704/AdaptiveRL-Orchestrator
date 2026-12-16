@@ -1,0 +1,122 @@
+[
+ {
+  "name": "routing_sim_s11",
+  "sha256": "3f239d5bc9ca63216216d082d9cba5534ed2f9bf3b74e43df321b4905c7a1745",
+  "sha_matches_sidecar": true,
+  "seed": 11,
+  "timesteps": 303104,
+  "n_envs": 8,
+  "wall_s": 259.7,
+  "env": "sim-env-v2.0",
+  "obs": "v2",
+  "pkgs": {
+   "stable-baselines3": "2.8.0",
+   "torch": "2.11.0+cpu",
+   "gymnasium": "1.2.3",
+   "numpy": "2.4.4"
+  },
+  "ep_rew_first": -4209.7,
+  "ep_rew_last": -15942.6,
+  "entropy_first": 1.089,
+  "entropy_last": 0.606,
+  "ev_last": 0.856,
+  "ev_max": 0.991,
+  "kl_last": 0.0023
+ },
+ {
+  "name": "routing_sim_s12",
+  "sha256": "50eb8f949c565e25e14e1d549829484208061c917bdf9fb6cee5e0dc0f66ae26",
+  "sha_matches_sidecar": true,
+  "seed": 12,
+  "timesteps": 303104,
+  "n_envs": 8,
+  "wall_s": 246.8,
+  "env": "sim-env-v2.0",
+  "obs": "v2",
+  "pkgs": {
+   "stable-baselines3": "2.8.0",
+   "torch": "2.11.0+cpu",
+   "gymnasium": "1.2.3",
+   "numpy": "2.4.4"
+  },
+  "ep_rew_first": -4167.9,
+  "ep_rew_last": -16544.1,
+  "entropy_first": 1.088,
+  "entropy_last": 0.571,
+  "ev_last": 0.881,
+  "ev_max": 0.978,
+  "kl_last": 0.0028
+ },
+ {
+  "name": "routing_sim_s13",
+  "sha256": "576bbeb52546914e2875c2a8823805cb57e34f2de9ce99ffd11554a8a1f96aea",
+  "sha_matches_sidecar": true,
+  "seed": 13,
+  "timesteps": 303104,
+  "n_envs": 8,
+  "wall_s": 370.1,
+  "env": "sim-env-v2.0",
+  "obs": "v2",
+  "pkgs": {
+   "stable-baselines3": "2.8.0",
+   "torch": "2.11.0+cpu",
+   "gymnasium": "1.2.3",
+   "numpy": "2.4.4"
+  },
+  "ep_rew_first": -4174.3,
+  "ep_rew_last": -18541.6,
+  "entropy_first": 1.089,
+  "entropy_last": 0.547,
+  "ev_last": 0.935,
+  "ev_max": 0.935,
+  "kl_last": 0.0038
+ },
+ {
+  "name": "capacity_sim_s21",
+  "sha256": "4024f116e0d40646ce705865108309b531c955c2e978a8b5f453539c0c7fa256",
+  "sha_matches_sidecar": true,
+  "seed": 21,
+  "timesteps": 100352,
+  "n_envs": 8,
+  "wall_s": 1170.9,
+  "env": "sim-env-v2.0",
+  "obs": "v2",
+  "pkgs": {
+   "stable-baselines3": "2.8.0",
+   "torch": "2.11.0+cpu",
+   "gymnasium": "1.2.3",
+   "numpy": "2.4.4"
+  },
+  "ep_rew_first": -1016.2,
+  "ep_rew_last": -385.4,
+  "entropy_first": 3.295,
+  "entropy_last": 2.695,
+  "ev_last": 0.0,
+  "ev_max": 0.008,
+  "kl_last": 0.007
+ },
+ {
+  "name": "capacity_sim_s22",
+  "sha256": "0fe84fb3d4ba8a975f6bf72ded8fcead7decc78694c126e0b791ffa730d7e60b",
+  "sha_matches_sidecar": true,
+  "seed": 22,
+  "timesteps": 100352,
+  "n_envs": 8,
+  "wall_s": 970.9,
+  "env": "sim-env-v2.0",
+  "obs": "v2",
+  "pkgs": {
+   "stable-baselines3": "2.8.0",
+   "torch": "2.11.0+cpu",
+   "gymnasium": "1.2.3",
+   "numpy": "2.4.4"
+  },
+  "ep_rew_first": -941.7,
+  "ep_rew_last": -511.6,
+  "entropy_first": 3.295,
+  "entropy_last": 2.95,
+  "ev_last": 0.0,
+  "ev_max": 0.01,
+  "kl_last": 0.0075
+ }
+]

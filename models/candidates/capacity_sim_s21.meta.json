@@ -1,0 +1,49 @@
+{
+  "trained_utc": "2026-12-14T16:48:25.233841+00:00",
+  "checkpoint_sha256": "4024f116e0d40646ce705865108309b531c955c2e978a8b5f453539c0c7fa256",
+  "python": "3.11.0",
+  "os": "Windows-10-10.0.26100-SP0",
+  "packages": {
+    "stable-baselines3": "2.8.0",
+    "torch": "2.11.0+cpu",
+    "gymnasium": "1.2.3",
+    "numpy": "2.4.4"
+  },
+  "training_seed": 21,
+  "vec_env_seeds": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "kind": "capacity",
+  "env_version": "sim-env-v2.0",
+  "obs_version": "v2",
+  "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+  "reward": {
+    "lost_weight": 0.05,
+    "slo_weight": 0.01,
+    "slo_s": 1.0,
+    "decision_interval_s": 5
+  },
+  "total_timesteps": 100352,
+  "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+  "hyperparameters": {
+    "n_steps": 256,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5
+  },
+  "n_envs": 8,
+  "wall_time_s": 1170.9,
+  "progress_csv": "capacity_sim_s21.progress.csv"
+}

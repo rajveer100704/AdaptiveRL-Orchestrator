@@ -1,0 +1,422 @@
+{
+  "rule": "capacity: min mean(cost_total + 0.05*lost), tie -> p95; routing: max mean success_rate (0.1 pp ties) -> p95",
+  "capacity_ranking": [
+    {
+      "strategy": "ll_ppo_capacity",
+      "router": "least_loaded",
+      "scaler": "ppo",
+      "episodes": 40,
+      "objective_J": 168.8335,
+      "success_rate": 0.98948,
+      "latency_p95_s": 0.51701,
+      "cost_total": 156.931
+    },
+    {
+      "strategy": "ll_ppocap_s22",
+      "router": "least_loaded",
+      "scaler": "ppo",
+      "episodes": 40,
+      "objective_J": 176.45875,
+      "success_rate": 0.90376,
+      "latency_p95_s": 3.25455,
+      "cost_total": 70.2
+    },
+    {
+      "strategy": "ll_ppocap_s21",
+      "router": "least_loaded",
+      "scaler": "ppo",
+      "episodes": 40,
+      "objective_J": 218.219,
+      "success_rate": 0.99311,
+      "latency_p95_s": 0.3805,
+      "cost_total": 210.919
+    }
+  ],
+  "routing_ranking": [
+    {
+      "strategy": "ppo_threshold_s13",
+      "router": "ppo",
+      "scaler": "threshold",
+      "episodes": 40,
+      "objective_J": 172.18225,
+      "success_rate": 0.98041,
+      "latency_p95_s": 0.38902,
+      "cost_total": 152.4685
+    },
+    {
+      "strategy": "ppo_threshold_s11",
+      "router": "ppo",
+      "scaler": "threshold",
+      "episodes": 40,
+      "objective_J": 169.016,
+      "success_rate": 0.97903,
+      "latency_p95_s": 0.33471,
+      "cost_total": 148.26475
+    },
+    {
+      "strategy": "ppo_threshold_s12",
+      "router": "ppo",
+      "scaler": "threshold",
+      "episodes": 40,
+      "objective_J": 178.0415,
+      "success_rate": 0.97732,
+      "latency_p95_s": 0.52892,
+      "cost_total": 155.419
+    },
+    {
+      "strategy": "ppo_threshold",
+      "router": "ppo",
+      "scaler": "threshold",
+      "episodes": 40,
+      "objective_J": 232.97275,
+      "success_rate": 0.9364,
+      "latency_p95_s": 1.02234,
+      "cost_total": 158.189
+    }
+  ],
+  "baseline_ll_threshold": [
+    {
+      "strategy": "ll_threshold",
+      "router": "least_loaded",
+      "scaler": "threshold",
+      "episodes": 40,
+      "objective_J": 142.39375,
+      "success_rate": 0.97383,
+      "latency_p95_s": 1.75496,
+      "cost_total": 115.03125
+    }
+  ],
+  "candidates": [
+    "ll_ppocap_s21",
+    "ll_ppocap_s22",
+    "ppo_threshold_s11",
+    "ppo_threshold_s12",
+    "ppo_threshold_s13"
+  ],
+  "selected_capacity": "ll_ppocap_s22",
+  "selected_routing": "ppo_threshold_s13",
+  "guardrails": {
+    "ll_ppocap_s22": {
+      "vs_active": {
+        "reference": "ll_ppo_capacity",
+        "passed_all": false,
+        "per_scenario": {
+          "delayed_provisioning": {
+            "passed": false,
+            "failed": [
+              "p95_latency +525.5% vs limit +10%",
+              "p99_latency +24.8% vs limit +15%",
+              "success_rate -0.0779 vs limit -0.005",
+              "throughput -8.1% vs limit -2%"
+            ]
+          },
+          "normal_nonstationary": {
+            "passed": false,
+            "failed": [
+              "p95_latency +727.4% vs limit +10%",
+              "p99_latency +559.5% vs limit +15%",
+              "success_rate -0.0290 vs limit -0.005",
+              "throughput -3.1% vs limit -2%"
+            ]
+          },
+          "traffic_burst": {
+            "passed": false,
+            "failed": [
+              "p95_latency +531.4% vs limit +10%",
+              "p99_latency +210.3% vs limit +15%",
+              "success_rate -0.1615 vs limit -0.005",
+              "throughput -16.2% vs limit -2%"
+            ]
+          },
+          "worker_failures": {
+            "passed": false,
+            "failed": [
+              "p95_latency +393.6% vs limit +10%",
+              "p99_latency +71.5% vs limit +15%",
+              "success_rate -0.0745 vs limit -0.005",
+              "throughput -7.8% vs limit -2%"
+            ]
+          }
+        }
+      },
+      "vs_ll_threshold": {
+        "reference": "ll_threshold",
+        "passed_all": false,
+        "per_scenario": {
+          "delayed_provisioning": {
+            "passed": false,
+            "failed": [
+              "p95_latency +110.6% vs limit +10%",
+              "p99_latency +24.6% vs limit +15%",
+              "success_rate -0.0796 vs limit -0.005",
+              "throughput -8.1% vs limit -2%"
+            ]
+          },
+          "normal_nonstationary": {
+            "passed": false,
+            "failed": [
+              "p95_latency +172.7% vs limit +10%",
+              "p99_latency +30.1% vs limit +15%",
+              "success_rate -0.0275 vs limit -0.005",
+              "throughput -2.8% vs limit -2%"
+            ]
+          },
+          "traffic_burst": {
+            "passed": false,
+            "failed": [
+              "p95_latency +51.0% vs limit +10%",
+              "p99_latency +32.4% vs limit +15%",
+              "success_rate -0.1287 vs limit -0.005",
+              "throughput -13.4% vs limit -2%"
+            ]
+          },
+          "worker_failures": {
+            "passed": false,
+            "failed": [
+              "p95_latency +56.4% vs limit +10%",
+              "p99_latency +15.8% vs limit +15%",
+              "success_rate -0.0445 vs limit -0.005",
+              "throughput -4.7% vs limit -2%"
+            ]
+          }
+        }
+      }
+    },
+    "ll_ppocap_s21": {
+      "vs_active": {
+        "reference": "ll_ppo_capacity",
+        "passed_all": false,
+        "per_scenario": {
+          "delayed_provisioning": {
+            "passed": false,
+            "failed": [
+              "cost +34.1% vs limit +10%"
+            ]
+          },
+          "normal_nonstationary": {
+            "passed": false,
+            "failed": [
+              "cost +34.4% vs limit +10%"
+            ]
+          },
+          "traffic_burst": {
+            "passed": false,
+            "failed": [
+              "cost +34.4% vs limit +10%"
+            ]
+          },
+          "worker_failures": {
+            "passed": false,
+            "failed": [
+              "cost +34.8% vs limit +10%"
+            ]
+          }
+        }
+      },
+      "vs_ll_threshold": {
+        "reference": "ll_threshold",
+        "passed_all": false,
+        "per_scenario": {
+          "delayed_provisioning": {
+            "passed": false,
+            "failed": [
+              "cost +79.7% vs limit +10%"
+            ]
+          },
+          "normal_nonstationary": {
+            "passed": false,
+            "failed": [
+              "cost +99.9% vs limit +10%"
+            ]
+          },
+          "traffic_burst": {
+            "passed": false,
+            "failed": [
+              "cost +44.8% vs limit +10%"
+            ]
+          },
+          "worker_failures": {
+            "passed": false,
+            "failed": [
+              "cost +130.8% vs limit +10%"
+            ]
+          }
+        }
+      }
+    },
+    "ppo_threshold_s13": {
+      "vs_active": {
+        "reference": "ppo_threshold",
+        "passed_all": false,
+        "per_scenario": {
+          "delayed_provisioning": {
+            "passed": true,
+            "failed": []
+          },
+          "normal_nonstationary": {
+            "passed": true,
+            "failed": []
+          },
+          "traffic_burst": {
+            "passed": false,
+            "failed": [
+              "p95_latency +85.3% vs limit +10%"
+            ]
+          },
+          "worker_failures": {
+            "passed": true,
+            "failed": []
+          }
+        }
+      },
+      "vs_ll_threshold": {
+        "reference": "ll_threshold",
+        "passed_all": false,
+        "per_scenario": {
+          "delayed_provisioning": {
+            "passed": false,
+            "failed": [
+              "cost +24.3% vs limit +10%"
+            ]
+          },
+          "normal_nonstationary": {
+            "passed": false,
+            "failed": [
+              "cost +42.5% vs limit +10%"
+            ]
+          },
+          "traffic_burst": {
+            "passed": false,
+            "failed": [
+              "cost +12.3% vs limit +10%"
+            ]
+          },
+          "worker_failures": {
+            "passed": false,
+            "failed": [
+              "cost +64.3% vs limit +10%"
+            ]
+          }
+        }
+      }
+    },
+    "ppo_threshold_s11": {
+      "vs_active": {
+        "reference": "ppo_threshold",
+        "passed_all": false,
+        "per_scenario": {
+          "delayed_provisioning": {
+            "passed": true,
+            "failed": []
+          },
+          "normal_nonstationary": {
+            "passed": true,
+            "failed": []
+          },
+          "traffic_burst": {
+            "passed": true,
+            "failed": []
+          },
+          "worker_failures": {
+            "passed": false,
+            "failed": [
+              "p95_latency +42.0% vs limit +10%",
+              "p99_latency +39.9% vs limit +15%"
+            ]
+          }
+        }
+      },
+      "vs_ll_threshold": {
+        "reference": "ll_threshold",
+        "passed_all": false,
+        "per_scenario": {
+          "delayed_provisioning": {
+            "passed": false,
+            "failed": [
+              "cost +23.6% vs limit +10%"
+            ]
+          },
+          "normal_nonstationary": {
+            "passed": false,
+            "failed": [
+              "cost +37.6% vs limit +10%"
+            ]
+          },
+          "traffic_burst": {
+            "passed": true,
+            "failed": []
+          },
+          "worker_failures": {
+            "passed": false,
+            "failed": [
+              "success_rate -0.0218 vs limit -0.005",
+              "throughput -2.2% vs limit -2%",
+              "cost +56.6% vs limit +10%"
+            ]
+          }
+        }
+      }
+    },
+    "ppo_threshold_s12": {
+      "vs_active": {
+        "reference": "ppo_threshold",
+        "passed_all": false,
+        "per_scenario": {
+          "delayed_provisioning": {
+            "passed": true,
+            "failed": []
+          },
+          "normal_nonstationary": {
+            "passed": false,
+            "failed": [
+              "cost +11.4% vs limit +10%"
+            ]
+          },
+          "traffic_burst": {
+            "passed": false,
+            "failed": [
+              "p95_latency +215.3% vs limit +10%"
+            ]
+          },
+          "worker_failures": {
+            "passed": false,
+            "failed": [
+              "p99_latency +33.4% vs limit +15%"
+            ]
+          }
+        }
+      },
+      "vs_ll_threshold": {
+        "reference": "ll_threshold",
+        "passed_all": false,
+        "per_scenario": {
+          "delayed_provisioning": {
+            "passed": false,
+            "failed": [
+              "cost +24.4% vs limit +10%"
+            ]
+          },
+          "normal_nonstationary": {
+            "passed": false,
+            "failed": [
+              "cost +47.4% vs limit +10%"
+            ]
+          },
+          "traffic_burst": {
+            "passed": false,
+            "failed": [
+              "cost +12.4% vs limit +10%"
+            ]
+          },
+          "worker_failures": {
+            "passed": false,
+            "failed": [
+              "success_rate -0.0171 vs limit -0.005",
+              "cost +71.2% vs limit +10%"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
