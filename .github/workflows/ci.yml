@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "research/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.11"
+      - name: Install (dev, CPU-only torch)
+        run: uv sync --frozen --python 3.11
+        env:
+          UV_TORCH_BACKEND: cpu
+      - name: Ruff
+        run: uv run ruff check . --output-format=github
+      - name: Mypy (simulation and evaluation packages)
+        run: uv run mypy
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (dev, CPU-only torch)
+        run: uv sync --frozen --python ${{ matrix.python-version }}
+        env:
+          UV_TORCH_BACKEND: cpu
+      - name: Tests with coverage
+        run: uv run pytest -q --cov --cov-report=term --cov-report=xml --cov-report=html --junitxml=junit.xml
+      - name: Smoke experiment (deterministic, 36 episodes)
+        if: matrix.python-version == '3.11'
+        run: uv run python -m evaluation all --config configs/experiments/smoke.yaml --results-root ci-results
+      - name: Upload test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports-py${{ matrix.python-version }}
+          path: |
+            junit.xml
+            coverage.xml
+            htmlcov/
+          if-no-files-found: warn
+      - name: Upload smoke experiment artifacts
+        if: matrix.python-version == '3.11'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-experiment
+          path: ci-results/
+
+  docker-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate compose file
+        run: docker compose -f docker/docker-compose.yml config -q
