@@ -2,7 +2,6 @@ import asyncio
 import random
 import time
 import signal
-import sys
 from datetime import datetime, timezone
 from collections import OrderedDict
 from shared.config import settings
@@ -160,7 +159,7 @@ async def heartbeat_loop():
                 avg_latency_ms=settings.worker_base_latency_ms,
                 loaded_models=model_cache.get_loaded_models()
             )
-            await redis_manager.publish_heartbeat(settings.worker_id, hb.model_dump())
+            await redis_manager.publish_heartbeat(settings.worker_id, hb.model_dump(mode="json"))
         except Exception as e:
             logger.error("heartbeat_failed", error=str(e))
         await asyncio.sleep(settings.worker_heartbeat_interval_s)

@@ -1,8 +1,6 @@
 import asyncio
-import time
 import uuid
 import json
-import random
 from typing import Dict, Any
 
 from shared.schemas import WorkerState, WorkerHeartbeat, WorkerResult, RequestState
@@ -88,7 +86,7 @@ class WorkerInstance:
                     avg_latency_ms=self.base_latency_ms,
                     loaded_models=self.loaded_models
                 )
-                await redis_manager.publish_heartbeat(self.worker_id, hb.model_dump())
+                await redis_manager.publish_heartbeat(self.worker_id, hb.model_dump(mode="json"))
                 await asyncio.sleep(settings.worker_heartbeat_interval_s)
         except asyncio.CancelledError:
             pass
@@ -116,8 +114,10 @@ class WorkerInstance:
         from shared.tracing import get_tracer
         tracer = get_tracer("worker-manager")
         
-        # Extract trace context from payload for span continuity
-        context = propagate.extract(payload)
+        # Extract trace context from payload for span continuity. consume() JSON-decodes every
+        # field, which turns e.g. B3 "x-b3-sampled": "1" into the int 1; propagators expect strings.
+        carrier = {k: str(v) for k, v in payload.items() if isinstance(k, str) and (k.startswith("x-b3-") or k in ("b3", "traceparent", "tracestate"))}
+        context = propagate.extract(carrier)
         with tracer.start_as_current_span("worker.process_task", context=context) as span:
             try:
                 span.set_attribute("worker_id", self.worker_id)
@@ -126,7 +126,7 @@ class WorkerInstance:
                 
                 req_payload = payload.get("payload", {})
                 complexity = req_payload.get("complexity", 0.5)
-                model_name = req_payload.get("model_name", "default")
+                model_name = payload.get("model_name") or req_payload.get("model_name", "default")
                 
                 is_cold_start = False
                 load_time_ms = 0
@@ -183,8 +183,34 @@ class WorkerPoolManager:
                 return w_id
         return None
 
+    async def start_initial_workers(self, spec: str):
+        """Spawn the initial topology, e.g. ``"cpu=1,gpu=1,quantized=1"``."""
+        started = []
+        for part in filter(None, (p.strip() for p in spec.split(","))):
+            pool, _, count = part.partition("=")
+            for _ in range(int(count or 1)):
+                started.append(await self.spawn_worker(pool.strip()))
+        return started
+
+    async def _reap_pending_loop(self, interval_s: float = 10.0):
+        """Periodically DLQ messages stranded in the pending list by dead consumers."""
+        max_age_s = settings.gateway_timeout_ms / 1000.0
+        while True:
+            for pool in ("cpu", "gpu", "quantized"):
+                try:
+                    n = await redis_manager.reap_stale_pending(f"queue_{pool}", f"group_{pool}", "pending-reaper",
+                                                              min_idle_ms=int(max_age_s * 2000), max_age_s=max_age_s)
+                    if n:
+                        logger.warning("reaped_stale_pending", queue=f"queue_{pool}", count=n)
+                except Exception as e:  # stream/group may not exist yet
+                    logger.debug("reaper_skip", queue=f"queue_{pool}", error=str(e))
+            await asyncio.sleep(interval_s)
+
     async def run(self):
         logger.info("worker_pool_manager_started")
+        if settings.initial_pool_workers:
+            await self.start_initial_workers(settings.initial_pool_workers)
+        reaper = asyncio.create_task(self._reap_pending_loop())  # noqa: F841 (runs for the process lifetime)
         # Listen for scaling commands
         while True:
             cmd = await redis_manager.redis.lpop("scaling_commands")

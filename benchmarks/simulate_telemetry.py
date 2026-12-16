@@ -1,3 +1,20 @@
+"""LEGACY - synthetic telemetry generator. DO NOT USE AS EVIDENCE.
+
+This script fabricates per-policy telemetry from hand-written formulas: PPO's warm-hit ratio is
+hard-coded around 0.85 and LeastLoaded's around 0.28, and latency is derived from those values.
+The committed files ``benchmarks/results/ppo_v2_run.json`` and ``least_loaded_v1_run.json`` are
+semantically identical to this script's output (verified 2026-12-14), so they are NOT measurements.
+It is kept only so that the provenance of those historical files can be reproduced.
+
+Reproducible evidence comes from ``python -m evaluation all --config configs/experiments/main.yaml``.
+Running it requires ``--legacy`` and overwrites the historical JSON files.
+"""
+
+import sys as _sys
+
+if __name__ == "__main__" and "--legacy" not in _sys.argv:
+    print(__doc__)
+    raise SystemExit("refusing to run without --legacy (see docstring)")
 import json
 import random
 import numpy as np

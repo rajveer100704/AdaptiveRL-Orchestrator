@@ -1,4 +1,6 @@
 import random
+
+from routing.policy_core import POOL_QUEUES, PoolSnapshot, cache_aware_choice, least_loaded_choice
 from shared.schemas import InferenceRequest, RoutingDecision
 from shared.logging import setup_logging
 from routing.static_router import static_router
@@ -44,8 +46,11 @@ class LeastLoadedRouter:
         depths = {}
         for q in healthy_queues:
             depths[q] = await redis_manager.get_queue_depth(q)
-            
-        target = min(depths, key=depths.get)
+
+        # shared rule (routing/policy_core.py): shallowest backlog, deterministic tie-break
+        ordered = sorted(depths)
+        snaps = [PoolSnapshot(index=i, queue_depth=depths[q]) for i, q in enumerate(ordered)]
+        target = ordered[least_loaded_choice(snaps)]
         
         return RoutingDecision(
             selected_worker=f"worker-{target.split('_')[-1]}",
@@ -72,6 +77,44 @@ class RandomRouter:
             policy_version=self.policy_version
         )
 
+class CacheAwareRouter:
+    """Prefer a healthy pool whose workers already have the requested model loaded.
+
+    Uses the same rule as the simulator (routing/policy_core.cache_aware_choice): warm pools with
+    spare capacity first, otherwise the pool with the least outstanding work per slot.
+    """
+
+    def __init__(self, spill_ratio: float = 1.0):
+        self.policy_version = "cache_aware_v1"
+        self.spill_ratio = spill_ratio
+
+    async def route(self, request: InferenceRequest) -> RoutingDecision:
+        healthy_queues = await static_router.get_healthy_queues()
+        candidates = [q for q in POOL_QUEUES if q in healthy_queues]
+        if not candidates:
+            return RoutingDecision(selected_worker="fallback-worker", routing_reason="No healthy queues",
+                                   queue_name="queue_cpu", policy_version=self.policy_version)
+        heartbeats = await redis_manager.get_worker_heartbeats()
+        model = request.model_name or "default"
+        snaps = []
+        for q in candidates:
+            pool = q.split("_", 1)[1]
+            hbs = [hb for wid, hb in heartbeats.items() if wid.startswith(f"worker-{pool}-")]
+            busy = sum(int(hb.get("active_requests", 0)) for hb in hbs)
+            slots = sum(int(hb.get("max_concurrency", 0)) for hb in hbs)
+            warm = any(model in (hb.get("loaded_models") or []) for hb in hbs)
+            depth = await redis_manager.get_queue_depth(q)
+            snaps.append(PoolSnapshot(index=POOL_QUEUES.index(q), queue_depth=depth, busy=busy, slots=slots, warm=warm))
+        target = POOL_QUEUES[cache_aware_choice(snaps, self.spill_ratio)]
+        return RoutingDecision(
+            selected_worker=f"worker-{target.split('_')[-1]}",
+            routing_reason="Cache Aware",
+            queue_name=target,
+            policy_version=self.policy_version,
+        )
+
+
 round_robin_router = RoundRobinRouter()
+cache_aware_router = CacheAwareRouter()
 least_loaded_router = LeastLoadedRouter()
 random_router = RandomRouter()

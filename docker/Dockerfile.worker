@@ -1,16 +1,30 @@
 FROM python:3.11-slim
 
 WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/app
 
-RUN pip install uv
+RUN pip install --no-cache-dir "uv==0.13.7"
 
+# Install the exact versions pinned in uv.lock (runtime group only), with CPU-only PyTorch.
+# Slow or flaky networks: generous timeout, few parallel downloads, and a BuildKit cache mount so
+# wheels downloaded by a failed attempt are reused by the next one.
+ENV UV_HTTP_TIMEOUT=300 UV_CONCURRENT_DOWNLOADS=4 UV_LINK_MODE=copy
 COPY pyproject.toml uv.lock ./
-RUN uv pip install --system -r pyproject.toml
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv export --frozen --no-dev --no-hashes --no-emit-project -o /tmp/requirements.txt \
+    && uv pip install --system --torch-backend cpu -r /tmp/requirements.txt \
+    && rm /tmp/requirements.txt
 
-COPY workers/ ./workers/
-COPY queue/ ./queue/
+COPY broker/ ./broker/
+COPY gateway/ ./gateway/
+COPY routing/ ./routing/
+COPY rl/ ./rl/
+COPY scaling/ ./scaling/
 COPY shared/ ./shared/
+COPY workers/ ./workers/
+COPY models/ ./models/
 
-ENV PYTHONPATH=/app
+RUN useradd --create-home --uid 10001 app
+USER app
 
-CMD ["python", "workers/worker.py"]
+CMD ["python", "workers/worker_pool_manager.py"]

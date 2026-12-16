@@ -1,7 +1,6 @@
 import os
 import time
 import random
-import asyncio
 import threading
 from stable_baselines3 import PPO
 from shared.schemas import InferenceRequest, RoutingDecision
@@ -18,7 +17,9 @@ class RLRouter:
         self.model_path = model_path
         self.model = None
         self.last_mtime = 0
-        self.epsilon = 0.10 # 10% controlled exploration
+        from shared.config import settings
+
+        self.epsilon = settings.rl_router_epsilon  # controlled exploration (default 10%)
         
         self._load_model_if_updated()
         
@@ -35,7 +36,7 @@ class RLRouter:
         mtime = os.path.getmtime(self.model_path)
         if mtime > self.last_mtime:
             try:
-                new_model = PPO.load(self.model_path)
+                new_model = PPO.load(self.model_path, device="cpu")
                 self.model = new_model
                 self.last_mtime = mtime
                 logger.info("rl_model_reloaded", path=self.model_path, mtime=mtime)

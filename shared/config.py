@@ -1,5 +1,4 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from typing import Optional
 
 class Settings(BaseSettings):
     postgres_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/orchestrator"
@@ -35,6 +34,11 @@ class Settings(BaseSettings):
     cooldown_window_s: int = 30
     max_spawn_rate: int = 2
     spawn_cost_dollars: float = 1.0
+    # Initial topology started by workers/worker_pool_manager.py, e.g. "cpu=1,gpu=1,quantized=1".
+    # Empty keeps the previous behaviour (no workers until the autoscaler spawns some).
+    initial_pool_workers: str = ""
+    # Controlled exploration of routing/rl_router.py (0 disables exploration).
+    rl_router_epsilon: float = 0.10
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 

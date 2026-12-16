@@ -1,5 +1,4 @@
 import pytest
-import asyncio
 from unittest.mock import AsyncMock
 from routing.baselines import LeastLoadedRouter, RandomRouter
 from shared.schemas import InferenceRequest
