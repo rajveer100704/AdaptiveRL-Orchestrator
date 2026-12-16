@@ -11,9 +11,10 @@
 > **Phase 2 (retrained candidates) is in [section 8](#8-phase-2-retrained-candidates).** Sections 1-7
 > describe the original pretrained checkpoints and are unchanged.
 >
-> **Runtime versions.** Every result in this report was produced with torch 2.11.0+cpu. `uv.lock` now
-> pins torch 2.13.0 (security update), but torch 2.13 runtime compatibility and loading of any
-> checkpoint under it were **not tested**; see [section 8.7](#87-dependency-runtime-torch-213-not-tested)
+> **Runtime versions.** Every result in this report was produced with torch 2.11.0+cpu, and none was
+> re-run under torch 2.13. `uv.lock` now pins torch 2.13.0 (security update). A compatibility check under
+> torch 2.13 **on Windows only** passed (test suite, checkpoint loading, prediction equality with
+> torch 2.11); Linux CI has not run. See [section 8.7](#87-dependency-runtime-torch-213-compatibility-check)
 > and [docs/security.md](docs/security.md).
 >
 > The previous version of this file reported results (42 % p95 reduction, 89 % vs 34 % warm-hit
@@ -425,13 +426,29 @@ phase. `benchmarks/live_validation.py` (gateway, worker registration and heartbe
 requests, burst, worker-manager stop/restart with queue draining and DLQ, Prometheus, Grafana,
 Jaeger trace continuity) is ready but **has never been run**.
 
-### 8.7 Dependency runtime: torch 2.13 **not tested**
+### 8.7 Dependency runtime: torch 2.13 compatibility check
 
 All training, validation, test, ablation and regression runs in sections 1-8 used the local
-environment with torch 2.11.0+cpu, SB3 2.8.0 and setuptools 81.0.0. To address security advisories
-(torch PYSEC-2025-194 and two setuptools advisories) `uv.lock` was updated to torch 2.13.0 and
-setuptools 84.2.1. This is a **lock-file change only**: nothing was installed, no test or
-experiment ran under torch 2.13, and neither the original checkpoints nor the Phase 2 candidates
-have been loaded with it. Whether the results reproduce under torch 2.13 is therefore unknown.
-Details, advisory identifiers and the commands to verify it are in
+environment with torch 2.11.0+cpu, SB3 2.8.0 and setuptools 81.0.0. **Every number in this report
+comes from torch 2.11; none of these experiments was re-run under torch 2.13.** To address security
+advisories (torch PYSEC-2025-194 and two setuptools advisories) `uv.lock` was updated to torch 2.13.0
+and setuptools 84.2.1.
+
+A compatibility check of that lock was run on 2026-12-16 in a separate, temporary environment
+installed from `uv.lock` with `uv sync --frozen` (Windows, Python 3.11.0, torch 2.13.0+cpu, setuptools 84.2.1, SB3 2.8.0, gymnasium 1.2.3, NumPy 2.4.4):
+
+* Test suite: 145 passed, 0 skipped, 0 failed. Ruff passed; mypy passed (15 files); `uv lock --check`
+  passed.
+* Checkpoints: all eight archives loaded with SB3 2.8.0 under torch 2.13. The seven with a matching
+  environment (`ppo_v2`, `ppo_capacity_v1`, the five Phase 2 candidates) each made 300 deterministic
+  predictions in that environment. Observation and action spaces matched the environment, every
+  action was valid and every probability finite. Actions were identical to torch 2.11 on the same
+  observations and to the NumPy re-implementation; action probabilities differed from torch 2.11 by
+  at most 2.4e-07 (float32 rounding). `ppo_v1` has no matching environment: it deserializes and gives
+  the same outputs under both versions on random in-space observations, which does not validate it as
+  a policy. No checkpoint was modified or re-saved.
+
+Not covered: Linux (the CI runs Ubuntu and has not run yet), re-running any experiment, training under
+torch 2.13, and the Docker/live stack. The torch 2.13 check supports using the upgraded lock; it does not
+reproduce the results above. Details, advisory identifiers and commands:
 [docs/security.md](docs/security.md).

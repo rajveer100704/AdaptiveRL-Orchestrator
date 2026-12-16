@@ -227,9 +227,12 @@ Summary; the authoritative list is [docs/implementation_status.md](docs/implemen
   and `benchmarks/live_validation.py` (never run), GitHub Actions workflows (never executed), live
   PPO autoscaler (its observation now matches the training environment in code and in a unit test;
   not verified against running services).
-* **Dependency lock:** `uv.lock` pins torch 2.13.0 and setuptools 84.2.1 for security advisories;
-  all results were produced with torch 2.11.0+cpu and **torch 2.13 runtime compatibility and checkpoint
-  loading are untested** ([docs/security.md](docs/security.md)).
+* **Dependency lock:** `uv.lock` pins torch 2.13.0 and setuptools 84.2.1 for security advisories. All
+  results were produced with torch 2.11.0+cpu and were **not** re-run under torch 2.13. A compatibility
+  check on **Windows only** passed under torch 2.13.0+cpu: 145 tests, Ruff, mypy, and loading of all
+  eight checkpoints, with actions identical to torch 2.11 for the seven that have a matching
+  environment. Linux CI has not run, and nothing was retrained
+  ([docs/security.md](docs/security.md)).
 * **Partially implemented:** distributed tracing (worker span continuation is implemented in code
   but has never been observed in a live run), worker
   metrics (not exported), live failure injection (manual only), hierarchical co-training (the

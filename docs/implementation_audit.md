@@ -10,7 +10,13 @@ listed in [implementation_status.md](implementation_status.md).
 > and **both selected candidates were rejected** (the capacity critics did not converge; the
 > original-environment capacity control was not completed); the capacity feature skew in section 5
 > was corrected in code and unit-tested, but not verified against running services; Docker
-> integration was not validated; and torch 2.13, now pinned in `uv.lock`, is untested at runtime.
+> integration was not validated. torch 2.13.0+cpu, now pinned in `uv.lock`, was checked on Windows
+> with Python 3.11.0: 145 tests passed (0 failed, 0 skipped); all eight checkpoint archives loaded; the
+> seven with a matching environment gave actions identical to torch 2.11 over 300 deterministic
+> predictions each, with only float32-level probability differences; the orphan `ppo_v1` was only
+> deserialized, so its policy compatibility is not established. Linux CI, training and experiment
+> reproduction under torch 2.13, and Docker/live integration remain unverified; all benchmark and
+> research results are torch 2.11 results.
 > Details: [../benchmark_report.md](../benchmark_report.md) section 8 and [security.md](security.md).
 
 ## 1. Inventory

@@ -122,9 +122,11 @@ terms; use the mean difference and its CI for magnitude.
   31-33) were not completed, so "training budget or environment" is unanswered. The routing
   candidate trades cost for tail latency. No result demonstrates hierarchical PPO control.
   Results: [../benchmark_report.md](../benchmark_report.md), section 8.
-* All runs used torch 2.11.0+cpu. `uv.lock` now pins torch 2.13.0; torch 2.13 runtime compatibility
-  and checkpoint loading are untested ([security.md](security.md)). No experiment ran on the
-  Docker stack, which was not validated.
+* All runs used torch 2.11.0+cpu, and no experiment was re-run under torch 2.13. `uv.lock` now pins
+  torch 2.13.0. A compatibility check on Windows only (test suite; checkpoint loading; actions
+  identical to torch 2.11 over 300 deterministic predictions per checkpoint with a matching
+  environment) passed; Linux CI has not run ([security.md](security.md)). The results are therefore
+  torch 2.11 results. No experiment ran on the Docker stack, which was not validated.
 
 ## 9. Reproduction
 

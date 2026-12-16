@@ -136,6 +136,8 @@ retrained routing policy (s13) reacts to congestion and cuts p95 latency in ever
 11-46 % more and fails the regression guardrails; the selected capacity candidate (s22) never scales
 (a static 1/1/1 topology) and the other (s21) over-provisions. Both selected candidates are rejected.
 
-All Phase 2 evidence is simulated and was produced with torch 2.11.0+cpu. Docker integration was not
-validated, and torch 2.13 (now pinned in `uv.lock`) is untested at runtime, including loading these
-checkpoints ([security.md](security.md)).
+All Phase 2 evidence is simulated and was produced with torch 2.11.0+cpu; none of it was re-run
+under torch 2.13 (now pinned in `uv.lock`). A Windows-only check under torch 2.13.0+cpu loaded these
+checkpoints and the originals, and their deterministic actions matched torch 2.11 on the same
+observations; Linux was not tested and nothing was retrained ([security.md](security.md)). Docker
+integration was not validated.
