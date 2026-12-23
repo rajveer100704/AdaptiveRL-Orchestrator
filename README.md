@@ -340,7 +340,8 @@ written to `benchmarks/results/live/` and labelled `live_docker`; they are never
 * Research directions, not implemented: load forecasting features for the capacity layer,
   SLO-constrained rewards, a Kubernetes backend, multi-region control.
 
-Further reading: [technical walkthrough](docs/technical_walkthrough.md) ·
+Further reading: [research note](docs/research/agent-orchestration-evaluation.md) ·
+[technical walkthrough](docs/technical_walkthrough.md) ·
 [demo storyboard](docs/demo/storyboard.md) (no video recorded yet).
 
 ---
