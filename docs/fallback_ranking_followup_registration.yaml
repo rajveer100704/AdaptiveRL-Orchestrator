@@ -42,7 +42,14 @@ registration:
     200, development screening 180); exact test over 1,024 sign patterns; acceptance consistency
     rule 8 of 10 favourable and 3 or more unfavourable; success lower bound >= +0.005; R3
     rationale based on 80 / 60 / 26.7 requests/s.
-  amendments: []                 # post-sign-off changes only; dated entries; never edit fields silently
+  amendments:                    # post-sign-off changes only; dated entries; never edit fields silently
+    - id: A1
+      date: 2026-12-23
+      change: "G1: the 16 confirmatory checkpoint hashes are frozen (checkpoints.confirmatory_population.checkpoint_hashes), before any evaluation of them."
+      evidence: "all 16 trained on the first attempt (no retry, no reserve seed); all pass the registered exclusion checks (scripts/validate_followup_checkpoints.py -> models/candidates/followup_checkpoint_validation.json); training log models/candidates/followup_training_log.jsonl"
+    - id: A2
+      date: 2026-12-23
+      change: "Implementation notes (no change to any hypothesis, test, margin or matrix): R0 runs as router ppo_r0, a logging wrapper proven bit-identical to ppo (G0); intended actions are stored as compressed arrays with a sha256 instead of run-length encoding; divergence is located from the full final-pool arrays (exact) instead of unusual-decision rows only; full dump (D8) restricted to worker_failures; the G3 structural stop applies to the holdout and exploratory runs and is disabled for D11 (R1 on s13 in all families is a retroactive check, not covered by the structural rule); D12 re-runs its 320 R0 threshold sources in its own results root."
   repository_head_at_drafting: 9770f95649ca038a757afc75d22bbf9e5085c339
 
 # ---------------------------------------------------------------------------------------------
@@ -287,7 +294,23 @@ checkpoints:
       or attempted before, the development seeds 8000-8004 and the holdout seeds 9000-9019.
     reserve_seeds: {168: [168, 175], 176: [176, 183]}   # used only under the exclusion rule
     vec_env_mode: dummy   # APPROVED BY USER — DRAFT 0.4 (D7)
-    checkpoint_hashes: TO_BE_FROZEN_AFTER_TRAINING_BEFORE_ANY_EVALUATION
+    checkpoint_hashes:             # frozen by amendment A1, 2026-12-23, before any evaluation
+      40: 6074397be7fdba5d313c960ca05c0f22bbaadcaec9fcba21124564d6a62493c5   # models/candidates/routing_sim_s40.zip
+      48: 3a97955a2e9ba047a35f34bcce27d4984dbd92b38d893e9950d3a265122d710c   # models/candidates/routing_sim_s48.zip
+      56: d692b6523a6996f88512e4347f8429147030a84df22164f9871674bd5e14e87f   # models/candidates/routing_sim_s56.zip
+      64: 785642695e97d428ef73c37abd5de37ca47d574546790eb682460c10dec98036   # models/candidates/routing_sim_s64.zip
+      72: e084b707f7e028ae4a69be24c4bafc8debedc56d445437f93bb91a294e765e79   # models/candidates/routing_sim_s72.zip
+      80: 1679686a7666afbc7bd8e4e8118f7d644449e4581130eb9f6a57eb807f8e4e25   # models/candidates/routing_sim_s80.zip
+      88: 394c3ca8b8275e80cfadb3226442f183b35e5be17c7e71924ec4f6f526ab315b   # models/candidates/routing_sim_s88.zip
+      96: 7f78d2706664c59f3851aa4deec688efb1607572b449df0bb8a4acdba468ecb0   # models/candidates/routing_sim_s96.zip
+      104: 4acaeb3a4f91beebc985f31a3617a08165d089f0c53e01f99e3054bc0e921921   # models/candidates/routing_sim_s104.zip
+      112: bc714a0696c8f568bac0981515f71a2f9e5a0709728171f74b4f6dfcb863469a   # models/candidates/routing_sim_s112.zip
+      120: b8b3e5d87bbd2fc6ec21a5dd838dd9f05f055cede4d255e124319babf90d70ae   # models/candidates/routing_sim_s120.zip
+      128: dab4283c6bf34e34821a9b339fc206f65a48cdc3c430cbbfd1eddbffec1f6cee   # models/candidates/routing_sim_s128.zip
+      136: 3b19fd64b3fef9a789a42e1a503dce745d5cc8a3a8c94d39c989a430f2281830   # models/candidates/routing_sim_s136.zip
+      144: be032fe4b4b81e4a27c6087934de4a95363f5d9250dcd035b33503f628e124a9   # models/candidates/routing_sim_s144.zip
+      152: 04da51f23cb8d6ce900f0c49181240906129d451788dd4d5c898dacab23e73d9   # models/candidates/routing_sim_s152.zip
+      160: bc3e7d50f71ea552692a903a83ec76e3c6b60501c57c56555297e0cd8e8fddfc   # models/candidates/routing_sim_s160.zip
   inclusion_rules:
     - every successfully trained confirmatory checkpoint is evaluated; no selection on performance
     - all 16 checkpoints stay in the primary population, including any without ineligible picks (C4)

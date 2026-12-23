@@ -1,0 +1,32 @@
+{"seed": 40, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "40", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s40.zip"], "free_disk_gb": 10.08, "available_ram_gb": 2.86, "utc": "2026-12-23T08:15:38Z"}
+{"seed": 40, "status": "complete", "returncode": 0, "wall_s": 760.9, "utc": "2026-12-23T08:28:19Z"}
+{"seed": 48, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "48", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s48.zip"], "free_disk_gb": 8.55, "available_ram_gb": 2.73, "utc": "2026-12-23T08:28:19Z"}
+{"seed": 48, "status": "complete", "returncode": 0, "wall_s": 720.4, "utc": "2026-12-23T08:40:19Z"}
+{"seed": 56, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "56", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s56.zip"], "free_disk_gb": 8.55, "available_ram_gb": 2.44, "utc": "2026-12-23T08:40:19Z"}
+{"seed": 56, "status": "complete", "returncode": 0, "wall_s": 293.8, "utc": "2026-12-23T08:45:13Z"}
+{"seed": 64, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "64", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s64.zip"], "free_disk_gb": 8.54, "available_ram_gb": 2.81, "utc": "2026-12-23T08:45:13Z"}
+{"seed": 64, "status": "complete", "returncode": 0, "wall_s": 252.7, "utc": "2026-12-23T08:49:26Z"}
+{"seed": 72, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "72", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s72.zip"], "free_disk_gb": 8.54, "available_ram_gb": 2.58, "utc": "2026-12-23T08:49:26Z"}
+{"seed": 72, "status": "complete", "returncode": 0, "wall_s": 192.6, "utc": "2026-12-23T08:52:39Z"}
+{"seed": 80, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "80", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s80.zip"], "free_disk_gb": 8.53, "available_ram_gb": 2.72, "utc": "2026-12-23T08:52:39Z"}
+{"seed": 80, "status": "complete", "returncode": 0, "wall_s": 284.9, "utc": "2026-12-23T08:57:23Z"}
+{"seed": 88, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "88", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s88.zip"], "free_disk_gb": 8.53, "available_ram_gb": 2.66, "utc": "2026-12-23T08:57:23Z"}
+{"seed": 88, "status": "complete", "returncode": 0, "wall_s": 195.9, "utc": "2026-12-23T09:00:39Z"}
+{"seed": 96, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "96", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s96.zip"], "free_disk_gb": 8.74, "available_ram_gb": 2.43, "utc": "2026-12-23T09:00:39Z"}
+{"seed": 96, "status": "complete", "returncode": 0, "wall_s": 244.9, "utc": "2026-12-23T09:04:44Z"}
+{"seed": 104, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "104", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s104.zip"], "free_disk_gb": 8.74, "available_ram_gb": 2.54, "utc": "2026-12-23T09:04:44Z"}
+{"seed": 104, "status": "complete", "returncode": 0, "wall_s": 566.3, "utc": "2026-12-23T09:14:11Z"}
+{"seed": 112, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "112", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s112.zip"], "free_disk_gb": 8.73, "available_ram_gb": 2.41, "utc": "2026-12-23T09:14:11Z"}
+{"seed": 112, "status": "complete", "returncode": 0, "wall_s": 278.9, "utc": "2026-12-23T09:18:49Z"}
+{"seed": 120, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "120", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s120.zip"], "free_disk_gb": 8.73, "available_ram_gb": 2.18, "utc": "2026-12-23T09:18:49Z"}
+{"seed": 120, "status": "complete", "returncode": 0, "wall_s": 610.4, "utc": "2026-12-23T09:29:00Z"}
+{"seed": 128, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "128", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s128.zip"], "free_disk_gb": 8.73, "available_ram_gb": 2.36, "utc": "2026-12-23T09:29:00Z"}
+{"seed": 128, "status": "complete", "returncode": 0, "wall_s": 400.4, "utc": "2026-12-23T09:35:40Z"}
+{"seed": 136, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "136", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s136.zip"], "free_disk_gb": 8.73, "available_ram_gb": 2.41, "utc": "2026-12-23T09:35:40Z"}
+{"seed": 136, "status": "complete", "returncode": 0, "wall_s": 1042.5, "utc": "2026-12-23T09:53:03Z"}
+{"seed": 144, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "144", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s144.zip"], "free_disk_gb": 8.73, "available_ram_gb": 2.43, "utc": "2026-12-23T09:53:03Z"}
+{"seed": 144, "status": "complete", "returncode": 0, "wall_s": 181.7, "utc": "2026-12-23T09:56:04Z"}
+{"seed": 152, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "152", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s152.zip"], "free_disk_gb": 8.73, "available_ram_gb": 2.42, "utc": "2026-12-23T09:56:04Z"}
+{"seed": 152, "status": "complete", "returncode": 0, "wall_s": 1768.1, "utc": "2026-12-23T10:25:33Z"}
+{"seed": 160, "status": "started", "cmd": ["-m", "rl.train_sim", "--kind", "routing", "--seed", "160", "--timesteps", "300000", "--vec", "dummy", "--output", "models/candidates/routing_sim_s160.zip"], "free_disk_gb": 8.71, "available_ram_gb": 2.13, "utc": "2026-12-23T10:25:33Z"}
+{"seed": 160, "status": "complete", "returncode": 0, "wall_s": 188.5, "utc": "2026-12-23T10:28:41Z"}
