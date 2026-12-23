@@ -244,7 +244,14 @@ Summary; the authoritative list is [docs/implementation_status.md](docs/implemen
 ## 15. Setup
 
 Requirements: [uv](https://docs.astral.sh/uv/) and Git. uv installs Python 3.11 and the CPU build of
-PyTorch from `uv.lock`. Docker is needed only for the live stack.
+PyTorch from `uv.lock`. Docker is needed only for the live stack. Supported Python: 3.11 or newer
+(CI tests 3.11, 3.12 and 3.13); Python 3.10 support was removed on 2026-12-23.
+
+> **Temporary build requirement.** Until a fixed Pillow is released, Pillow is pinned to its
+> upstream fix commit for CVE-2026-137940 and is compiled during `uv sync`. That needs a C compiler
+> plus zlib and libjpeg headers (Debian/Ubuntu: `sudo apt-get install libjpeg-dev zlib1g-dev`). On
+> Windows the build fails without zlib/libjpeg libraries; use WSL or Docker. Details and the plan to
+> return to a released Pillow: [docs/security.md](docs/security.md#pillow-cve-2026-137940-temporary-git-pin-2026-12-23).
 
 ```bash
 git clone https://github.com/rajveer100704/AdaptiveRL-Orchestrator.git

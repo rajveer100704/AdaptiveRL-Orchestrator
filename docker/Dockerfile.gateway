@@ -9,11 +9,18 @@ RUN pip install --no-cache-dir "uv==0.13.7"
 # Slow or flaky networks: generous timeout, few parallel downloads, and a BuildKit cache mount so
 # wheels downloaded by a failed attempt are reused by the next one.
 ENV UV_HTTP_TIMEOUT=300 UV_CONCURRENT_DOWNLOADS=4 UV_LINK_MODE=copy
+# Pillow is pinned to a patched upstream source commit (CVE-2026-137940; see docs/security.md), so it
+# is built here: git fetches it, build-essential + libjpeg/zlib headers compile it. Build-only
+# packages are purged in the same layer; the libjpeg runtime library stays.
 COPY pyproject.toml uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv export --frozen --no-dev --no-hashes --no-emit-project -o /tmp/requirements.txt \
+    apt-get update \
+    && apt-get install -y --no-install-recommends build-essential git libjpeg-dev zlib1g-dev libjpeg62-turbo \
+    && uv export --frozen --no-dev --no-hashes --no-emit-project -o /tmp/requirements.txt \
     && uv pip install --system --torch-backend cpu -r /tmp/requirements.txt \
-    && rm /tmp/requirements.txt
+    && rm /tmp/requirements.txt \
+    && apt-get purge -y --auto-remove build-essential git libjpeg-dev zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY broker/ ./broker/
 COPY gateway/ ./gateway/

@@ -3,7 +3,7 @@ name = "adaptive-ai-orchestrator"
 version = "0.1.0"
 description = "Adaptive RL-Based AI Inference Orchestrator"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.111.0",
     "uvicorn>=0.30.1",
@@ -25,6 +25,9 @@ dependencies = [
     "opentelemetry-exporter-otlp>=1.24.0",
     "opentelemetry-propagator-b3>=1.24.0",
     "matplotlib>=3.9.0",
+    # Transitive (matplotlib) dependency, declared directly so the patched source below applies.
+    # See [tool.uv.sources] and docs/security.md (CVE-2026-137940).
+    "pillow>=13.1.0.dev0",
     "pyyaml>=6.0.1",
 ]
 
@@ -48,7 +51,7 @@ filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"
 extend-exclude = [".venv", "benchmarks/results"]
 
 [tool.ruff.lint]
@@ -86,6 +89,13 @@ exclude_dirs = ["tests", ".venv", "benchmarks/results"]
 # avoids multi-GB CUDA wheels on Linux CI and in Docker images).
 [tool.uv.sources]
 torch = { index = "pytorch-cpu" }
+# TEMPORARY security pin (CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9): every released Pillow up to and
+# including 13.0.0 is affected and no fixed release exists yet. This is the upstream fix commit
+# "Avoid overflow in ImageMath I mode division and modulo by -1" (python-pillow/Pillow#10641),
+# a development snapshot that reports version 13.1.0.dev0 and requires Python >= 3.11. It is built
+# from source (needs a C compiler plus zlib and libjpeg headers). Replace it with the first
+# released Pillow that contains this commit once that release and the advisory are verified.
+pillow = { git = "https://github.com/python-pillow/Pillow", rev = "f1d7ae17507a9131ee5f7599dd045a6ef4d40e08" }
 
 [[tool.uv.index]]
 name = "pytorch-cpu"

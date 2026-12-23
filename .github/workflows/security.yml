@@ -21,6 +21,10 @@ jobs:
           python-version: "3.11"
       - name: Export locked runtime + dev requirements
         run: uv export --frozen --all-groups --no-hashes --no-emit-project -o requirements-audit.txt
+      # Registry-pinned packages only. pip-audit cannot pin URL requirements, so it skips the
+      # Git-pinned Pillow here ("URL requirements cannot be pinned"), and it skips torch+cpu (not on
+      # PyPI). Both are covered by installed-environment-audit below; this job alone is not
+      # evidence about Pillow.
       - name: pip-audit (known vulnerabilities in pinned dependencies)
         run: uvx "pip-audit==2.10.1" --requirement requirements-audit.txt --no-deps --disable-pip --format columns --desc on --output pip-audit.txt
       - name: Show report
@@ -31,6 +35,66 @@ jobs:
         with:
           name: pip-audit
           path: pip-audit.txt
+
+  # Audits what is actually installed from uv.lock (including the source-built, Git-pinned Pillow),
+  # matching each installed version against OSV advisory ranges.
+  installed-environment-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.11"
+      - name: Native build dependencies (Pillow is built from a pinned source commit; see docs/security.md)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libjpeg-dev zlib1g-dev
+      - name: Install the locked environment (all groups, CPU-only torch)
+        run: uv sync --frozen --all-groups --python 3.11
+        env:
+          UV_TORCH_BACKEND: cpu
+      # --path must be the site-packages directory: pointing it at .venv scans zero packages and
+      # still reports "No known vulnerabilities found".
+      - name: pip-audit (installed environment, OSV)
+        run: uvx "pip-audit==2.10.1" --path .venv/lib/python3.11/site-packages --vulnerability-service osv --strict --format json --output pip-audit-env.json
+      - name: Verify scan coverage (fails if Pillow or any installed package was not evaluated)
+        if: always()
+        run: |
+          .venv/bin/python - <<'PY'
+          import json, sys, tomllib
+          from importlib import metadata
+
+          report = json.load(open("pip-audit-env.json"))
+          deps = {d["name"].lower().replace("_", "-"): d for d in report["dependencies"]}
+          installed = {(d.metadata["Name"] or "").lower().replace("_", "-") for d in metadata.distributions()}
+          installed.discard("adaptive-ai-orchestrator")
+          lock = tomllib.load(open("uv.lock", "rb"))
+          want = next(p["version"] for p in lock["package"] if p["name"] == "pillow")
+
+          for d in sorted(deps.values(), key=lambda d: d["name"].lower()):
+              status = d.get("skip_reason") or f"{len(d.get('vulns', []))} known vulnerabilities"
+              print(f"{d['name']:32} {d.get('version', '-'):22} {status}")
+          missing = sorted(installed - set(deps))
+          skipped = sorted(n for n, d in deps.items() if "skip_reason" in d)
+          pillow = deps.get("pillow", {})
+          torch = deps.get("torch", {})
+          print(f"\nscanned {len(deps) - len(skipped)} of {len(installed)} installed packages; skipped: {skipped or 'none'}")
+          if not torch:
+              print("torch: not installed in this environment")
+          else:
+              print("torch:", torch.get("skip_reason") or f"evaluated at {torch['version']} with {len(torch['vulns'])} known vulnerabilities")
+          errors = []
+          if missing:
+              errors.append(f"installed but not in the audit report: {missing}")
+          if "skip_reason" in pillow or pillow.get("version") != want:
+              errors.append(f"pillow not evaluated at the locked version {want}: {pillow or 'absent'}")
+          if errors:
+              sys.exit("\n".join(errors))
+          print(f"pillow evaluated at locked version {want}: {len(pillow['vulns'])} known vulnerabilities")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pip-audit-installed-environment
+          path: pip-audit-env.json
 
   bandit:
     runs-on: ubuntu-latest

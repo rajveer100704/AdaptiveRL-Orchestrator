@@ -1,8 +1,77 @@
 # Dependency security
 
-Audits: `uvx "pip-audit==2.10.1"` over `uv export --frozen --all-groups` (runtime and dev, exactly
-the locked versions), and `uvx "bandit==1.9.4"` at medium or higher severity. Both run in
-`.github/workflows/security.yml`; the tool versions are pinned so a run can be reproduced.
+Audits, all in `.github/workflows/security.yml` with pinned tool versions so a run can be reproduced:
+
+* `dependency-audit`: `uvx "pip-audit==2.10.1"` over `uv export --frozen --all-groups` (runtime and
+  dev, exactly the locked registry versions). It cannot evaluate URL requirements, so it **skips**
+  the Git-pinned Pillow, and it skips `torch+cpu` (not on PyPI).
+* `installed-environment-audit`: `uv sync --frozen --all-groups`, then pip-audit over the installed
+  `site-packages` with the OSV service and `--strict`, followed by a coverage check that fails
+  unless every installed package was evaluated and Pillow was evaluated at its locked version.
+* `bandit`: `uvx "bandit==1.9.4"` at medium or higher severity.
+
+## Pillow CVE-2026-137940: temporary Git pin (2026-12-23)
+
+**Advisory.** GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940 (medium; published 2026-12-22): ImageMath
+integer divide and modulo check only for a zero divisor, so `INT32_MIN / -1` and `INT32_MIN % -1`
+overflow and crash the process with SIGFPE. Mode-`I` images with `INT32_MIN` can come from a
+crafted TIFF. Affected: every Pillow release `<= 13.0.0`. Patched release: **none yet**. PyPI's
+latest release is still 13.0.0 (checked 2026-12-23). This project reaches Pillow only through
+matplotlib (PNG output of locally generated figures) and never calls ImageMath, so practical
+exposure is low, but the locked version was vulnerable and the audit correctly failed.
+
+**Fix used.** Pillow is declared directly and pinned in `[tool.uv.sources]` to the upstream fix
+commit `f1d7ae17507a9131ee5f7599dd045a6ef4d40e08` ("Avoid overflow in ImageMath I mode division and
+modulo by -1", python-pillow/Pillow#10641, merged 2026-11-27, GitHub-verified signature, an
+ancestor of Pillow `main`). It changes `DIV_I`/`MOD_I` in `src/_imagingmath.c` and adds
+`test_binary_int32_min`. At that commit Pillow reports **13.1.0.dev0** and requires Python
+**>= 3.11**. It is a development snapshot, not a release, and is built from source.
+
+**Consequences, stated plainly.**
+
+* **Python 3.10 support is removed** (`requires-python = ">=3.11"`, CI matrix now 3.11, 3.12,
+  3.13). The fix commit does not support 3.10, and the last 3.10-compatible release (12.3.0) is
+  affected with no fixed 12.x release. Removing the 3.10 fork from `uv.lock` dropped only
+  3.10-specific entries; every version locked for Python >= 3.11 is unchanged apart from Pillow.
+* **Pillow is compiled on install.** It needs a C compiler, `git`, and zlib and libjpeg headers.
+  CI installs `libjpeg-dev zlib1g-dev` (Ubuntu runners have the compiler and git); both
+  Dockerfiles install `build-essential git libjpeg-dev zlib1g-dev` for the build and purge them in
+  the same layer, keeping the `libjpeg62-turbo` runtime library.
+* **Windows: `uv sync` fails out of the box.** With MSVC Build Tools installed, the build stops at
+  `RequiredDependencyException: zlib` because Windows has no zlib/libjpeg headers (checked
+  2026-12-23). Windows users need those libraries (Pillow's `winbuild/build_prepare.py`), or WSL
+  or Docker, until a released Pillow with wheels replaces the pin.
+
+**Verification (2026-12-23).** In WSL Ubuntu 24.04, Pillow was built from the pinned commit for
+Python 3.11.15, 3.12.3 and 3.13.12 (JPEG disabled locally only because libjpeg headers were not
+installed there; this does not affect ImageMath). On each: installed version 13.1.0.dev0 with
+`direct_url.json` recording the pinned commit; the upstream ImageMath tests from that source tree
+passed (53, including `test_binary_int32_min`); `tests/test_pillow_security.py` passed. Negative
+control: the released 13.0.0 wheel crashes the same snippet with SIGFPE (exit 136), and both
+project tests fail on it. Audit behaviour, checked with pip-audit 2.10.1:
+
+| audit | result |
+|---|---|
+| registry export (`dependency-audit`) | exit 0, but Pillow **skipped** ("URL requirements cannot be pinned"); not evidence about Pillow |
+| installed environment, OSV, `--path <venv>/lib/python3.11/site-packages` | Pillow evaluated at 13.1.0.dev0: 0 known vulnerabilities |
+| same command on an environment with Pillow 13.0.0 | exit 1: CVE-2026-137940 |
+| same command with `--path <venv>` (the venv root) | **scans 0 packages and still reports "No known vulnerabilities found"**; the coverage check fails this case |
+
+OSV evaluates development versions against the advisory range: a direct OSV query returns the
+advisory for 13.0.0 and nothing for 13.1.0.dev0.
+
+**Torch.** The registry audit still skips `torch 2.13.0+cpu` (not on PyPI). A direct OSV query
+for `torch 2.13.0+cpu` returns no advisories, and OSV does carry torch advisories (2.11.0 returns
+one). The `installed-environment-audit` job prints whether pip-audit evaluated or skipped torch;
+see its log for the authoritative status.
+
+**Release transition.** The pin is temporary. Pillow's release issue
+(python-pillow/Pillow#10276) targets 13.1.0 for 2027-01-02, which is not guaranteed. When a
+release is published: confirm on PyPI that it is a tag containing `f1d7ae17`, that the advisory
+lists it as patched, and that wheels exist for the supported Pythons; then remove the
+`[tool.uv.sources]` Pillow entry, require `pillow>=<that release>`, run `uv lock`, drop the native
+build steps from CI and the Dockerfiles if no longer needed, and rerun both audits and the tests.
+Restoring Python 3.10 support would additionally need a fixed 12.x release.
 
 ## setuptools advisories (Phase 1 open finding)
 
