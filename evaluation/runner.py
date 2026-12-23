@@ -38,6 +38,7 @@ import yaml
 from evaluation.metrics import METRIC_VERSION, compute_episode_metrics, downsample_timeseries, latency_histogram
 from rl.cluster_sim import SIM_VERSION, ClusterSimulator
 from rl.policies import NumpyMlpPolicy, checkpoint_metadata, make_router, make_scaler
+from rl.masked_router import MaskedPPORouter
 from rl.sim_env import PPORouterV2, PPOScalerV2, obs_version
 from rl.scenarios import TRACE_VERSION, canonical_json, generate_trace, load_scenario, scenario_hash, sha256_text
 
@@ -77,6 +78,49 @@ def git_info() -> dict[str, Any]:
         "commit": run("rev-parse", "HEAD") or None,
         "branch": run("rev-parse", "--abbrev-ref", "HEAD") or None,
         "simulation_code_dirty": bool(status),
+    }
+
+
+# Code that produces raw episode records but is not in FINGERPRINT_FILES (hashed for provenance only;
+# never part of episode keys, so recording it cannot invalidate cached results).
+PROVENANCE_CODE_FILES = ("evaluation/runner.py", "rl/masked_router.py", "rl/sim_env.py")
+
+
+def _sha256_pair(path: Path) -> dict[str, str]:
+    data = path.read_bytes()
+    return {"sha256": hashlib.sha256(data).hexdigest(),
+            "sha256_lf": hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()}
+
+
+def provenance_info(config_path: Path) -> dict[str, Any]:
+    """Everything needed to attribute a run to the exact code, config and dependencies that ran.
+
+    ``sha256`` is over the bytes on disk; ``sha256_lf`` over LF-normalised bytes (what git stores,
+    comparable across checkouts with different line endings).
+    """
+    def run(*args: str) -> str:
+        try:
+            return subprocess.run(["git", *args], cwd=REPO_ROOT, capture_output=True, text=True, timeout=10).stdout
+        except Exception:  # pragma: no cover - git missing
+            return ""
+
+    porcelain = [line for line in run("status", "--porcelain", "--untracked-files=all").splitlines() if line.strip()]
+    tracked = sorted(line[3:] for line in porcelain if not line.startswith("??"))
+    untracked = sorted(line[3:] for line in porcelain if line.startswith("??"))
+    files = sorted(set(FINGERPRINT_FILES) | set(PROVENANCE_CODE_FILES))
+    cfg = Path(config_path)
+    cfg_abs = cfg if cfg.is_absolute() else REPO_ROOT / cfg
+    lock = REPO_ROOT / "uv.lock"
+    return {
+        "git_head": run("rev-parse", "HEAD").strip() or None,
+        "git_branch": run("rev-parse", "--abbrev-ref", "HEAD").strip() or None,
+        "working_tree_dirty": bool(tracked or untracked),
+        "tracked_changes": tracked,
+        "untracked_files": untracked,
+        "code_files": {rel: _sha256_pair(REPO_ROOT / rel) for rel in files if (REPO_ROOT / rel).exists()},
+        "experiment_config_file": {"path": cfg.as_posix(), **_sha256_pair(cfg_abs)},
+        "uv_lock": _sha256_pair(lock) if lock.exists() else None,
+        "masked_router_code_hash": masked_router_code_hash(),
     }
 
 
@@ -142,6 +186,9 @@ def load_experiment(path: str | Path, seeds: int | None = None) -> ExperimentCon
     return ExperimentConfig(path=path, raw=raw)
 
 
+PPO_ROUTERS = ("ppo", "ppo_masked")  # routers that load a routing checkpoint
+
+
 def strategy_checkpoints(spec: dict[str, Any]) -> list[str]:
     """Names (keys of the experiment's ``checkpoints`` map) of the checkpoints a strategy uses.
 
@@ -150,7 +197,7 @@ def strategy_checkpoints(spec: dict[str, Any]) -> list[str]:
     policies in one experiment on identical traces).
     """
     out = []
-    if spec["router"] == "ppo":
+    if spec["router"] in PPO_ROUTERS:
         out.append(str(spec.get("routing_checkpoint", "routing")))
     if spec["scaler"] == "ppo":
         out.append(str(spec.get("capacity_checkpoint", "capacity")))
@@ -158,6 +205,12 @@ def strategy_checkpoints(spec: dict[str, Any]) -> list[str]:
 
 
 SIM_ENV_FILE = "rl/sim_env.py"
+MASKED_ROUTER_FILE = "rl/masked_router.py"
+
+
+def masked_router_code_hash() -> str:
+    code = (REPO_ROOT / MASKED_ROUTER_FILE).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(code).hexdigest()[:16]
 
 
 def checkpoint_identity(meta: dict[str, Any]) -> str:
@@ -185,6 +238,9 @@ def episode_key(fingerprint: str, scen_hash: str, seed: int, sname: str, spec: d
         "spec": spec,
         "checkpoints": {k: ckpt_hashes[k] for k in strategy_checkpoints(spec)},
     }
+    if spec.get("router") == "ppo_masked":
+        # only masked strategies depend on rl/masked_router.py; keys of all other strategies are unchanged
+        ident["masked_router_code"] = masked_router_code_hash()
     return sha256_text(canonical_json(ident))
 
 
@@ -207,7 +263,12 @@ def _run_task(payload: dict[str, Any]) -> list[dict[str, Any]]:
         try:
             rpol = policies.get(str(spec.get("routing_checkpoint", "routing")))
             cpol = policies.get(str(spec.get("capacity_checkpoint", "capacity")))
-            if spec["router"] == "ppo" and rpol is not None and obs_version(rpol) == "v2":
+            router: Any
+            if spec["router"] == "ppo_masked":
+                if rpol is None:
+                    raise ValueError("ppo_masked router requires a routing checkpoint")
+                router = MaskedPPORouter(rpol, **(spec.get("router_kwargs") or {}))
+            elif spec["router"] == "ppo" and rpol is not None and obs_version(rpol) == "v2":
                 router = PPORouterV2(rpol)
             else:
                 router = make_router(spec["router"], rpol, **(spec.get("router_kwargs") or {}))
@@ -313,6 +374,7 @@ def run_experiment(
     episodes_path = dirs["raw"] / "episodes.jsonl"
     run_id = f"{_dt.datetime.now(_dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
     started = _dt.datetime.now(_dt.timezone.utc).isoformat()
+    run_provenance = provenance_info(exp.path)  # before any episode runs
 
     # persist resolved configuration
     cfg_dir = dirs["raw"] / "config"
@@ -450,6 +512,14 @@ def run_experiment(
         "run_id": run_id, "started_utc": started, "finished_utc": _dt.datetime.now(_dt.timezone.utc).isoformat(),
         "episodes_run_ok": n_ok, "episodes_run_error": n_err, "episodes_reused": reused,
         "wall_time_s": round(time.time() - t_start, 1),
+        # code, config, lock and git state captured before the first episode ran (run_provenance);
+        # checkpoints and environment come from the plan resolved at the start of this run
+        "provenance": {**run_provenance, "environment": env,
+                       "checkpoints": {k: v["sha256"] for k, v in plan["checkpoints"].items()},
+                       "checkpoint_identities": plan["checkpoint_hashes"],
+                       "scenarios": exp.scenarios,
+                       "evaluation_seeds": {"first": exp.seeds[0], "last": exp.seeds[-1], "count": len(exp.seeds)}
+                       if exp.seeds else None},
     })
     manifest_path.write_text(json.dumps(manifest, indent=2, default=str), encoding="utf-8")
     log(f"[{exp.name}] ran {n_ok} ok / {n_err} errors, reused {reused}; complete={complete}; "

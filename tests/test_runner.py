@@ -197,3 +197,34 @@ def test_preregistered_full_validation_config_cannot_run_with_missing_candidates
         place(key)
     plan = runner.plan_experiment(exp)
     assert set(plan["checkpoints"]) == set(ckpts)
+
+
+def test_manifest_run_records_full_provenance(tmp_path):
+    """Each run entry attributes the run to exact code, config, checkpoints, lock and environment.
+    Own run (the module fixture's results directory is reused and its config rewritten by other tests)."""
+    import hashlib
+
+    from evaluation.runner import FINGERPRINT_FILES, PROVENANCE_CODE_FILES, REPO_ROOT
+
+    cfg = _config(tmp_path, strategies={"ppo_static": {"router": "ppo", "scaler": "static"}})
+    res = run_experiment(cfg, results_root=tmp_path / "results", log=lambda *_: None)
+    assert res["complete"] and res["errors"] == 0
+    manifest = json.loads(res["manifest_path"].read_text())
+    assert len(manifest["runs"]) == 1
+    prov = manifest["runs"][0]["provenance"]
+    assert len(prov["git_head"]) == 40 and prov["git_branch"]
+    assert isinstance(prov["working_tree_dirty"], bool)
+    assert prov["working_tree_dirty"] == bool(prov["tracked_changes"] or prov["untracked_files"])
+    for rel in set(FINGERPRINT_FILES) | set(PROVENANCE_CODE_FILES):
+        data = (REPO_ROOT / rel).read_bytes()
+        assert prov["code_files"][rel]["sha256"] == hashlib.sha256(data).hexdigest(), rel
+        assert prov["code_files"][rel]["sha256_lf"] == hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+    assert "evaluation/runner.py" in prov["code_files"] and "rl/masked_router.py" in prov["code_files"]
+    assert prov["experiment_config_file"]["sha256"] == hashlib.sha256(cfg.read_bytes()).hexdigest()
+    assert prov["uv_lock"]["sha256"] == hashlib.sha256((REPO_ROOT / "uv.lock").read_bytes()).hexdigest()
+    assert prov["checkpoints"]["routing"] == manifest["checkpoints"]["routing"]["sha256"]
+    assert len(prov["masked_router_code_hash"]) == 16
+    assert prov["evaluation_seeds"] == {"first": 0, "last": 1, "count": 2}
+    assert prov["scenarios"] == ["reference_lifecycle", "worker_failures"]
+    env = prov["environment"]
+    assert env["python"] and {"numpy", "torch", "stable-baselines3", "gymnasium"} <= set(env["packages"])
