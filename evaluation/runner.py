@@ -21,6 +21,16 @@ Design
   their records and episode keys unchanged.
 * The manifest names each run when it starts (``status: "started"``), so an interrupted run
   still leaves its provenance; the same run entry is completed at the end.
+* ``only_strategies`` runs a subset of the strategies (one segment of a segmented run, registration
+  ``execution.segmentation``); the run entry records the subset and its completeness covers only
+  those strategies. Replay strategies whose source is outside the subset resolve it from the cached
+  record's sidecar.
+* Registered guards (``execution.safeguards``, ``go_no_go.G3_holdout_segment``), checked only between
+  tasks so every written record is complete: free disk on the results root's drive below
+  ``MIN_FREE_DISK_GB`` stops the run (``stopped_disk_guard``); an episode of a fallback router
+  (``ppo_r0`` ... ``ppo_fixed``) outside ``worker_failures`` with an ineligible original pick or fewer
+  than three eligible pools at a decision is written and then stops the run
+  (``stopped_structural_violation``, offending keys in the run entry).
 """
 
 from __future__ import annotations
@@ -31,6 +41,7 @@ import json
 import multiprocessing as mp
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import time
@@ -38,6 +49,7 @@ import traceback
 import uuid
 from dataclasses import dataclass
 from importlib import metadata as importlib_metadata
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -565,6 +577,39 @@ def _write_manifest(path: Path, top: dict[str, Any], run_entry: dict[str, Any]) 
     os.replace(tmp, path)
 
 
+# --------------------------------------------------------------------------- run guards
+MIN_FREE_DISK_GB = 1.5  # registration execution.safeguards.stop_own_process_if.free_disk_gb_below
+STRUCTURAL_EXEMPT_SCENARIOS = ("worker_failures",)
+STRUCTURAL_MIN_ELIGIBLE_POOLS = 3
+STATUS_DISK_GUARD = "stopped_disk_guard"
+STATUS_STRUCTURAL = "stopped_structural_violation"
+
+
+def free_disk_gb(path: Path) -> float:
+    """Free space (GB) on the drive holding ``path`` (monkeypatched in tests)."""
+    return shutil.disk_usage(path).free / 1024**3
+
+
+def structural_violation(rec: dict[str, Any], spec: dict[str, Any], scenario: str) -> dict[str, Any] | None:
+    """G3 structural rule: a fallback-router episode outside worker_failures must never see an
+    ineligible original pick nor fewer than three eligible pools at a decision. Returns the
+    offending summary, or None (also for error records and strategies the rule does not cover)."""
+    if spec.get("router") not in FALLBACK_ROUTERS or scenario in STRUCTURAL_EXEMPT_SCENARIOS:
+        return None
+    if rec.get("status") != "ok":
+        return None
+    info = rec.get("instrumentation") or {}
+    n_inelig = info.get("n_orig_ineligible")
+    min_elig = info.get("min_eligible_pool_count")
+    bad = (n_inelig is not None and int(n_inelig) > 0) or (
+        min_elig is not None and int(min_elig) < STRUCTURAL_MIN_ELIGIBLE_POOLS)
+    if not bad:
+        return None
+    return {"episode_key": rec["episode_key"], "scenario": scenario, "strategy": rec.get("strategy"),
+            "evaluation_seed": (rec.get("seeds") or {}).get("evaluation_seed"),
+            "n_orig_ineligible": n_inelig, "min_eligible_pool_count": min_elig}
+
+
 def run_experiment(
     config_path: str | Path,
     workers: int | None = None,
@@ -572,8 +617,23 @@ def run_experiment(
     results_root: Path = RESULTS_ROOT,
     save_request_traces: bool | None = None,
     log=print,
+    only_strategies: list[str] | None = None,
+    stop_check: Callable[[], str | None] | None = None,
+    structural_stop: bool = True,
 ) -> dict[str, Any]:
+    """Run (or resume) an experiment.
+
+    ``only_strategies``: run only these strategies (the others are neither run nor counted as
+    missing for this run's status). ``stop_check``: optional callable checked between tasks; a
+    non-empty return value stops the run with that string as its status. ``structural_stop``: the
+    G3 structural rule (see ``structural_violation``), on by default.
+    """
     exp = load_experiment(config_path, seeds=seeds)
+    if only_strategies is not None:
+        unknown = [s for s in only_strategies if s not in exp.strategies]
+        if unknown or not only_strategies:
+            raise ValueError(f"only_strategies: unknown or empty strategy selection {unknown}")
+    selected = set(exp.strategies) if only_strategies is None else set(only_strategies)
     plan = plan_experiment(exp)
     dirs = experiment_dirs(exp.name, results_root)
     dirs["raw"].mkdir(parents=True, exist_ok=True)
@@ -604,8 +664,8 @@ def run_experiment(
             jobs = []
             cached = []
             for sname, spec in exp.strategies.items():
-                if (scen, seed, sname) not in plan["keys"]:
-                    continue  # strategy restricted to other scenarios
+                if (scen, seed, sname) not in plan["keys"] or sname not in selected:
+                    continue  # strategy restricted to other scenarios, or not in this run's subset
                 key = plan["keys"][(scen, seed, sname)]
                 if key in existing:
                     cached.append(existing[key])
@@ -638,8 +698,10 @@ def run_experiment(
                                  "replay_sources": replay_sources})
                 tasks.append(task)
     total_eps = sum(len(t["jobs"]) for t in tasks)
-    log(f"[{exp.name}] {len(plan['keys'])} episodes planned, {reused} reused from cache, {total_eps} to run "
-        f"in {len(tasks)} (scenario, seed) tasks")
+    run_keys = {k for (_scen, _seed, sname), k in plan["keys"].items() if sname in selected}
+    subset_note = "" if only_strategies is None else f" (subset of {len(only_strategies)} strategies: {len(run_keys)})"
+    log(f"[{exp.name}] {len(plan['keys'])} episodes planned{subset_note}, {reused} reused from cache, "
+        f"{total_eps} to run in {len(tasks)} (scenario, seed) tasks")
 
     git = git_info()
     env = environment_info()
@@ -695,10 +757,27 @@ def run_experiment(
     run_entry: dict[str, Any] = {"run_id": run_id, "status": "started", "started_utc": started,
                                  "episodes_planned_to_run": total_eps, "episodes_reused": reused,
                                  "provenance": provenance}
+    if only_strategies is not None:
+        run_entry["only_strategies"] = list(only_strategies)
+        run_entry["episodes_expected_in_run"] = len(run_keys)
     _write_manifest(manifest_path, manifest_top(), run_entry)  # an interrupted run still names itself
 
     n_ok = n_err = 0
     t_start = time.time()
+    stop_status: str | None = None
+    stop_detail: dict[str, Any] = {}
+    violations: list[dict[str, Any]] = []
+
+    def guard_status() -> str | None:
+        """Checked between tasks only (never mid-record)."""
+        disk = free_disk_gb(results_root)
+        if disk < MIN_FREE_DISK_GB:
+            stop_detail["free_disk_gb"] = round(disk, 3)
+            return STATUS_DISK_GUARD
+        if stop_check is not None:
+            return stop_check() or None
+        return None
+
     if tasks:
         workers = workers or int(exp.raw.get("workers", 0)) or max(1, min(4, (os.cpu_count() or 2) - 1))
         workers = max(1, min(workers, len(tasks)))
@@ -729,35 +808,70 @@ def run_experiment(
                     else:
                         n_err += 1
                         log(f"  ERROR {scen_name} seed={task['seed']} {rec['strategy']}: {rec.get('error')}")
-                fout.flush()
+                    if structural_stop:
+                        bad = structural_violation(rec, spec, scen_name)
+                        if bad is not None:
+                            violations.append(bad)
+                            log(f"  STRUCTURAL VIOLATION {scen_name} seed={task['seed']} {rec['strategy']}: "
+                                f"n_orig_ineligible={bad['n_orig_ineligible']} "
+                                f"min_eligible_pool_count={bad['min_eligible_pool_count']}")
+                fout.flush()  # the whole task's records are complete on disk before any stop
+
+            def boundary_stop() -> str | None:
+                """Record boundary (between tasks): structural rule first, then the guards."""
+                if violations:
+                    return STATUS_STRUCTURAL
+                return guard_status()
 
             done = 0
-            if workers == 1:
+            stop_status = boundary_stop()
+            if stop_status is None and workers == 1:
                 for task in tasks:
                     handle(_run_task(task), task)
                     done += 1
                     log(f"  [{done}/{len(tasks)}] {task['scenario_cfg']['name']} seed={task['seed']} "
                         f"({len(task['jobs'])} strategies) {time.time() - t_start:.0f}s")
-            else:
+                    if done < len(tasks) or violations:
+                        stop_status = boundary_stop()
+                        if stop_status is not None:
+                            break
+            elif stop_status is None:
                 ctx = mp.get_context("spawn")
-                with ctx.Pool(processes=workers) as pool:
+                with ctx.Pool(processes=workers) as pool:  # leaving the block terminates pending tasks
                     for task, results in zip(tasks, pool.imap(_run_task, tasks), strict=True):
                         handle(results, task)
                         done += 1
                         log(f"  [{done}/{len(tasks)}] {task['scenario_cfg']['name']} seed={task['seed']} "
                             f"({len(task['jobs'])} strategies) {time.time() - t_start:.0f}s")
+                        if done < len(tasks) or violations:
+                            stop_status = boundary_stop()
+                            if stop_status is not None:
+                                break
 
     top = manifest_top()
-    complete = bool(top["complete"])
+    ok_keys = {r["episode_key"] for r in read_records(episodes_path) if r.get("status") == "ok"}
+    complete = run_keys <= ok_keys  # this run's strategies only (all of them without a subset)
+    status = stop_status or ("complete" if complete else "incomplete")
     run_entry = {
-        "run_id": run_id, "status": "complete" if complete else "incomplete",
+        "run_id": run_id, "status": status,
         "started_utc": started, "finished_utc": _dt.datetime.now(_dt.timezone.utc).isoformat(),
         "episodes_run_ok": n_ok, "episodes_run_error": n_err, "episodes_reused": reused,
         "wall_time_s": round(time.time() - t_start, 1),
         "provenance": provenance,
     }
+    if only_strategies is not None:
+        run_entry["only_strategies"] = list(only_strategies)
+        run_entry["episodes_expected_in_run"] = len(run_keys)
+        run_entry["episodes_completed_in_run"] = len(run_keys & ok_keys)
+    if stop_status is not None:
+        run_entry["stop"] = {"status": stop_status, **stop_detail}
+    if violations:
+        run_entry["structural_violations"] = violations
+        run_entry["structural_violation_keys"] = [v["episode_key"] for v in violations]
     _write_manifest(manifest_path, top, run_entry)
-    log(f"[{exp.name}] ran {n_ok} ok / {n_err} errors, reused {reused}; complete={complete}; "
+    log(f"[{exp.name}] ran {n_ok} ok / {n_err} errors, reused {reused}; status={status}; complete={complete}; "
         f"raw records -> {episodes_path.relative_to(REPO_ROOT) if episodes_path.is_relative_to(REPO_ROOT) else episodes_path}")
-    return {"experiment": exp.name, "ok": n_ok, "errors": n_err, "reused": reused, "complete": complete,
+    return {"experiment": exp.name, "run_id": run_id, "status": status, "stopped": stop_status is not None,
+            "ok": n_ok, "errors": n_err, "reused": reused, "complete": complete,
+            "experiment_complete": bool(top["complete"]), "structural_violations": violations,
             "episodes_path": episodes_path, "manifest_path": manifest_path}
