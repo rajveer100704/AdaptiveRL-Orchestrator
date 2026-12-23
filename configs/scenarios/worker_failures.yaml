@@ -1,0 +1,24 @@
+# Scenario family 3: worker failures and recovery.
+# Single crash, a stall (heartbeat loss without process exit), a correlated crash of the whole
+# GPU pool, a repeated CPU crash, background random crashes and occasional provisioning failures.
+# Crashed workers are restarted by the platform after restart_delay_s and re-warm with an empty
+# cache. Reference lifecycle otherwise.
+name: worker_failures
+family: failures
+workload:
+  base_rate: 35.0
+  rate_profile:
+    - {type: sinusoid, amplitude: 0.2, period_s: 240, phase_s: 0}
+lifecycle:
+  provisioning_failure_probability: 0.1
+failures:
+  request_error_probability: 0.01
+  random_crash_rate_per_worker_hour: 6.0
+  auto_restart: true
+  restart_delay_s: 20
+  events:
+    - {type: crash, at_s: 150, pool: cpu, count: 1}
+    - {type: stall, at_s: 220, pool: quantized, count: 1, duration_s: 45}
+    - {type: correlated_crash, at_s: 300, pool: gpu, fraction: 1.0}
+    - {type: crash, at_s: 420, pool: cpu, count: 1}
+    - {type: correlated_crash, at_s: 480, pool: quantized, fraction: 0.5}

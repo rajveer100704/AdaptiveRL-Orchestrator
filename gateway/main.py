@@ -1,7 +1,7 @@
 import asyncio
 import time
 from datetime import datetime, timezone
-from fastapi import FastAPI, HTTPException, Request, Depends, Header
+from fastapi import FastAPI, HTTPException, Depends, Header
 from prometheus_client import make_asgi_app
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing import Optional
@@ -12,7 +12,7 @@ from shared.metrics import REQUEST_COUNT, ROUTING_DECISIONS, REQUEST_LATENCY, AC
 
 from routing.static_router import static_router
 from routing.rl_router import rl_router
-from routing.baselines import round_robin_router, least_loaded_router, random_router
+from routing.baselines import cache_aware_router, round_robin_router, least_loaded_router, random_router
 
 from broker.redis_manager import redis_manager
 from shared.logging import setup_logging
@@ -76,6 +76,8 @@ async def infer(
             router = least_loaded_router
         elif x_routing_policy == "random_v1":
             router = random_router
+        elif x_routing_policy == "cache_aware_v1":
+            router = cache_aware_router
         else:
             router = rl_router
             
@@ -110,6 +112,8 @@ async def infer(
         await redis_manager.enqueue(decision.queue_name, {
             "request_id": str(request.request_id),
             "payload": request.payload,
+            # the routers decide on request.model_name; forward it so workers load the same model
+            "model_name": request.model_name or request.payload.get("model_name") or "default",
             "enqueued_at": record.enqueued_at.isoformat()
         })
         log.info("request_enqueued", queue=decision.queue_name)
@@ -148,11 +152,11 @@ async def infer(
     except TimeoutError:
         REQUEST_FAILURES.labels(reason="timeout").inc()
         log.error("request_timeout")
-        raise HTTPException(status_code=504, detail="Inference request timed out")
+        raise HTTPException(status_code=504, detail="Inference request timed out") from None
     except Exception as e:
         REQUEST_FAILURES.labels(reason="internal_error").inc()
         log.error("request_error", error=str(e))
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=str(e)) from e
     finally:
         ACTIVE_REQUESTS.dec()
 

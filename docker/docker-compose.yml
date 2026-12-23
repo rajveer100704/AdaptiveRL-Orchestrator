@@ -1,5 +1,5 @@
-version: "3.8"
-
+# Local stack: gateway, worker pool manager, PPO autoscaler, Redis, Postgres and observability.
+# Default credentials below are for local development only.
 services:
   postgres:
     image: postgres:15-alpine
@@ -14,7 +14,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-      
+
   redis:
     image: redis:7-alpine
     ports:
@@ -25,7 +25,9 @@ services:
       timeout: 3s
       retries: 3
 
+  # gateway, worker-manager and autoscaler share one image (built once; differs only in command)
   gateway:
+    image: adaptiverl-orchestrator:local
     build:
       context: ../
       dockerfile: docker/Dockerfile.gateway
@@ -35,6 +37,7 @@ services:
       - REDIS_URL=redis://redis:6379/0
       - POSTGRES_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/orchestrator
       - GATEWAY_TIMEOUT_MS=5000
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
     depends_on:
       redis:
         condition: service_healthy
@@ -42,41 +45,41 @@ services:
         condition: service_healthy
 
   worker-manager:
-    build:
-      context: ../
-      dockerfile: docker/Dockerfile.worker
-    command: ["uv", "run", "python", "workers/worker_pool_manager.py"]
+    image: adaptiverl-orchestrator:local
+    pull_policy: never
+    command: ["python", "workers/worker_pool_manager.py"]
     environment:
       - REDIS_URL=redis://redis:6379/0
       - POSTGRES_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/orchestrator
+      - INITIAL_POOL_WORKERS=cpu=1,gpu=1,quantized=1
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
     depends_on:
       redis:
         condition: service_healthy
 
   autoscaler:
-    build:
-      context: ../
-      dockerfile: docker/Dockerfile.gateway
-    command: ["uv", "run", "python", "scaling/autoscaler.py"]
+    image: adaptiverl-orchestrator:local
+    pull_policy: never
+    command: ["python", "scaling/autoscaler.py"]
     environment:
       - REDIS_URL=redis://redis:6379/0
       - POSTGRES_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/orchestrator
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
     depends_on:
       redis:
         condition: service_healthy
 
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v2.53.0
     ports:
       - "9090:9090"
     volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
     depends_on:
       - gateway
-      - worker-manager
 
   jaeger:
-    image: jaegertracing/all-in-one:latest
+    image: jaegertracing/all-in-one:1.58
     ports:
       - "16686:16686" # UI
       - "4317:4317"   # OTLP gRPC
@@ -85,17 +88,16 @@ services:
       - COLLECTOR_OTLP_ENABLED=true
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:11.1.0
     ports:
       - "3000:3000"
     volumes:
-      - ./grafana_datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml
-      - ./grafana_dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml
-      - ./dashboards:/etc/grafana/provisioning/dashboards/adaptive_orchestrator
+      - ./grafana_datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml:ro
+      - ./grafana_dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml:ro
+      - ./dashboards:/etc/grafana/provisioning/dashboards/adaptive_orchestrator:ro
     environment:
+      # Anonymous viewer access for local use only.
       - GF_AUTH_ANONYMOUS_ENABLED=true
-      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
     depends_on:
       - prometheus
-
-

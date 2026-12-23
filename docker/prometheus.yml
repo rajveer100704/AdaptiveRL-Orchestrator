@@ -1,15 +1,9 @@
 global:
   scrape_interval: 5s
 
+# Only the gateway exposes /metrics. The worker pool manager simulates workers in-process and
+# does not run a metrics server; the previous worker-small / worker-large targets did not exist.
 scrape_configs:
   - job_name: 'gateway'
     static_configs:
       - targets: ['gateway:8000']
-  
-  - job_name: 'worker-small'
-    static_configs:
-      - targets: ['worker-small:8001']
-
-  - job_name: 'worker-large'
-    static_configs:
-      - targets: ['worker-large:8001']

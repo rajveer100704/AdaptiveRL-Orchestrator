@@ -1,0 +1,45 @@
+# Line-ending policy: the repository stores text with LF.
+# HEAD already stores LF for every text file (`git ls-files --eol` shows i/lf). Some working copies
+# on Windows are CRLF; with this file (and independently of core.autocrlf) they are normalised to
+# LF when staged, so committed diffs contain only real edits.
+* text=auto eol=lf
+
+# Explicitly text
+*.py      text eol=lf
+*.md      text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.toml    text eol=lf
+*.json    text eol=lf
+*.jsonl   text eol=lf
+*.csv     text eol=lf
+*.txt     text eol=lf
+*.lock    text eol=lf
+*.cfg     text eol=lf
+*.ini     text eol=lf
+*.sh      text eol=lf
+Makefile  text eol=lf
+Dockerfile* text eol=lf
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+.dockerignore  text eol=lf
+
+# Binary: never converted, never diffed as text
+*.zip   binary
+*.pt    binary
+*.pth   binary
+*.pkl   binary
+*.npz   binary
+*.npy   binary
+*.onnx  binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.pdf   binary
+*.mp4   binary
+*.webm  binary
+*.gz    binary
+*.tar   binary

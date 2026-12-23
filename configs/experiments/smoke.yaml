@@ -1,0 +1,24 @@
+# Low-cost smoke experiment: every strategy on the reference lifecycle scenario and one
+# scenario family, 2 seeds. Used by CI-style checks and before launching the main matrix.
+name: smoke
+description: "Smoke test: all strategies, 2 scenarios x 2 seeds"
+scenarios: [reference_lifecycle, traffic_burst]
+evaluation_seeds: {start: 0, count: 2}
+checkpoints:
+  routing: models/ppo_v2.zip
+  capacity: models/ppo_capacity_v1.zip
+strategies:
+  random_static:       {router: random,       scaler: static,    groups: [routing]}
+  round_robin_static:  {router: round_robin,  scaler: static,    groups: [routing]}
+  least_loaded_static: {router: least_loaded, scaler: static,    groups: [routing]}
+  cache_aware_static:  {router: cache_aware,  scaler: static,    groups: [routing]}
+  ppo_static:          {router: ppo,          scaler: static,    groups: [routing]}
+  ll_threshold:        {router: least_loaded, scaler: threshold, groups: [ablation]}
+  ppo_threshold:       {router: ppo,          scaler: threshold, groups: [ablation]}
+  ll_ppo_capacity:     {router: least_loaded, scaler: ppo,       groups: [ablation]}
+  hierarchical_ppo:    {router: ppo,          scaler: ppo,       groups: [ablation]}
+comparisons:
+  - [ppo_static, least_loaded_static]
+  - [hierarchical_ppo, ll_threshold]
+workers: 2
+save_request_traces: false

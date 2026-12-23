@@ -1,0 +1,49 @@
+name: candidates_test_ablation
+description: 'Phase 2: 2x2 ablation with selected (rejected) candidates on fresh test
+  seeds'
+scenarios:
+- normal_nonstationary
+- traffic_burst
+- worker_failures
+- delayed_provisioning
+evaluation_seeds:
+  start: 2000
+  count: 20
+checkpoints:
+  routing: models/candidates/routing_sim_s13.zip
+  capacity: models/candidates/capacity_sim_s22.zip
+strategies:
+  ll_threshold:
+    router: least_loaded
+    scaler: threshold
+    groups:
+    - ablation
+    - baseline
+  ppo13_threshold:
+    router: ppo
+    scaler: threshold
+    groups:
+    - ablation
+  ll_ppocap22:
+    router: least_loaded
+    scaler: ppo
+    groups:
+    - ablation
+  ppo13_ppocap22:
+    router: ppo
+    scaler: ppo
+    groups:
+    - ablation
+comparisons:
+- - ppo13_threshold
+  - ll_threshold
+- - ll_ppocap22
+  - ll_threshold
+- - ppo13_ppocap22
+  - ll_threshold
+- - ppo13_ppocap22
+  - ppo13_threshold
+- - ppo13_ppocap22
+  - ll_ppocap22
+workers: 2
+save_request_traces: false

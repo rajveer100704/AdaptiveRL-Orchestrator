@@ -1,0 +1,51 @@
+name: Security
+
+on:
+  push:
+    branches: [main, "research/**"]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.11"
+      - name: Export locked runtime + dev requirements
+        run: uv export --frozen --all-groups --no-hashes --no-emit-project -o requirements-audit.txt
+      - name: pip-audit (known vulnerabilities in pinned dependencies)
+        run: uvx "pip-audit==2.10.1" --requirement requirements-audit.txt --no-deps --disable-pip --format columns --desc on --output pip-audit.txt
+      - name: Show report
+        if: always()
+        run: cat pip-audit.txt || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pip-audit
+          path: pip-audit.txt
+
+  bandit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.11"
+      - name: Bandit (medium+ severity fails the job; config in pyproject.toml)
+        run: uvx "bandit==1.9.4" -c pyproject.toml -r broker gateway routing rl scaling shared workers evaluation benchmarks --severity-level medium --format txt --output bandit.txt
+      - name: Show report
+        if: always()
+        run: cat bandit.txt || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: bandit
+          path: bandit.txt

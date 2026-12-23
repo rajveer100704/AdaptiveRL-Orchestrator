@@ -1,0 +1,300 @@
+{
+  "timestamp_utc": "2026-12-16T07:51:23.822630+00:00",
+  "kind": "capacity",
+  "active": "models/ppo_capacity_v1.zip",
+  "candidate": "models/candidates/capacity_sim_s22.zip",
+  "scenarios": [
+    "reference_lifecycle",
+    "traffic_burst",
+    "worker_failures",
+    "delayed_provisioning"
+  ],
+  "seeds": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009
+  ],
+  "guardrails": {
+    "max_p95_increase_rel": 0.1,
+    "max_p99_increase_rel": 0.15,
+    "max_success_rate_drop_abs": 0.005,
+    "max_throughput_drop_rel": 0.02,
+    "max_cost_increase_rel": 0.1,
+    "max_failure_rate_increase_abs": 0.005,
+    "max_oscillation_increase_abs": 2.0,
+    "max_recovery_time_increase_rel": 0.25
+  },
+  "decision": "REJECT",
+  "reasons": [
+    "reference_lifecycle: p95_latency +112.7% vs limit +10%",
+    "traffic_burst: p95_latency +692.3% vs limit +10%",
+    "traffic_burst: p99_latency +249.2% vs limit +15%",
+    "traffic_burst: success_rate -0.1621 vs limit -0.005",
+    "traffic_burst: throughput -16.3% vs limit -2%",
+    "worker_failures: p95_latency +447.0% vs limit +10%",
+    "worker_failures: p99_latency +80.8% vs limit +15%",
+    "worker_failures: success_rate -0.0959 vs limit -0.005",
+    "worker_failures: throughput -10.0% vs limit -2%",
+    "delayed_provisioning: p95_latency +326.4% vs limit +10%",
+    "delayed_provisioning: p99_latency +24.7% vs limit +15%",
+    "delayed_provisioning: success_rate -0.0781 vs limit -0.005",
+    "delayed_provisioning: throughput -8.2% vs limit -2%"
+  ],
+  "per_scenario": {
+    "reference_lifecycle": {
+      "active": {
+        "latency_p95_s": 0.4356121510115444,
+        "latency_p99_s": 2.9790604590965755,
+        "success_rate": 0.9949366586585422,
+        "successful_rps": 17.330925925925925,
+        "cost_total": 157.1,
+        "request_failure_rate": 0.005063341341457774,
+        "scaling_oscillations": 0.0,
+        "recovery_time_mean_s": null
+      },
+      "candidate": {
+        "latency_p95_s": 0.9264334421225419,
+        "latency_p99_s": 3.3578746621368203,
+        "success_rate": 0.9949366586585422,
+        "successful_rps": 17.32462962962963,
+        "cost_total": 70.2,
+        "request_failure_rate": 0.005063341341457774,
+        "scaling_oscillations": 0.0,
+        "recovery_time_mean_s": null
+      },
+      "checks": [
+        {
+          "check": "p95_latency",
+          "passed": false,
+          "detail": "+112.7% vs limit +10%"
+        },
+        {
+          "check": "p99_latency",
+          "passed": true,
+          "detail": "+12.7% vs limit +15%"
+        },
+        {
+          "check": "success_rate",
+          "passed": true,
+          "detail": "+0.0000 vs limit -0.005"
+        },
+        {
+          "check": "throughput",
+          "passed": true,
+          "detail": "-0.0% vs limit -2%"
+        },
+        {
+          "check": "cost",
+          "passed": true,
+          "detail": "-55.3% vs limit +10%"
+        },
+        {
+          "check": "failure_rate",
+          "passed": true,
+          "detail": "+0.0000 vs limit +0.005"
+        },
+        {
+          "check": "oscillations",
+          "passed": true,
+          "detail": "+0.00 vs limit +2.0"
+        }
+      ],
+      "passed": false
+    },
+    "traffic_burst": {
+      "active": {
+        "latency_p95_s": 0.4902308876931366,
+        "latency_p99_s": 1.40500639110774,
+        "success_rate": 0.9951490244449124,
+        "successful_rps": 38.21092592592593,
+        "cost_total": 157.1,
+        "request_failure_rate": 0.004846196810941545,
+        "scaling_oscillations": 0.0,
+        "recovery_time_mean_s": null
+      },
+      "candidate": {
+        "latency_p95_s": 3.8840156114213036,
+        "latency_p99_s": 4.905702801596205,
+        "success_rate": 0.833015271415794,
+        "successful_rps": 31.98425925925926,
+        "cost_total": 70.2,
+        "request_failure_rate": 0.00436407253891026,
+        "scaling_oscillations": 0.0,
+        "recovery_time_mean_s": null
+      },
+      "checks": [
+        {
+          "check": "p95_latency",
+          "passed": false,
+          "detail": "+692.3% vs limit +10%"
+        },
+        {
+          "check": "p99_latency",
+          "passed": false,
+          "detail": "+249.2% vs limit +15%"
+        },
+        {
+          "check": "success_rate",
+          "passed": false,
+          "detail": "-0.1621 vs limit -0.005"
+        },
+        {
+          "check": "throughput",
+          "passed": false,
+          "detail": "-16.3% vs limit -2%"
+        },
+        {
+          "check": "cost",
+          "passed": true,
+          "detail": "-55.3% vs limit +10%"
+        },
+        {
+          "check": "failure_rate",
+          "passed": true,
+          "detail": "-0.0005 vs limit +0.005"
+        },
+        {
+          "check": "oscillations",
+          "passed": true,
+          "detail": "+0.00 vs limit +2.0"
+        }
+      ],
+      "passed": false
+    },
+    "worker_failures": {
+      "active": {
+        "latency_p95_s": 0.5679179213415503,
+        "latency_p99_s": 2.4121139288312414,
+        "success_rate": 0.9826974783323033,
+        "successful_rps": 34.94814814814815,
+        "cost_total": 155.78000000000003,
+        "request_failure_rate": 0.009899985408269753,
+        "scaling_oscillations": 0.0,
+        "recovery_time_mean_s": 30.486904761904764
+      },
+      "candidate": {
+        "latency_p95_s": 3.1066130776656764,
+        "latency_p99_s": 4.360240180962406,
+        "success_rate": 0.8868182026460822,
+        "successful_rps": 31.46222222222222,
+        "cost_total": 70.2,
+        "request_failure_rate": 0.010312493397122131,
+        "scaling_oscillations": 0.0,
+        "recovery_time_mean_s": 35.0
+      },
+      "checks": [
+        {
+          "check": "p95_latency",
+          "passed": false,
+          "detail": "+447.0% vs limit +10%"
+        },
+        {
+          "check": "p99_latency",
+          "passed": false,
+          "detail": "+80.8% vs limit +15%"
+        },
+        {
+          "check": "success_rate",
+          "passed": false,
+          "detail": "-0.0959 vs limit -0.005"
+        },
+        {
+          "check": "throughput",
+          "passed": false,
+          "detail": "-10.0% vs limit -2%"
+        },
+        {
+          "check": "cost",
+          "passed": true,
+          "detail": "-54.9% vs limit +10%"
+        },
+        {
+          "check": "failure_rate",
+          "passed": true,
+          "detail": "+0.0004 vs limit +0.005"
+        },
+        {
+          "check": "oscillations",
+          "passed": true,
+          "detail": "+0.00 vs limit +2.0"
+        },
+        {
+          "check": "recovery_time",
+          "passed": true,
+          "detail": "+14.8% vs limit +25%"
+        }
+      ],
+      "passed": false
+    },
+    "delayed_provisioning": {
+      "active": {
+        "latency_p95_s": 0.7673542794513678,
+        "latency_p99_s": 3.5630641951789044,
+        "success_rate": 0.9832691007553764,
+        "successful_rps": 51.57222222222223,
+        "cost_total": 157.411,
+        "request_failure_rate": 0.0050367131017448035,
+        "scaling_oscillations": 0.0,
+        "recovery_time_mean_s": null
+      },
+      "candidate": {
+        "latency_p95_s": 3.271744974850462,
+        "latency_p99_s": 4.444876122663624,
+        "success_rate": 0.9051413136301976,
+        "successful_rps": 47.36685185185185,
+        "cost_total": 70.2,
+        "request_failure_rate": 0.004824430574467666,
+        "scaling_oscillations": 0.0,
+        "recovery_time_mean_s": null
+      },
+      "checks": [
+        {
+          "check": "p95_latency",
+          "passed": false,
+          "detail": "+326.4% vs limit +10%"
+        },
+        {
+          "check": "p99_latency",
+          "passed": false,
+          "detail": "+24.7% vs limit +15%"
+        },
+        {
+          "check": "success_rate",
+          "passed": false,
+          "detail": "-0.0781 vs limit -0.005"
+        },
+        {
+          "check": "throughput",
+          "passed": false,
+          "detail": "-8.2% vs limit -2%"
+        },
+        {
+          "check": "cost",
+          "passed": true,
+          "detail": "-55.4% vs limit +10%"
+        },
+        {
+          "check": "failure_rate",
+          "passed": true,
+          "detail": "-0.0002 vs limit +0.005"
+        },
+        {
+          "check": "oscillations",
+          "passed": true,
+          "detail": "+0.00 vs limit +2.0"
+        }
+      ],
+      "passed": false
+    }
+  },
+  "candidate_sha256": "0fe84fb3d4ba8a975f6bf72ded8fcead7decc78694c126e0b791ffa730d7e60b",
+  "active_sha256": "96da3cc6118d320eef934c7717edbcf027c490f5d9cf2509053ca3e232c9eb5e",
+  "promoted": false
+}

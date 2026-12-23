@@ -1,3 +1,5 @@
+import os
+
 from opentelemetry import trace
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
@@ -5,14 +7,13 @@ from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExport
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.propagate import set_global_textmap
 from opentelemetry.propagators.b3 import B3MultiFormat
-import os
 
 def setup_tracing(service_name: str):
     resource = Resource.create({"service.name": service_name})
     provider = TracerProvider(resource=resource)
     
     # Send to Jaeger OTLP collector (default port 4317)
-    otlp_exporter = OTLPSpanExporter(endpoint="http://jaeger:4317", insecure=True)
+    otlp_exporter = OTLPSpanExporter(endpoint=os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://jaeger:4317"), insecure=True)
     processor = BatchSpanProcessor(otlp_exporter)
     provider.add_span_processor(processor)
     

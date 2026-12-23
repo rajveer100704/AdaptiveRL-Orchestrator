@@ -1,0 +1,16 @@
+# Scenario family 4: delayed and unreliable provisioning.
+# Provisioning time is log-normal (median 75 s, heavy tail) instead of the 30 s reference,
+# warming takes 30 s, 20 % of provisioning attempts fail and attempts exceeding the 180 s
+# timeout are abandoned. Load ramps up and then bursts, so capacity must be added early.
+name: delayed_provisioning
+family: provisioning
+lifecycle:
+  provisioning_s: {dist: lognormal, median: 75, sigma: 0.5, max: 400}
+  warming_s: 30
+  provisioning_failure_probability: 0.2
+  provisioning_timeout_s: 180
+workload:
+  base_rate: 25.0
+  rate_profile:
+    - {type: ramp, start_s: 100, end_s: 250, to_multiplier: 2.2}
+    - {type: burst, start_s: 380, duration_s: 60, multiplier: 1.6}
