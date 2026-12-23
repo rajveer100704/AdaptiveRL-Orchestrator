@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "simulated": true,
+    "env": "rl.sim_env.ClusterCapacityEnv (training distribution)",
+    "gamma": 0.99,
+    "decision_interval_s": 5,
+    "episodes": 16,
+    "scenario_seeds": [
+      5000,
+      5015
+    ],
+    "torch": "2.11.0+cpu",
+    "stable_baselines3": "2.8.0"
+  },
+  "policies": {
+    "uniform_random": {
+      "steps": 1920,
+      "episodes": 16,
+      "duration_s": 600,
+      "reward_per_step_mean": -8.3484,
+      "reward_per_step_std": 9.2068,
+      "reward_share": {
+        "cost": 0.1676,
+        "lost": 0.8,
+        "slow": 0.0324
+      },
+      "episode_return_mean": -1001.81,
+      "return_to_go_mean": -381.81,
+      "return_to_go_std": 282.06,
+      "r2_linear_obs_only_heldout": 0.0971,
+      "r2_linear_obs_plus_time_heldout": 0.355,
+      "r2_time_only_heldout": 0.2393,
+      "spawn_actions_issued": 1910,
+      "terminate_actions_issued": 1910,
+      "sim_spawns": 725,
+      "sim_spawns_blocked": 1185,
+      "sim_terminations": 660
+    },
+    "capacity_sim_s21": {
+      "steps": 1920,
+      "episodes": 16,
+      "duration_s": 600,
+      "reward_per_step_mean": -1.9868,
+      "reward_per_step_std": 1.415,
+      "reward_share": {
+        "cost": 0.9427,
+        "lost": 0.0285,
+        "slow": 0.0288
+      },
+      "episode_return_mean": -238.41,
+      "return_to_go_mean": -88.01,
+      "return_to_go_std": 47.29,
+      "r2_linear_obs_only_heldout": 0.4535,
+      "r2_linear_obs_plus_time_heldout": 0.7382,
+      "r2_time_only_heldout": 0.9227,
+      "spawn_actions_issued": 3829,
+      "terminate_actions_issued": 0,
+      "sim_spawns": 310,
+      "sim_spawns_blocked": 3519,
+      "sim_terminations": 0,
+      "trained_critic_explained_variance": -0.0,
+      "trained_critic_value_mean": -83.87
+    },
+    "capacity_sim_s22": {
+      "steps": 1920,
+      "episodes": 16,
+      "duration_s": 600,
+      "reward_per_step_mean": -2.984,
+      "reward_per_step_std": 8.5293,
+      "reward_share": {
+        "cost": 0.2178,
+        "lost": 0.6934,
+        "slow": 0.0887
+      },
+      "episode_return_mean": -358.08,
+      "return_to_go_mean": -152.69,
+      "return_to_go_std": 203.11,
+      "r2_linear_obs_only_heldout": 0.0452,
+      "r2_linear_obs_plus_time_heldout": 0.1119,
+      "r2_time_only_heldout": -0.0042,
+      "spawn_actions_issued": 0,
+      "terminate_actions_issued": 0,
+      "sim_spawns": 0,
+      "sim_spawns_blocked": 0,
+      "sim_terminations": 0,
+      "trained_critic_explained_variance": 0.0,
+      "trained_critic_value_mean": -83.86
+    }
+  }
+}
