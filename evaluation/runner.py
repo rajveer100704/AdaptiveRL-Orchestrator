@@ -13,6 +13,14 @@ Design
 * Runs are resumable: interrupting and re-running continues with the missing episodes.
 * Failed episodes are recorded with ``status: "error"`` and the traceback; aggregation reports
   them as missing instead of silently dropping them.
+* Fallback-ranking follow-up (``docs/fallback_ranking_followup_registration.yaml``): routers
+  ``ppo_r0`` / ``ppo_rank`` / ``ppo_ll`` / ``ppo_fixed`` (``rl/fallback_routers.py``), the
+  ``replay`` scaler (``replay_source: <strategy>``) and ``instrument: true`` produce instrumented
+  episodes with a compressed per-episode sidecar (``rl/episode_instrumentation.py``). A strategy
+  may be restricted to some scenarios (``scenarios: [...]``). Strategies without these keys keep
+  their records and episode keys unchanged.
+* The manifest names each run when it starts (``status: "started"``), so an interrupted run
+  still leaves its provenance; the same run entry is completed at the end.
 """
 
 from __future__ import annotations
@@ -37,6 +45,15 @@ import yaml
 
 from evaluation.metrics import METRIC_VERSION, compute_episode_metrics, downsample_timeseries, latency_histogram
 from rl.cluster_sim import SIM_VERSION, ClusterSimulator
+from rl.episode_instrumentation import (
+    RecordingScaler,
+    ReplayScaler,
+    action_sequence_sha256,
+    build_episode_instrumentation,
+    load_sidecar,
+    write_sidecar,
+)
+from rl.fallback_routers import FALLBACK_ROUTERS, ROUTER_RULES, FallbackPPORouter
 from rl.policies import NumpyMlpPolicy, checkpoint_metadata, make_router, make_scaler
 from rl.masked_router import MaskedPPORouter
 from rl.sim_env import PPORouterV2, PPOScalerV2, obs_version
@@ -83,7 +100,8 @@ def git_info() -> dict[str, Any]:
 
 # Code that produces raw episode records but is not in FINGERPRINT_FILES (hashed for provenance only;
 # never part of episode keys, so recording it cannot invalidate cached results).
-PROVENANCE_CODE_FILES = ("evaluation/runner.py", "rl/masked_router.py", "rl/sim_env.py")
+PROVENANCE_CODE_FILES = ("evaluation/runner.py", "rl/masked_router.py", "rl/sim_env.py",
+                         "rl/fallback_routers.py", "rl/episode_instrumentation.py")
 
 
 def _sha256_pair(path: Path) -> dict[str, str]:
@@ -121,6 +139,7 @@ def provenance_info(config_path: Path) -> dict[str, Any]:
         "experiment_config_file": {"path": cfg.as_posix(), **_sha256_pair(cfg_abs)},
         "uv_lock": _sha256_pair(lock) if lock.exists() else None,
         "masked_router_code_hash": masked_router_code_hash(),
+        "fallback_code_hash": fallback_code_hash(),
     }
 
 
@@ -183,10 +202,76 @@ def load_experiment(path: str | Path, seeds: int | None = None) -> ExperimentCon
     if seeds is not None:
         start = raw["evaluation_seeds"]["start"] if isinstance(raw["evaluation_seeds"], dict) else 0
         raw["evaluation_seeds"] = {"start": start, "count": int(seeds)}
+    validate_followup_strategies(raw)
     return ExperimentConfig(path=path, raw=raw)
 
 
-PPO_ROUTERS = ("ppo", "ppo_masked")  # routers that load a routing checkpoint
+PPO_ROUTERS = ("ppo", "ppo_masked") + FALLBACK_ROUTERS  # routers that load a routing checkpoint
+REPLAY_SCALER = "replay"
+
+
+def is_replay(spec: dict[str, Any]) -> bool:
+    return spec.get("scaler") == REPLAY_SCALER
+
+
+def is_instrumented(spec: dict[str, Any]) -> bool:
+    """Strategies of the fallback follow-up: they get a sidecar and an ``instrumentation`` block."""
+    return spec.get("router") in FALLBACK_ROUTERS or is_replay(spec) or spec.get("instrument") is True
+
+
+def strategy_scenarios(exp: ExperimentConfig, sname: str) -> list[str]:
+    """Scenarios a strategy runs in: the optional per-strategy ``scenarios`` filter, else all."""
+    only = exp.strategies[sname].get("scenarios")
+    return [s for s in exp.scenarios if only is None or s in only]
+
+
+def planned_episodes(exp: ExperimentConfig) -> list[tuple[str, int, str]]:
+    """(scenario, seed, strategy) of every planned episode, honouring per-strategy scenario filters."""
+    return [(scen, seed, sname) for scen in exp.scenarios for seed in exp.seeds
+            for sname in exp.strategies if scen in strategy_scenarios(exp, sname)]
+
+
+def full_dump_for(spec: dict[str, Any], scenario: str, seed: int) -> bool:
+    if not is_instrumented(spec) or int(seed) not in [int(s) for s in spec.get("full_dump_seeds") or []]:
+        return False
+    only = spec.get("full_dump_scenarios")
+    return only is None or scenario in only
+
+
+def validate_followup_strategies(raw: dict[str, Any]) -> None:
+    """Checks for the follow-up keys (scenario filters, full dumps, replay sources)."""
+    scenarios = list(raw["scenarios"])
+    strategies = raw["strategies"]
+    for sname, spec in strategies.items():
+        for key in ("scenarios", "full_dump_scenarios"):
+            if key in spec:
+                only = spec[key]
+                if not isinstance(only, list) or not only or any(s not in scenarios for s in only):
+                    raise ValueError(f"strategy {sname}: '{key}' must be a non-empty list of experiment scenarios")
+        if "full_dump_seeds" in spec and not is_instrumented(spec):
+            raise ValueError(f"strategy {sname}: full_dump_seeds needs an instrumented strategy")
+        if spec["router"] in FALLBACK_ROUTERS and spec.get("router_kwargs"):
+            raise ValueError(f"strategy {sname}: fallback routers take no router_kwargs")
+        if "replay_source" in spec and not is_replay(spec):
+            raise ValueError(f"strategy {sname}: replay_source needs scaler: replay")
+        if not is_replay(spec):
+            continue
+        src_name = spec.get("replay_source")
+        if src_name not in strategies:
+            raise ValueError(f"strategy {sname}: replay_source {src_name!r} is not a strategy of this experiment")
+        src = strategies[src_name]
+        if spec["router"] not in FALLBACK_ROUTERS:
+            raise ValueError(f"strategy {sname}: action replay needs one of the routers {FALLBACK_ROUTERS}")
+        if src.get("router") != "ppo_r0" or src.get("scaler") != "threshold":
+            raise ValueError(f"strategy {sname}: replay source {src_name} must be router ppo_r0 with scaler threshold")
+        if str(src.get("routing_checkpoint", "routing")) != str(spec.get("routing_checkpoint", "routing")):
+            raise ValueError(f"strategy {sname}: replay source {src_name} must use the same routing checkpoint")
+        if spec.get("scaler_kwargs"):
+            raise ValueError(f"strategy {sname}: the replay scaler takes no scaler_kwargs")
+        mine = spec.get("scenarios") or scenarios
+        theirs = src.get("scenarios") or scenarios
+        if any(s not in theirs for s in mine):
+            raise ValueError(f"strategy {sname}: replay source {src_name} does not run in every scenario of {sname}")
 
 
 def strategy_checkpoints(spec: dict[str, Any]) -> list[str]:
@@ -213,6 +298,18 @@ def masked_router_code_hash() -> str:
     return hashlib.sha256(code).hexdigest()[:16]
 
 
+FALLBACK_CODE_FILES = ("rl/fallback_routers.py", "rl/episode_instrumentation.py")
+
+
+def fallback_code_hash() -> str:
+    """Hash of the follow-up router and instrumentation code (part of instrumented episode keys only)."""
+    h = hashlib.sha256()
+    for rel in FALLBACK_CODE_FILES:
+        h.update(rel.encode())
+        h.update((REPO_ROOT / rel).read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:16]
+
+
 def checkpoint_identity(meta: dict[str, Any]) -> str:
     """Hash that identifies a checkpoint *and* the code that builds its observations.
 
@@ -225,7 +322,8 @@ def checkpoint_identity(meta: dict[str, Any]) -> str:
     return str(meta["sha256"])
 
 
-def episode_key(fingerprint: str, scen_hash: str, seed: int, sname: str, spec: dict, ckpt_hashes: dict[str, str]) -> str:
+def episode_key(fingerprint: str, scen_hash: str, seed: int, sname: str, spec: dict, ckpt_hashes: dict[str, str],
+                replay_source_key: str | None = None) -> str:
     ident = {
         "schema": RECORD_SCHEMA_VERSION,
         "sim": SIM_VERSION,
@@ -241,6 +339,13 @@ def episode_key(fingerprint: str, scen_hash: str, seed: int, sname: str, spec: d
     if spec.get("router") == "ppo_masked":
         # only masked strategies depend on rl/masked_router.py; keys of all other strategies are unchanged
         ident["masked_router_code"] = masked_router_code_hash()
+    if is_instrumented(spec):
+        # only follow-up strategies depend on the fallback router / instrumentation code
+        ident["fallback_code"] = fallback_code_hash()
+    if is_replay(spec):
+        if not replay_source_key:
+            raise ValueError(f"replay strategy {sname} needs its source episode key")
+        ident["replay_source_key"] = replay_source_key
     return sha256_text(canonical_json(ident))
 
 
@@ -255,11 +360,19 @@ def _run_task(payload: dict[str, Any]) -> list[dict[str, Any]]:
     thash = trace.trace_hash()
     gen_s = time.time() - t0
     out = []
-    for sname, spec, key in payload["jobs"]:
+    # action replay: a replay strategy runs after its source; sources found in this task hand their
+    # recorded actions over in-process, cached sources arrive pre-verified in payload["replay_sources"]
+    jobs = sorted(payload["jobs"], key=lambda j: is_replay(j[1]))  # stable: config order otherwise
+    needed_sources = {str(spec["replay_source"]) for _, spec, _ in jobs if is_replay(spec)}
+    produced: dict[str, dict[str, Any]] = {}
+    duration = int(cfg["duration_s"])
+    interval = int((cfg.get("control") or {}).get("decision_interval_s", 1))
+    for sname, spec, key in jobs:
         rec: dict[str, Any] = {"episode_key": key, "strategy": sname, "trace_hash": thash,
                                "n_requests": trace.n_requests, "seeds": trace.seeds.as_dict(),
                                "trace_generation_s": round(gen_s, 4)}
         t1 = time.time()
+        instrumented = is_instrumented(spec)
         try:
             rpol = policies.get(str(spec.get("routing_checkpoint", "routing")))
             cpol = policies.get(str(spec.get("capacity_checkpoint", "capacity")))
@@ -268,14 +381,26 @@ def _run_task(payload: dict[str, Any]) -> list[dict[str, Any]]:
                 if rpol is None:
                     raise ValueError("ppo_masked router requires a routing checkpoint")
                 router = MaskedPPORouter(rpol, **(spec.get("router_kwargs") or {}))
+            elif spec["router"] in FALLBACK_ROUTERS:
+                if rpol is None:
+                    raise ValueError(f"{spec['router']} router requires a routing checkpoint")
+                router = FallbackPPORouter(rpol, ROUTER_RULES[spec["router"]],
+                                           full_dump=full_dump_for(spec, cfg["name"], seed))
             elif spec["router"] == "ppo" and rpol is not None and obs_version(rpol) == "v2":
                 router = PPORouterV2(rpol)
             else:
                 router = make_router(spec["router"], rpol, **(spec.get("router_kwargs") or {}))
-            if spec["scaler"] == "ppo" and cpol is not None and obs_version(cpol) == "v2":
+            replay_src: dict[str, Any] | None = None
+            scaler: Any
+            if is_replay(spec):
+                replay_src = _replay_source(sname, spec, produced, payload)
+                scaler = ReplayScaler(replay_src["action_ticks"], replay_src["actions"])
+            elif spec["scaler"] == "ppo" and cpol is not None and obs_version(cpol) == "v2":
                 scaler = PPOScalerV2(cpol, **(spec.get("scaler_kwargs") or {}))
             else:
                 scaler = make_scaler(spec["scaler"], cpol, **(spec.get("scaler_kwargs") or {}))
+            if instrumented:
+                scaler = RecordingScaler(scaler)
             res = ClusterSimulator(trace, router, scaler).run()
             rec["status"] = "ok"
             rec["metrics"] = compute_episode_metrics(res, cfg)
@@ -292,13 +417,52 @@ def _run_task(payload: dict[str, Any]) -> list[dict[str, Any]]:
                     "finish_s": [None if x != x else round(float(x), 4) for x in res.finish_s],
                     "cold": [bool(x) for x in res.cold],
                 }
+            if instrumented:
+                info, arrays = build_episode_instrumentation(res, router, scaler, interval, duration, replay_src)
+                if payload.get("sidecar_dir") is None:
+                    raise ValueError("instrumented strategies need a sidecar directory")
+                rec["sidecar"] = write_sidecar(Path(payload["sidecar_dir"]), key, arrays, REPO_ROOT)
+                rec["instrumentation"] = info
+                if replay_src is not None:
+                    rec["replay_source_key"] = replay_src["source_key"]
+                    rec["replay_source_action_sha256"] = replay_src["action_sha256"]
+                if sname in needed_sources:
+                    produced[sname] = {"source_key": key, "action_sha256": info["action_sequence_sha256"],
+                                       **{k: arrays[k] for k in _REPLAY_SOURCE_ARRAYS}}
         except Exception as exc:  # keep going; record the failure explicitly
             rec["status"] = "error"
             rec["error"] = f"{type(exc).__name__}: {exc}"
             rec["traceback"] = traceback.format_exc()
+            if instrumented:
+                for k in ("metrics", "sidecar", "instrumentation", "replay_source_key", "replay_source_action_sha256"):
+                    rec.pop(k, None)
+            if sname in needed_sources:
+                produced[sname] = {"error": f"replay source {sname} failed in this task: {rec['error']}"}
         rec["wall_time_s"] = round(time.time() - t1, 3)
         out.append(rec)
     return out
+
+
+_REPLAY_SOURCE_ARRAYS = ("action_ticks", "actions", "final_pool", "snapshots", "snapshot_identity", "realized")
+
+
+def _replay_source(sname: str, spec: dict[str, Any], produced: dict[str, dict[str, Any]],
+                   payload: dict[str, Any]) -> dict[str, Any]:
+    """Recorded actions (and comparison arrays) of a replay strategy's source episode, or raise."""
+    src_name = str(spec["replay_source"])
+    expected_key = (payload.get("replay_source_keys") or {}).get(sname)
+    src = produced.get(src_name)
+    if src is None:
+        src = (payload.get("replay_sources") or {}).get(sname)
+    if src is None:
+        raise ValueError(f"replay source {src_name} is missing: it neither ran in this task nor has a cached record")
+    if "error" in src:
+        raise ValueError(str(src["error"]))
+    if expected_key is not None and src["source_key"] != expected_key:
+        raise ValueError(f"replay source {src_name} has episode key {src['source_key']}, expected {expected_key}")
+    if action_sequence_sha256(src["action_ticks"], src["actions"]) != src["action_sha256"]:
+        raise ValueError(f"replay source {src_name}: recorded actions do not match their action-sequence sha256")
+    return src
 
 
 # --------------------------------------------------------------------------- orchestration
@@ -350,13 +514,55 @@ def plan_experiment(exp: ExperimentConfig) -> dict[str, Any]:
     ckpt_hashes = {k: checkpoint_identity(v) for k, v in ckpt_meta.items()}
     fp = code_fingerprint()
     keys = {}
-    for scen in exp.scenarios:
-        sh = scenario_hash(scen_cfgs[scen])
-        for seed in exp.seeds:
-            for sname, spec in exp.strategies.items():
-                keys[(scen, seed, sname)] = episode_key(fp, sh, seed, sname, spec, ckpt_hashes)
+    scen_hashes = {scen: scenario_hash(scen_cfgs[scen]) for scen in exp.scenarios}
+    planned = planned_episodes(exp)
+    # sources first (a replay key contains its source's key), then insert in the usual order
+    direct = {(scen, seed, sname): episode_key(fp, scen_hashes[scen], seed, sname, exp.strategies[sname], ckpt_hashes)
+              for scen, seed, sname in planned if not is_replay(exp.strategies[sname])}
+    for scen, seed, sname in planned:
+        spec = exp.strategies[sname]
+        if is_replay(spec):
+            src_key = direct[(scen, seed, str(spec["replay_source"]))]
+            keys[(scen, seed, sname)] = episode_key(fp, scen_hashes[scen], seed, sname, spec, ckpt_hashes,
+                                                    replay_source_key=src_key)
+        else:
+            keys[(scen, seed, sname)] = direct[(scen, seed, sname)]
     return {"scenario_cfgs": scen_cfgs, "checkpoints": ckpt_meta, "checkpoint_hashes": ckpt_hashes,
             "fingerprint": fp, "keys": keys}
+
+
+def _load_cached_replay_source(rec: dict[str, Any] | None, src_name: str, src_key: str) -> dict[str, Any]:
+    """Recorded actions of a cached source episode, after verifying the sidecar and action hashes."""
+    if rec is None:
+        return {"error": f"replay source {src_name} has no successful record (episode key {src_key})"}
+    try:
+        ref = rec.get("sidecar")
+        info = rec.get("instrumentation") or {}
+        if not ref or "action_sequence_sha256" not in info:
+            raise ValueError("record has no sidecar or no action-sequence sha256")
+        arrays = load_sidecar(ref, REPO_ROOT)  # verifies the sidecar sha256
+        digest = action_sequence_sha256(arrays["action_ticks"], arrays["actions"])
+        if digest != info["action_sequence_sha256"]:
+            raise ValueError(f"action-sequence sha256 {digest} != recorded {info['action_sequence_sha256']}")
+        return {"source_key": src_key, "action_sha256": digest, **{k: arrays[k] for k in _REPLAY_SOURCE_ARRAYS}}
+    except Exception as exc:
+        return {"error": f"cached replay source {src_name} ({src_key}) is unusable: {type(exc).__name__}: {exc}"}
+
+
+def _write_manifest(path: Path, top: dict[str, Any], run_entry: dict[str, Any]) -> None:
+    """Update the experiment-level fields and insert or replace this run's entry (atomic write)."""
+    manifest = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"runs": []}
+    manifest.update(top)
+    runs = manifest.setdefault("runs", [])
+    for i, r in enumerate(runs):
+        if r.get("run_id") == run_entry["run_id"]:
+            runs[i] = run_entry
+            break
+    else:
+        runs.append(run_entry)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(manifest, indent=2, default=str), encoding="utf-8")
+    os.replace(tmp, path)
 
 
 def run_experiment(
@@ -389,6 +595,7 @@ def run_experiment(
         policies[kind] = NumpyMlpPolicy.from_sb3(REPO_ROOT / meta["path"])
 
     save_traces = bool(exp.raw.get("save_request_traces", False)) if save_request_traces is None else save_request_traces
+    sidecar_dir = dirs["raw"] / "sidecars"
     tasks = []
     reused = 0
     for scen in exp.scenarios:
@@ -397,6 +604,8 @@ def run_experiment(
             jobs = []
             cached = []
             for sname, spec in exp.strategies.items():
+                if (scen, seed, sname) not in plan["keys"]:
+                    continue  # strategy restricted to other scenarios
                 key = plan["keys"][(scen, seed, sname)]
                 if key in existing:
                     cached.append(existing[key])
@@ -411,8 +620,23 @@ def run_experiment(
                     else:
                         reused += 1
             if jobs:
-                tasks.append({"scenario_cfg": cfg, "seed": seed, "jobs": jobs, "policies": policies,
-                              "save_request_traces": save_traces})
+                task: dict[str, Any] = {"scenario_cfg": cfg, "seed": seed, "jobs": jobs, "policies": policies,
+                                        "save_request_traces": save_traces}
+                if any(is_instrumented(spec) for _, spec, _ in jobs):
+                    job_names = {j[0] for j in jobs}
+                    replay_keys: dict[str, str] = {}
+                    replay_sources: dict[str, dict[str, Any]] = {}
+                    for sname, spec, _ in jobs:
+                        if not is_replay(spec):
+                            continue
+                        src = str(spec["replay_source"])
+                        src_key = plan["keys"][(scen, seed, src)]
+                        replay_keys[sname] = src_key
+                        if src not in job_names:  # cached source: load and verify its recorded actions
+                            replay_sources[sname] = _load_cached_replay_source(existing.get(src_key), src, src_key)
+                    task.update({"sidecar_dir": str(sidecar_dir), "replay_source_keys": replay_keys,
+                                 "replay_sources": replay_sources})
+                tasks.append(task)
     total_eps = sum(len(t["jobs"]) for t in tasks)
     log(f"[{exp.name}] {len(plan['keys'])} episodes planned, {reused} reused from cache, {total_eps} to run "
         f"in {len(tasks)} (scenario, seed) tasks")
@@ -431,6 +655,48 @@ def run_experiment(
         "python": env["python"],
         "os": env["os"],
     }
+    manifest_path = dirs["raw"] / "manifest.json"
+    expected = set(plan["keys"].values())
+
+    def manifest_top() -> dict[str, Any]:
+        all_records = read_records(episodes_path)
+        ok_keys = {r["episode_key"] for r in all_records if r.get("status") == "ok"}
+        return {
+            "experiment": exp.name,
+            "experiment_config": exp.raw,
+            "experiment_config_path": exp.path.as_posix(),
+            "code_fingerprint": plan["fingerprint"],
+            "fingerprint_files": list(FINGERPRINT_FILES),
+            "git": git,
+            "environment": env,
+            "versions": {"sim": SIM_VERSION, "trace": TRACE_VERSION, "metrics": METRIC_VERSION,
+                         "record_schema": RECORD_SCHEMA_VERSION},
+            "checkpoints": plan["checkpoints"],
+            "scenarios": {n: {"hash": scenario_hash(c), "family": c.get("family")}
+                          for n, c in plan["scenario_cfgs"].items()},
+            "evaluation_seeds": exp.seeds,
+            "strategies": exp.strategies,
+            "expected_episodes": len(expected),
+            "completed_episodes": len(expected & ok_keys),
+            "complete": expected <= ok_keys,
+            "episodes_file": episodes_path.name,
+            "episodes_file_sha256": file_sha256(episodes_path) if episodes_path.exists() else None,
+            "episodes_file_records": len(all_records),
+        }
+
+    # code, config, lock and git state captured before the first episode ran (run_provenance);
+    # checkpoints and environment come from the plan resolved at the start of this run
+    provenance = {**run_provenance, "environment": env,
+                  "checkpoints": {k: v["sha256"] for k, v in plan["checkpoints"].items()},
+                  "checkpoint_identities": plan["checkpoint_hashes"],
+                  "scenarios": exp.scenarios,
+                  "evaluation_seeds": {"first": exp.seeds[0], "last": exp.seeds[-1], "count": len(exp.seeds)}
+                  if exp.seeds else None}
+    run_entry: dict[str, Any] = {"run_id": run_id, "status": "started", "started_utc": started,
+                                 "episodes_planned_to_run": total_eps, "episodes_reused": reused,
+                                 "provenance": provenance}
+    _write_manifest(manifest_path, manifest_top(), run_entry)  # an interrupted run still names itself
+
     n_ok = n_err = 0
     t_start = time.time()
     if tasks:
@@ -481,47 +747,16 @@ def run_experiment(
                         log(f"  [{done}/{len(tasks)}] {task['scenario_cfg']['name']} seed={task['seed']} "
                             f"({len(task['jobs'])} strategies) {time.time() - t_start:.0f}s")
 
-    manifest_path = dirs["raw"] / "manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"runs": []}
-    expected = set(plan["keys"].values())
-    all_records = read_records(episodes_path)
-    ok_keys = {r["episode_key"] for r in all_records if r.get("status") == "ok"}
-    complete = expected <= ok_keys
-    manifest.update({
-        "experiment": exp.name,
-        "experiment_config": exp.raw,
-        "experiment_config_path": exp.path.as_posix(),
-        "code_fingerprint": plan["fingerprint"],
-        "fingerprint_files": list(FINGERPRINT_FILES),
-        "git": git,
-        "environment": env,
-        "versions": {"sim": SIM_VERSION, "trace": TRACE_VERSION, "metrics": METRIC_VERSION,
-                     "record_schema": RECORD_SCHEMA_VERSION},
-        "checkpoints": plan["checkpoints"],
-        "scenarios": {n: {"hash": scenario_hash(c), "family": c.get("family")} for n, c in plan["scenario_cfgs"].items()},
-        "evaluation_seeds": exp.seeds,
-        "strategies": exp.strategies,
-        "expected_episodes": len(expected),
-        "completed_episodes": len(expected & ok_keys),
-        "complete": complete,
-        "episodes_file": episodes_path.name,
-        "episodes_file_sha256": file_sha256(episodes_path) if episodes_path.exists() else None,
-        "episodes_file_records": len(all_records),
-    })
-    manifest["runs"].append({
-        "run_id": run_id, "started_utc": started, "finished_utc": _dt.datetime.now(_dt.timezone.utc).isoformat(),
+    top = manifest_top()
+    complete = bool(top["complete"])
+    run_entry = {
+        "run_id": run_id, "status": "complete" if complete else "incomplete",
+        "started_utc": started, "finished_utc": _dt.datetime.now(_dt.timezone.utc).isoformat(),
         "episodes_run_ok": n_ok, "episodes_run_error": n_err, "episodes_reused": reused,
         "wall_time_s": round(time.time() - t_start, 1),
-        # code, config, lock and git state captured before the first episode ran (run_provenance);
-        # checkpoints and environment come from the plan resolved at the start of this run
-        "provenance": {**run_provenance, "environment": env,
-                       "checkpoints": {k: v["sha256"] for k, v in plan["checkpoints"].items()},
-                       "checkpoint_identities": plan["checkpoint_hashes"],
-                       "scenarios": exp.scenarios,
-                       "evaluation_seeds": {"first": exp.seeds[0], "last": exp.seeds[-1], "count": len(exp.seeds)}
-                       if exp.seeds else None},
-    })
-    manifest_path.write_text(json.dumps(manifest, indent=2, default=str), encoding="utf-8")
+        "provenance": provenance,
+    }
+    _write_manifest(manifest_path, top, run_entry)
     log(f"[{exp.name}] ran {n_ok} ok / {n_err} errors, reused {reused}; complete={complete}; "
         f"raw records -> {episodes_path.relative_to(REPO_ROOT) if episodes_path.is_relative_to(REPO_ROOT) else episodes_path}")
     return {"experiment": exp.name, "ok": n_ok, "errors": n_err, "reused": reused, "complete": complete,

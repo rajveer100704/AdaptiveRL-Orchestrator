@@ -64,3 +64,8 @@ benchmarks/results/reports/routing_decisions/fallback_decisions.jsonl
 # Local backup of uv.lock taken before the torch 2.13 upgrade. The same lock is in git history
 # (the commit before 9770f95), so the copy is redundant.
 benchmarks/results/reports/phase2/uv.lock.pre-torch-2.13
+
+# Fallback-ranking follow-up: raw episode records and per-episode sidecars stay local (large);
+# manifests, config snapshots, aggregates and reports are tracked.
+benchmarks/results/followup_*/raw/*/episodes.jsonl
+benchmarks/results/followup_*/raw/*/sidecars/

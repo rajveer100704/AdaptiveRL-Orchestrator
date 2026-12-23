@@ -1,0 +1,38 @@
+# G0 simulator-unchanged regression of the fallback-ranking follow-up (registration
+# docs/fallback_ranking_followup_registration.yaml, version 1.0,
+# sha256 faf3194fefbdc3c6589bb4744321262d66f4e1e7c60e13a10b2972d235a3bda4, go_no_go.G0_instrumentation).
+#
+# Identical strategies, scenarios, checkpoints and settings to configs/experiments/masked_routing_holdout.yaml
+# (frozen), seeds 7000-7001 only: 8 strategies x 4 families x 2 seeds = 64 episodes. Their episode keys equal
+# the frozen holdout records' keys (verified by tests/test_fallback_routers.py); all metrics must be
+# bit-identical to those records. Run in its own --results-root, never in benchmarks/results.
+name: fallback_followup_g0_regression
+description: "G0 simulator-unchanged regression: masked_routing_holdout strategies, seeds 7000-7001"
+scenarios: [normal_nonstationary, traffic_burst, worker_failures, delayed_provisioning]
+evaluation_seeds: {start: 7000, count: 2}
+checkpoints:
+  routing: models/candidates/routing_sim_s13.zip
+  routing_v1: models/ppo_v2.zip
+strategies:
+  # routing only: fixed initial topology, only the routing rule differs
+  least_loaded_static: {router: least_loaded, scaler: static, groups: [routing, baseline]}
+  ppo_v2_static:       {router: ppo, routing_checkpoint: routing_v1, scaler: static, groups: [routing]}
+  s13_static:          {router: ppo, scaler: static, groups: [routing]}
+  s13_masked_static:   {router: ppo_masked, scaler: static, groups: [routing]}
+  # with the heuristic autoscaler (where Phase 2 fallbacks were measured)
+  ll_threshold:        {router: least_loaded, scaler: threshold, groups: [threshold, baseline]}
+  ppo_v2_threshold:    {router: ppo, routing_checkpoint: routing_v1, scaler: threshold, groups: [threshold]}
+  s13_threshold:       {router: ppo, scaler: threshold, groups: [threshold]}
+  s13_masked_threshold: {router: ppo_masked, scaler: threshold, groups: [threshold]}
+# Pre-registered paired comparisons (Holm-adjusted across comparisons x primary metrics by aggregate).
+# Primary: the first two (effect of masking). Others: masked vs heuristics, and replications.
+comparisons:
+  - [s13_masked_threshold, s13_threshold]
+  - [s13_masked_static, s13_static]
+  - [s13_masked_threshold, ll_threshold]
+  - [s13_masked_static, least_loaded_static]
+  - [s13_threshold, ll_threshold]
+  - [ppo_v2_threshold, ll_threshold]
+  - [ppo_v2_static, least_loaded_static]
+workers: 2
+save_request_traces: false
