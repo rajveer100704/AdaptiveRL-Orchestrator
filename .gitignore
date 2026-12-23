@@ -67,5 +67,5 @@ benchmarks/results/reports/phase2/uv.lock.pre-torch-2.13
 
 # Fallback-ranking follow-up: raw episode records and per-episode sidecars stay local (large);
 # manifests, config snapshots, aggregates and reports are tracked.
-benchmarks/results/followup_*/raw/*/episodes.jsonl
-benchmarks/results/followup_*/raw/*/sidecars/
+benchmarks/results/followup*/raw/*/episodes.jsonl
+benchmarks/results/followup*/raw/*/sidecars/
