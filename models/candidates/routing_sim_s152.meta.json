@@ -1,0 +1,49 @@
+{
+  "trained_utc": "2026-12-23T10:25:32.191541+00:00",
+  "checkpoint_sha256": "04da51f23cb8d6ce900f0c49181240906129d451788dd4d5c898dacab23e73d9",
+  "python": "3.11.0",
+  "os": "Windows-10-10.0.26100-SP0",
+  "packages": {
+    "stable-baselines3": "2.8.0",
+    "torch": "2.11.0+cpu",
+    "gymnasium": "1.2.3",
+    "numpy": "2.4.4"
+  },
+  "training_seed": 152,
+  "vec_env_seeds": [
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159
+  ],
+  "kind": "routing",
+  "env_version": "sim-env-v2.0",
+  "obs_version": "v2",
+  "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+  "reward": {
+    "lost_penalty": 6.0,
+    "quality_weight": 2.0,
+    "fallback_penalty": 0.5
+  },
+  "total_timesteps": 303104,
+  "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+  "hyperparameters": {
+    "n_steps": 1024,
+    "batch_size": 512,
+    "n_epochs": 10,
+    "learning_rate": 0.0003,
+    "gamma": 0.95,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5
+  },
+  "n_envs": 8,
+  "vec_env": "DummyVecEnv",
+  "wall_time_s": 1757.0,
+  "progress_csv": "routing_sim_s152.progress.csv"
+}

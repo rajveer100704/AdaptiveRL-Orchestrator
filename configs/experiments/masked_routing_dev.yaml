@@ -1,0 +1,44 @@
+# Masked routing evaluation, development seeds (registered 2026-12-16, before any run).
+#
+# Question: does restricting the frozen routing_sim_s13 policy to eligible pools at inference
+# (router "ppo_masked", rl/masked_router.py) change outcomes vs the unmasked policy and the heuristics?
+# No policy is trained or tuned. ppo_masked has no free parameters (deterministic argmax over
+# eligible actions), so nothing is selected on the development seeds.
+#
+# Seed protocol (leakage audit in docs/masked_routing_evaluation_plan.md):
+#   development 6000-6009: pipeline/sanity check and variance estimate only; no decisions are
+#                          taken from its outcome except "holdout may run" (no errors, complete).
+#   holdout     7000-7019: the only seeds used for claims; reported whatever the result.
+# Disjoint from: Phase 1 main/smoke 0-19, pipeline regression dry run 0-4, validation and routing
+# diagnostics 1000-1009, Phase 2 ablation 2000-2019, regression gates 3000-3009, capacity
+# diagnostic env-reset seeds 5000-5015, training vec-env seeds 11-29, training trace seeds >= 1,000,000.
+name: masked_routing_dev
+description: "Masked vs unmasked s13 routing vs ppo_v2 vs least-loaded, development seeds 6000-6009"
+scenarios: [normal_nonstationary, traffic_burst, worker_failures, delayed_provisioning]
+evaluation_seeds: {start: 6000, count: 10}
+checkpoints:
+  routing: models/candidates/routing_sim_s13.zip
+  routing_v1: models/ppo_v2.zip
+strategies:
+  # routing only: fixed initial topology, only the routing rule differs
+  least_loaded_static: {router: least_loaded, scaler: static, groups: [routing, baseline]}
+  ppo_v2_static:       {router: ppo, routing_checkpoint: routing_v1, scaler: static, groups: [routing]}
+  s13_static:          {router: ppo, scaler: static, groups: [routing]}
+  s13_masked_static:   {router: ppo_masked, scaler: static, groups: [routing]}
+  # with the heuristic autoscaler (where Phase 2 fallbacks were measured)
+  ll_threshold:        {router: least_loaded, scaler: threshold, groups: [threshold, baseline]}
+  ppo_v2_threshold:    {router: ppo, routing_checkpoint: routing_v1, scaler: threshold, groups: [threshold]}
+  s13_threshold:       {router: ppo, scaler: threshold, groups: [threshold]}
+  s13_masked_threshold: {router: ppo_masked, scaler: threshold, groups: [threshold]}
+# Pre-registered paired comparisons (Holm-adjusted across comparisons x primary metrics by aggregate).
+# Primary: the first two (effect of masking). Others: masked vs heuristics, and replications.
+comparisons:
+  - [s13_masked_threshold, s13_threshold]
+  - [s13_masked_static, s13_static]
+  - [s13_masked_threshold, ll_threshold]
+  - [s13_masked_static, least_loaded_static]
+  - [s13_threshold, ll_threshold]
+  - [ppo_v2_threshold, ll_threshold]
+  - [ppo_v2_static, least_loaded_static]
+workers: 2
+save_request_traces: false

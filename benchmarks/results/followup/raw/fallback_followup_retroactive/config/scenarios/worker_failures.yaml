@@ -1,0 +1,109 @@
+name: worker_failures
+duration_s: 600
+warmup_s: 60
+drain_s: 30
+pools:
+  cpu:
+    slots: 8
+    base_service_s: 0.3
+    complexity_service_s: 0.1
+    cost_per_s: 0.01
+    memory_mb: 8000
+    quality_degradation: 0.0
+    initial_workers: 1
+  gpu:
+    slots: 4
+    base_service_s: 0.05
+    complexity_service_s: 0.1
+    cost_per_s: 0.1
+    memory_mb: 16000
+    quality_degradation: 0.0
+    initial_workers: 1
+  quantized:
+    slots: 6
+    base_service_s: 0.1
+    complexity_service_s: 0.1
+    cost_per_s: 0.02
+    memory_mb: 8000
+    quality_degradation: 0.05
+    initial_workers: 1
+models:
+  model_tiny:
+    size_mb: 500
+    load_time_s: 0.05
+  model_medium:
+    size_mb: 3000
+    load_time_s: 0.5
+  model_large:
+    size_mb: 7000
+    load_time_s: 3.0
+  default:
+    size_mb: 1000
+    load_time_s: 0.2
+lifecycle:
+  provisioning_s:
+    dist: constant
+    value: 30
+  warming_s: 15
+  provisioning_failure_probability: 0.1
+  provisioning_timeout_s: 180
+  spawn_cooldown_s: 30
+  max_spawns_per_decision: 1
+  max_workers_per_pool: 10
+  min_workers_per_pool: 0
+  heartbeat_interval_s: 5
+  heartbeat_timeout_s: 15
+  cold_start_multiplier: 1.0
+request:
+  timeout_s: 5.0
+  max_queue_per_pool: 1000
+cost:
+  unit: modeled cost units (CU)
+  spawn_cost: 1.0
+  provisioning_cost_fraction: 1.0
+workload:
+  base_rate: 35.0
+  complexity:
+  - 0.1
+  - 0.9
+  popularity:
+    model_tiny: 0.5
+    model_medium: 0.3
+    model_large: 0.1
+    default: 0.1
+  popularity_shifts: []
+  rate_profile:
+  - type: sinusoid
+    amplitude: 0.2
+    period_s: 240
+    phase_s: 0
+failures:
+  request_error_probability: 0.01
+  random_crash_rate_per_worker_hour: 6.0
+  events:
+  - type: crash
+    at_s: 150
+    pool: cpu
+    count: 1
+  - type: stall
+    at_s: 220
+    pool: quantized
+    count: 1
+    duration_s: 45
+  - type: correlated_crash
+    at_s: 300
+    pool: gpu
+    fraction: 1.0
+  - type: crash
+    at_s: 420
+    pool: cpu
+    count: 1
+  - type: correlated_crash
+    at_s: 480
+    pool: quantized
+    fraction: 0.5
+  auto_restart: true
+  restart_delay_s: 20
+control:
+  decision_interval_s: 1
+family: failures

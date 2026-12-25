@@ -1,0 +1,482 @@
+{
+  "runs": [
+    {
+      "run_id": "20261225T121417Z-d4078e21",
+      "status": "complete",
+      "started_utc": "2026-12-25T12:14:17.158056+00:00",
+      "finished_utc": "2026-12-25T12:21:14.061477+00:00",
+      "episodes_run_ok": 80,
+      "episodes_run_error": 0,
+      "episodes_reused": 0,
+      "wall_time_s": 401.2,
+      "provenance": {
+        "git_head": "8ff0fb3e04ccd4d95db26c78e225f4d9eb66921b",
+        "git_branch": "research/fallback-ranking-followup",
+        "working_tree_dirty": true,
+        "tracked_changes": [],
+        "untracked_files": [
+          "benchmarks/results/followup/aggregated/fallback_followup_exploratory/comparisons.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_exploratory/episodes.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_exploratory/pareto.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_exploratory/summary.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_exploratory/summary.json",
+          "benchmarks/results/followup/aggregated/fallback_followup_holdout/comparisons.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_holdout/episodes.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_holdout/pareto.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_holdout/summary.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_holdout/summary.json",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/config/experiment.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/config/scenarios/delayed_provisioning.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/config/scenarios/normal_nonstationary.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/config/scenarios/traffic_burst.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/config/scenarios/worker_failures.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/manifest.json",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/segments.jsonl",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/config/experiment.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/config/scenarios/delayed_provisioning.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/config/scenarios/normal_nonstationary.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/config/scenarios/traffic_burst.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/config/scenarios/worker_failures.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/manifest.json",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/segments.jsonl",
+          "benchmarks/results/followup/raw/fallback_followup_retroactive/segments.jsonl",
+          "benchmarks/results/followup/reports/fallback_followup_holdout/analysis.json",
+          "benchmarks/results/followup/reports/fallback_followup_holdout/analysis.md"
+        ],
+        "code_files": {
+          "evaluation/metrics.py": {
+            "sha256": "855abeacca9fbd54a1bea89495875defc932e04c2e8c06bb2d6c8e9e6c2be1db",
+            "sha256_lf": "855abeacca9fbd54a1bea89495875defc932e04c2e8c06bb2d6c8e9e6c2be1db"
+          },
+          "evaluation/runner.py": {
+            "sha256": "c81c81826f21b97378740d73c94c15a7e8dd79f01f0bbaff7621c9b506f5b211",
+            "sha256_lf": "c81c81826f21b97378740d73c94c15a7e8dd79f01f0bbaff7621c9b506f5b211"
+          },
+          "rl/cluster_sim.py": {
+            "sha256": "5244a47227f7b0fb6705a958f7c4c3e60272a9c65e34fa588acbf5a2d2f7cfb1",
+            "sha256_lf": "cf259f6c95d3395698319815040408d801dd052f45e4dfed959553d3ae229045"
+          },
+          "rl/episode_instrumentation.py": {
+            "sha256": "e9545b32c1f3632987269b7f6a77bc0bdd661757ee5abcdde82ec04dad867413",
+            "sha256_lf": "803a4960bad04b0a8e1171acc415b9eb762103eb8dd86e2b2dfd6eeeb466de4d"
+          },
+          "rl/fallback_routers.py": {
+            "sha256": "3ff05af1ff844b229879e3f5504ba7db5cdb6b209496cb0410ead480520a66fb",
+            "sha256_lf": "ac4ad49e9be02c0c1d5af66c2b8a113464ec572071b07da2bee22feed319f222"
+          },
+          "rl/masked_router.py": {
+            "sha256": "b2419abbcb732cc7ee0bef8174152b1d94768e5c026319b0e74275e9f75573d5",
+            "sha256_lf": "b2419abbcb732cc7ee0bef8174152b1d94768e5c026319b0e74275e9f75573d5"
+          },
+          "rl/policies.py": {
+            "sha256": "4a00dae69d0d838f3b95f920c59dc878fb16a07a6d1adc32178fb3c3ef593daf",
+            "sha256_lf": "4b3056ac271c6d3f59fe4afaded9b36113720ecd687efbc26ca589b725ee4fc1"
+          },
+          "rl/scenarios.py": {
+            "sha256": "ec43fa82eb18683a19591206ebdb929311242ffae74eb96bd28095efae4250d1",
+            "sha256_lf": "1e04349934b0260624d8d739d49724e0f53620944d07197985b7d38644fe0392"
+          },
+          "rl/sim_env.py": {
+            "sha256": "c2a1df7535dae312147df33f4d74781d84bd1bdd4a95d07f44ba258461b4c19c",
+            "sha256_lf": "e006f279b6d91db6ac17905b5e512ea0fc4fff0921c0b583c6a2202cfb62861f"
+          },
+          "routing/policy_core.py": {
+            "sha256": "ec1547d864452c7853342d36109a2961473d7ac850b16e89d64f9bc83f38bc89",
+            "sha256_lf": "cdee7688a11e9302f685caa0fb5bfd5566163502e4bc17a0c2676078eed31654"
+          }
+        },
+        "experiment_config_file": {
+          "path": "configs/experiments/fallback_followup_retroactive.yaml",
+          "sha256": "29a9499e328b55a0f4d59350b9538c9f1820e7ebe81986e55ded7abeb82897c7",
+          "sha256_lf": "29a9499e328b55a0f4d59350b9538c9f1820e7ebe81986e55ded7abeb82897c7"
+        },
+        "uv_lock": {
+          "sha256": "fa58d68772aebca47827d73d9d055c59d6fa542a5073beca50c12c059fbe847e",
+          "sha256_lf": "fa58d68772aebca47827d73d9d055c59d6fa542a5073beca50c12c059fbe847e"
+        },
+        "masked_router_code_hash": "b2419abbcb732cc7",
+        "fallback_code_hash": "16cb037e54638806",
+        "environment": {
+          "python": "3.11.0",
+          "implementation": "CPython",
+          "os": "Windows-10-10.0.26100-SP0",
+          "machine": "AMD64",
+          "packages": {
+            "numpy": "2.4.4",
+            "gymnasium": "1.2.3",
+            "stable-baselines3": "2.8.0",
+            "torch": "2.11.0+cpu",
+            "pyyaml": "6.0.4",
+            "matplotlib": "3.10.9",
+            "pandas": "3.0.2"
+          }
+        },
+        "checkpoints": {
+          "routing": "576bbeb52546914e2875c2a8823805cb57e34f2de9ce99ffd11554a8a1f96aea"
+        },
+        "checkpoint_identities": {
+          "routing": "576bbeb52546914e2875c2a8823805cb57e34f2de9ce99ffd11554a8a1f96aea+e006f279b6d91db6"
+        },
+        "scenarios": [
+          "normal_nonstationary",
+          "traffic_burst",
+          "worker_failures",
+          "delayed_provisioning"
+        ],
+        "evaluation_seeds": {
+          "first": 7000,
+          "last": 7019,
+          "count": 20
+        }
+      },
+      "only_strategies": [
+        "s13_r1_static"
+      ],
+      "episodes_expected_in_run": 80,
+      "episodes_completed_in_run": 80
+    },
+    {
+      "run_id": "20261225T122115Z-61ea437b",
+      "status": "complete",
+      "started_utc": "2026-12-25T12:21:15.117302+00:00",
+      "finished_utc": "2026-12-25T12:27:04.926606+00:00",
+      "episodes_run_ok": 80,
+      "episodes_run_error": 0,
+      "episodes_reused": 0,
+      "wall_time_s": 349.1,
+      "provenance": {
+        "git_head": "8ff0fb3e04ccd4d95db26c78e225f4d9eb66921b",
+        "git_branch": "research/fallback-ranking-followup",
+        "working_tree_dirty": true,
+        "tracked_changes": [],
+        "untracked_files": [
+          "benchmarks/results/followup/aggregated/fallback_followup_exploratory/comparisons.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_exploratory/episodes.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_exploratory/pareto.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_exploratory/summary.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_exploratory/summary.json",
+          "benchmarks/results/followup/aggregated/fallback_followup_holdout/comparisons.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_holdout/episodes.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_holdout/pareto.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_holdout/summary.csv",
+          "benchmarks/results/followup/aggregated/fallback_followup_holdout/summary.json",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/config/experiment.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/config/scenarios/delayed_provisioning.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/config/scenarios/normal_nonstationary.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/config/scenarios/traffic_burst.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/config/scenarios/worker_failures.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/manifest.json",
+          "benchmarks/results/followup/raw/fallback_followup_exploratory/segments.jsonl",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/config/experiment.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/config/scenarios/delayed_provisioning.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/config/scenarios/normal_nonstationary.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/config/scenarios/traffic_burst.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/config/scenarios/worker_failures.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/manifest.json",
+          "benchmarks/results/followup/raw/fallback_followup_holdout/segments.jsonl",
+          "benchmarks/results/followup/raw/fallback_followup_retroactive/config/experiment.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_retroactive/config/scenarios/delayed_provisioning.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_retroactive/config/scenarios/normal_nonstationary.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_retroactive/config/scenarios/traffic_burst.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_retroactive/config/scenarios/worker_failures.yaml",
+          "benchmarks/results/followup/raw/fallback_followup_retroactive/manifest.json",
+          "benchmarks/results/followup/raw/fallback_followup_retroactive/segments.jsonl",
+          "benchmarks/results/followup/reports/fallback_followup_exploratory/analysis.json",
+          "benchmarks/results/followup/reports/fallback_followup_exploratory/analysis.md",
+          "benchmarks/results/followup/reports/fallback_followup_holdout/analysis.json",
+          "benchmarks/results/followup/reports/fallback_followup_holdout/analysis.md"
+        ],
+        "code_files": {
+          "evaluation/metrics.py": {
+            "sha256": "855abeacca9fbd54a1bea89495875defc932e04c2e8c06bb2d6c8e9e6c2be1db",
+            "sha256_lf": "855abeacca9fbd54a1bea89495875defc932e04c2e8c06bb2d6c8e9e6c2be1db"
+          },
+          "evaluation/runner.py": {
+            "sha256": "c81c81826f21b97378740d73c94c15a7e8dd79f01f0bbaff7621c9b506f5b211",
+            "sha256_lf": "c81c81826f21b97378740d73c94c15a7e8dd79f01f0bbaff7621c9b506f5b211"
+          },
+          "rl/cluster_sim.py": {
+            "sha256": "5244a47227f7b0fb6705a958f7c4c3e60272a9c65e34fa588acbf5a2d2f7cfb1",
+            "sha256_lf": "cf259f6c95d3395698319815040408d801dd052f45e4dfed959553d3ae229045"
+          },
+          "rl/episode_instrumentation.py": {
+            "sha256": "e9545b32c1f3632987269b7f6a77bc0bdd661757ee5abcdde82ec04dad867413",
+            "sha256_lf": "803a4960bad04b0a8e1171acc415b9eb762103eb8dd86e2b2dfd6eeeb466de4d"
+          },
+          "rl/fallback_routers.py": {
+            "sha256": "3ff05af1ff844b229879e3f5504ba7db5cdb6b209496cb0410ead480520a66fb",
+            "sha256_lf": "ac4ad49e9be02c0c1d5af66c2b8a113464ec572071b07da2bee22feed319f222"
+          },
+          "rl/masked_router.py": {
+            "sha256": "b2419abbcb732cc7ee0bef8174152b1d94768e5c026319b0e74275e9f75573d5",
+            "sha256_lf": "b2419abbcb732cc7ee0bef8174152b1d94768e5c026319b0e74275e9f75573d5"
+          },
+          "rl/policies.py": {
+            "sha256": "4a00dae69d0d838f3b95f920c59dc878fb16a07a6d1adc32178fb3c3ef593daf",
+            "sha256_lf": "4b3056ac271c6d3f59fe4afaded9b36113720ecd687efbc26ca589b725ee4fc1"
+          },
+          "rl/scenarios.py": {
+            "sha256": "ec43fa82eb18683a19591206ebdb929311242ffae74eb96bd28095efae4250d1",
+            "sha256_lf": "1e04349934b0260624d8d739d49724e0f53620944d07197985b7d38644fe0392"
+          },
+          "rl/sim_env.py": {
+            "sha256": "c2a1df7535dae312147df33f4d74781d84bd1bdd4a95d07f44ba258461b4c19c",
+            "sha256_lf": "e006f279b6d91db6ac17905b5e512ea0fc4fff0921c0b583c6a2202cfb62861f"
+          },
+          "routing/policy_core.py": {
+            "sha256": "ec1547d864452c7853342d36109a2961473d7ac850b16e89d64f9bc83f38bc89",
+            "sha256_lf": "cdee7688a11e9302f685caa0fb5bfd5566163502e4bc17a0c2676078eed31654"
+          }
+        },
+        "experiment_config_file": {
+          "path": "configs/experiments/fallback_followup_retroactive.yaml",
+          "sha256": "29a9499e328b55a0f4d59350b9538c9f1820e7ebe81986e55ded7abeb82897c7",
+          "sha256_lf": "29a9499e328b55a0f4d59350b9538c9f1820e7ebe81986e55ded7abeb82897c7"
+        },
+        "uv_lock": {
+          "sha256": "fa58d68772aebca47827d73d9d055c59d6fa542a5073beca50c12c059fbe847e",
+          "sha256_lf": "fa58d68772aebca47827d73d9d055c59d6fa542a5073beca50c12c059fbe847e"
+        },
+        "masked_router_code_hash": "b2419abbcb732cc7",
+        "fallback_code_hash": "16cb037e54638806",
+        "environment": {
+          "python": "3.11.0",
+          "implementation": "CPython",
+          "os": "Windows-10-10.0.26100-SP0",
+          "machine": "AMD64",
+          "packages": {
+            "numpy": "2.4.4",
+            "gymnasium": "1.2.3",
+            "stable-baselines3": "2.8.0",
+            "torch": "2.11.0+cpu",
+            "pyyaml": "6.0.4",
+            "matplotlib": "3.10.9",
+            "pandas": "3.0.2"
+          }
+        },
+        "checkpoints": {
+          "routing": "576bbeb52546914e2875c2a8823805cb57e34f2de9ce99ffd11554a8a1f96aea"
+        },
+        "checkpoint_identities": {
+          "routing": "576bbeb52546914e2875c2a8823805cb57e34f2de9ce99ffd11554a8a1f96aea+e006f279b6d91db6"
+        },
+        "scenarios": [
+          "normal_nonstationary",
+          "traffic_burst",
+          "worker_failures",
+          "delayed_provisioning"
+        ],
+        "evaluation_seeds": {
+          "first": 7000,
+          "last": 7019,
+          "count": 20
+        }
+      },
+      "only_strategies": [
+        "s13_r1_threshold"
+      ],
+      "episodes_expected_in_run": 80,
+      "episodes_completed_in_run": 80
+    }
+  ],
+  "experiment": "fallback_followup_retroactive",
+  "experiment_config": {
+    "name": "fallback_followup_retroactive",
+    "description": "D11 retroactive ppo_rank (R1) check, s13, frozen holdout seeds 7000-7019",
+    "registration": {
+      "path": "docs/fallback_ranking_followup_registration.yaml",
+      "version": "1.0",
+      "sha256": "faf3194fefbdc3c6589bb4744321262d66f4e1e7c60e13a10b2972d235a3bda4",
+      "sha256_lf": "faf3194fefbdc3c6589bb4744321262d66f4e1e7c60e13a10b2972d235a3bda4"
+    },
+    "scenarios": [
+      "normal_nonstationary",
+      "traffic_burst",
+      "worker_failures",
+      "delayed_provisioning"
+    ],
+    "evaluation_seeds": {
+      "start": 7000,
+      "count": 20
+    },
+    "checkpoints": {
+      "routing": "models/candidates/routing_sim_s13.zip"
+    },
+    "strategies": {
+      "s13_r1_static": {
+        "router": "ppo_rank",
+        "scaler": "static",
+        "groups": [
+          "r1",
+          "static"
+        ]
+      },
+      "s13_r1_threshold": {
+        "router": "ppo_rank",
+        "scaler": "threshold",
+        "groups": [
+          "r1",
+          "threshold"
+        ]
+      }
+    },
+    "comparisons": [],
+    "workers": 1,
+    "save_request_traces": false
+  },
+  "experiment_config_path": "configs/experiments/fallback_followup_retroactive.yaml",
+  "code_fingerprint": "72d079644d021a59f000a591371bafa5f674205eda92d958984fd60dc29a6494",
+  "fingerprint_files": [
+    "rl/scenarios.py",
+    "rl/cluster_sim.py",
+    "rl/policies.py",
+    "routing/policy_core.py",
+    "evaluation/metrics.py"
+  ],
+  "git": {
+    "commit": "8ff0fb3e04ccd4d95db26c78e225f4d9eb66921b",
+    "branch": "research/fallback-ranking-followup",
+    "simulation_code_dirty": false
+  },
+  "environment": {
+    "python": "3.11.0",
+    "implementation": "CPython",
+    "os": "Windows-10-10.0.26100-SP0",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.4.4",
+      "gymnasium": "1.2.3",
+      "stable-baselines3": "2.8.0",
+      "torch": "2.11.0+cpu",
+      "pyyaml": "6.0.4",
+      "matplotlib": "3.10.9",
+      "pandas": "3.0.2"
+    }
+  },
+  "versions": {
+    "sim": "cluster-sim-v1",
+    "trace": "trace-v1",
+    "metrics": "metrics-v1",
+    "record_schema": "episode-record-v1"
+  },
+  "checkpoints": {
+    "routing": {
+      "path": "models/candidates/routing_sim_s13.zip",
+      "sha256": "576bbeb52546914e2875c2a8823805cb57e34f2de9ce99ffd11554a8a1f96aea",
+      "sb3_version": "2.8.0",
+      "system_info": "- OS: Windows-10-10.0.26100-SP0 10.0.26100\n- Python: 3.11.0\n- Stable-Baselines3: 2.8.0\n- PyTorch: 2.11.0+cpu\n- GPU Enabled: False\n- Numpy: 2.4.4\n- Cloudpickle: 3.1.2\n- Gymnasium: 1.2.3",
+      "training": {
+        "trained_utc": "2026-12-14T16:26:03.977561+00:00",
+        "checkpoint_sha256": "576bbeb52546914e2875c2a8823805cb57e34f2de9ce99ffd11554a8a1f96aea",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 13,
+        "vec_env_seeds": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "wall_time_s": 370.1,
+        "progress_csv": "routing_sim_s13.progress.csv"
+      }
+    }
+  },
+  "scenarios": {
+    "normal_nonstationary": {
+      "hash": "1bc7ac34bb8381d98c6d5268a9970298567a7d4145f4091e3d9d8984d3a59455",
+      "family": "normal"
+    },
+    "traffic_burst": {
+      "hash": "ea01755adbfdb9db1949afb517bb1335e0ff7b582f0eb0864520cf4908211372",
+      "family": "burst"
+    },
+    "worker_failures": {
+      "hash": "f1acc24f09dbd82aac589342a68890d82ce1171c59a8ad65033076d5f7434b50",
+      "family": "failures"
+    },
+    "delayed_provisioning": {
+      "hash": "eb4a6ae34d95ec0196762ae135d7303338e1473cd7e107895d40486a4d999c7e",
+      "family": "provisioning"
+    }
+  },
+  "evaluation_seeds": [
+    7000,
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006,
+    7007,
+    7008,
+    7009,
+    7010,
+    7011,
+    7012,
+    7013,
+    7014,
+    7015,
+    7016,
+    7017,
+    7018,
+    7019
+  ],
+  "strategies": {
+    "s13_r1_static": {
+      "router": "ppo_rank",
+      "scaler": "static",
+      "groups": [
+        "r1",
+        "static"
+      ]
+    },
+    "s13_r1_threshold": {
+      "router": "ppo_rank",
+      "scaler": "threshold",
+      "groups": [
+        "r1",
+        "threshold"
+      ]
+    }
+  },
+  "expected_episodes": 160,
+  "completed_episodes": 160,
+  "complete": true,
+  "episodes_file": "episodes.jsonl",
+  "episodes_file_sha256": "e52ad7226517b5374c17cc82f35256ff204e1589dd0d535f94dbf2a98332557b",
+  "episodes_file_records": 160
+}

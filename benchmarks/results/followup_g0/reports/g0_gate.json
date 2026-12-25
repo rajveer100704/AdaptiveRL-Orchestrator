@@ -1,0 +1,24 @@
+{
+  "gate": "G0",
+  "passed": true,
+  "regression": {
+    "episodes": 64,
+    "expected": 64,
+    "identical": 64,
+    "mismatches": []
+  },
+  "self_replay": {
+    "replay_episodes": 10,
+    "expected": 10,
+    "identical": 10,
+    "mismatches": []
+  },
+  "compared_excluding": [
+    "experiment",
+    "git",
+    "run_id",
+    "timestamp_utc",
+    "trace_generation_s",
+    "wall_time_s"
+  ]
+}

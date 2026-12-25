@@ -1,0 +1,957 @@
+{
+  "meta": {
+    "simulated": true,
+    "simulator": "cluster-sim-v1",
+    "scaler": "threshold",
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009
+    ],
+    "scenarios": [
+      "normal_nonstationary",
+      "traffic_burst",
+      "worker_failures",
+      "delayed_provisioning"
+    ],
+    "python": "3.11.0",
+    "numpy": "2.4.4",
+    "torch": "2.11.0+cpu",
+    "stable_baselines3": "2.8.0",
+    "reward_components_note": "training-definition reward with realised latency (diagnostic only)"
+  },
+  "routers": {
+    "least_loaded": {
+      "checkpoint_sha256": null,
+      "scenarios": {
+        "normal_nonstationary": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 220023,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.2427,
+            "gpu": 0.5154,
+            "quantized": 0.2419
+          },
+          "effective_share": {
+            "cpu": 0.2427,
+            "gpu": 0.5154,
+            "quantized": 0.2419
+          },
+          "mean_action_probs": null,
+          "chosen_to_effective": {
+            "cpu->cpu": 53408,
+            "gpu->gpu": 113395,
+            "quantized->quantized": 53220
+          },
+          "status": {
+            "success": 218650,
+            "failed_error": 1071,
+            "timeout_late": 277,
+            "timeout_queue": 25
+          }
+        },
+        "traffic_burst": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 222292,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.2531,
+            "gpu": 0.4792,
+            "quantized": 0.2677
+          },
+          "effective_share": {
+            "cpu": 0.2531,
+            "gpu": 0.4792,
+            "quantized": 0.2677
+          },
+          "mean_action_probs": null,
+          "chosen_to_effective": {
+            "cpu->cpu": 56260,
+            "gpu->gpu": 106520,
+            "quantized->quantized": 59512
+          },
+          "status": {
+            "success": 214377,
+            "failed_error": 1076,
+            "timeout_late": 3309,
+            "timeout_queue": 3530
+          }
+        },
+        "worker_failures": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 214339,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.2664,
+            "gpu": 0.4476,
+            "quantized": 0.286
+          },
+          "effective_share": {
+            "cpu": 0.2664,
+            "gpu": 0.4476,
+            "quantized": 0.286
+          },
+          "mean_action_probs": null,
+          "chosen_to_effective": {
+            "cpu->cpu": 57108,
+            "gpu->gpu": 95932,
+            "quantized->quantized": 61299
+          },
+          "status": {
+            "success": 204655,
+            "failed_error": 2041,
+            "failed_crash": 222,
+            "timeout_queue": 4287,
+            "timeout_late": 3134
+          }
+        },
+        "delayed_provisioning": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 297679,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.2383,
+            "gpu": 0.4964,
+            "quantized": 0.2653
+          },
+          "effective_share": {
+            "cpu": 0.2383,
+            "gpu": 0.4964,
+            "quantized": 0.2653
+          },
+          "mean_action_probs": null,
+          "chosen_to_effective": {
+            "cpu->cpu": 70938,
+            "gpu->gpu": 147770,
+            "quantized->quantized": 78971
+          },
+          "status": {
+            "success": 293863,
+            "failed_error": 1499,
+            "timeout_late": 1570,
+            "timeout_queue": 747
+          }
+        }
+      }
+    },
+    "ppo_v2": {
+      "checkpoint_sha256": "472df9cbbcd8bec164aa93c0f13c877252f832dae7ef3b260187bd26682e2fcf",
+      "scenarios": {
+        "normal_nonstationary": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 220023,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0,
+            "gpu": 1.0,
+            "quantized": 0.0
+          },
+          "effective_share": {
+            "cpu": 0.0,
+            "gpu": 1.0,
+            "quantized": 0.0
+          },
+          "mean_action_probs": {
+            "cpu": 0.0919,
+            "gpu": 0.7725,
+            "quantized": 0.1356
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 220023
+          },
+          "status": {
+            "success": 218952,
+            "failed_error": 1071
+          }
+        },
+        "traffic_burst": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 222292,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0,
+            "gpu": 1.0,
+            "quantized": 0.0
+          },
+          "effective_share": {
+            "cpu": 0.0,
+            "gpu": 1.0,
+            "quantized": 0.0
+          },
+          "mean_action_probs": {
+            "cpu": 0.096,
+            "gpu": 0.7591,
+            "quantized": 0.1449
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 222292
+          },
+          "status": {
+            "success": 209301,
+            "failed_error": 1051,
+            "timeout_late": 4771,
+            "timeout_queue": 7169
+          }
+        },
+        "worker_failures": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 214339,
+          "router_fallbacks": 2152,
+          "fallbacks_policy_chose_ineligible": 2152,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0286,
+            "gpu": 0.9499,
+            "quantized": 0.0215
+          },
+          "effective_share": {
+            "cpu": 0.0345,
+            "gpu": 0.9399,
+            "quantized": 0.0257
+          },
+          "mean_action_probs": {
+            "cpu": 0.1206,
+            "gpu": 0.7073,
+            "quantized": 0.172
+          },
+          "ineligibility_reasons": {
+            "crashed_detected_replacement_pending": 2152
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 201448,
+            "gpu->cpu": 1271,
+            "gpu->quantized": 881,
+            "cpu->cpu": 6120,
+            "quantized->quantized": 4619
+          },
+          "status": {
+            "success": 199475,
+            "failed_error": 1997,
+            "failed_crash": 81,
+            "timeout_queue": 9691,
+            "timeout_late": 3095
+          },
+          "status_after_fallback": {
+            "success": 410,
+            "timeout_late": 756,
+            "timeout_queue": 977,
+            "failed_error": 5,
+            "failed_crash": 4
+          }
+        },
+        "delayed_provisioning": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 297679,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0,
+            "gpu": 1.0,
+            "quantized": 0.0
+          },
+          "effective_share": {
+            "cpu": 0.0,
+            "gpu": 1.0,
+            "quantized": 0.0
+          },
+          "mean_action_probs": {
+            "cpu": 0.0945,
+            "gpu": 0.7605,
+            "quantized": 0.1449
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 297679
+          },
+          "status": {
+            "success": 265949,
+            "failed_error": 1470,
+            "timeout_late": 22452,
+            "timeout_queue": 7808
+          }
+        }
+      }
+    },
+    "routing_sim_s11": {
+      "checkpoint_sha256": "3f239d5bc9ca63216216d082d9cba5534ed2f9bf3b74e43df321b4905c7a1745",
+      "scenarios": {
+        "normal_nonstationary": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 220023,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.001,
+            "gpu": 0.9947,
+            "quantized": 0.0043
+          },
+          "effective_share": {
+            "cpu": 0.001,
+            "gpu": 0.9947,
+            "quantized": 0.0043
+          },
+          "mean_action_probs": {
+            "cpu": 0.025,
+            "gpu": 0.9379,
+            "quantized": 0.0371
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 218862,
+            "quantized->quantized": 941,
+            "cpu->cpu": 220
+          },
+          "status": {
+            "success": 218952,
+            "failed_error": 1071
+          }
+        },
+        "traffic_burst": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 222292,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0139,
+            "gpu": 0.9573,
+            "quantized": 0.0288
+          },
+          "effective_share": {
+            "cpu": 0.0139,
+            "gpu": 0.9573,
+            "quantized": 0.0288
+          },
+          "mean_action_probs": {
+            "cpu": 0.0504,
+            "gpu": 0.8839,
+            "quantized": 0.0657
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 212801,
+            "quantized->quantized": 6408,
+            "cpu->cpu": 3083
+          },
+          "status": {
+            "success": 221198,
+            "failed_error": 1094
+          }
+        },
+        "worker_failures": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 214339,
+          "router_fallbacks": 8419,
+          "fallbacks_policy_chose_ineligible": 8419,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0074,
+            "gpu": 0.9707,
+            "quantized": 0.0219
+          },
+          "effective_share": {
+            "cpu": 0.0287,
+            "gpu": 0.9383,
+            "quantized": 0.033
+          },
+          "mean_action_probs": {
+            "cpu": 0.0433,
+            "gpu": 0.8995,
+            "quantized": 0.0572
+          },
+          "ineligibility_reasons": {
+            "crashed_detected_replacement_pending": 8410,
+            "active_heartbeat_stale": 9
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 200985,
+            "quantized->quantized": 3613,
+            "cpu->cpu": 1322,
+            "gpu->cpu": 3802,
+            "gpu->quantized": 3280,
+            "quantized->cpu": 1037,
+            "quantized->gpu": 36,
+            "cpu->gpu": 92,
+            "cpu->quantized": 172
+          },
+          "status": {
+            "success": 200429,
+            "failed_error": 2005,
+            "failed_crash": 84,
+            "timeout_queue": 9342,
+            "timeout_late": 2479
+          },
+          "status_after_fallback": {
+            "success": 2222,
+            "failed_error": 42,
+            "timeout_late": 2440,
+            "timeout_queue": 3699,
+            "failed_crash": 16
+          }
+        },
+        "delayed_provisioning": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 297679,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0047,
+            "gpu": 0.9473,
+            "quantized": 0.048
+          },
+          "effective_share": {
+            "cpu": 0.0047,
+            "gpu": 0.9473,
+            "quantized": 0.048
+          },
+          "mean_action_probs": {
+            "cpu": 0.073,
+            "gpu": 0.8246,
+            "quantized": 0.1024
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 282006,
+            "quantized->quantized": 14274,
+            "cpu->cpu": 1399
+          },
+          "status": {
+            "success": 296178,
+            "failed_error": 1501
+          }
+        }
+      }
+    },
+    "routing_sim_s12": {
+      "checkpoint_sha256": "50eb8f949c565e25e14e1d549829484208061c917bdf9fb6cee5e0dc0f66ae26",
+      "scenarios": {
+        "normal_nonstationary": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 220023,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0,
+            "gpu": 0.9966,
+            "quantized": 0.0034
+          },
+          "effective_share": {
+            "cpu": 0.0,
+            "gpu": 0.9966,
+            "quantized": 0.0034
+          },
+          "mean_action_probs": {
+            "cpu": 0.0095,
+            "gpu": 0.9672,
+            "quantized": 0.0232
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 219267,
+            "quantized->quantized": 756
+          },
+          "status": {
+            "success": 218952,
+            "failed_error": 1071
+          }
+        },
+        "traffic_burst": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 222292,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0,
+            "gpu": 0.9646,
+            "quantized": 0.0354
+          },
+          "effective_share": {
+            "cpu": 0.0,
+            "gpu": 0.9646,
+            "quantized": 0.0354
+          },
+          "mean_action_probs": {
+            "cpu": 0.0292,
+            "gpu": 0.9233,
+            "quantized": 0.0475
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 214413,
+            "quantized->quantized": 7879
+          },
+          "status": {
+            "success": 218804,
+            "failed_error": 1091,
+            "timeout_late": 1522,
+            "timeout_queue": 875
+          }
+        },
+        "worker_failures": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 214339,
+          "router_fallbacks": 8105,
+          "fallbacks_policy_chose_ineligible": 8105,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0038,
+            "gpu": 0.9739,
+            "quantized": 0.0223
+          },
+          "effective_share": {
+            "cpu": 0.0251,
+            "gpu": 0.9379,
+            "quantized": 0.037
+          },
+          "mean_action_probs": {
+            "cpu": 0.0249,
+            "gpu": 0.9293,
+            "quantized": 0.0458
+          },
+          "ineligibility_reasons": {
+            "crashed_detected_replacement_pending": 8105
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 200993,
+            "quantized->quantized": 4461,
+            "gpu->cpu": 4311,
+            "gpu->quantized": 3442,
+            "cpu->cpu": 780,
+            "quantized->cpu": 286,
+            "cpu->quantized": 28,
+            "quantized->gpu": 38
+          },
+          "status": {
+            "success": 201656,
+            "failed_error": 2020,
+            "failed_crash": 79,
+            "timeout_queue": 7754,
+            "timeout_late": 2830
+          },
+          "status_after_fallback": {
+            "success": 1423,
+            "failed_error": 39,
+            "timeout_late": 2748,
+            "timeout_queue": 3887,
+            "failed_crash": 8
+          }
+        },
+        "delayed_provisioning": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 297679,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0,
+            "gpu": 0.9518,
+            "quantized": 0.0482
+          },
+          "effective_share": {
+            "cpu": 0.0,
+            "gpu": 0.9518,
+            "quantized": 0.0482
+          },
+          "mean_action_probs": {
+            "cpu": 0.0386,
+            "gpu": 0.8666,
+            "quantized": 0.0948
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 283326,
+            "quantized->quantized": 14353
+          },
+          "status": {
+            "success": 296178,
+            "failed_error": 1501
+          }
+        }
+      }
+    },
+    "routing_sim_s13": {
+      "checkpoint_sha256": "576bbeb52546914e2875c2a8823805cb57e34f2de9ce99ffd11554a8a1f96aea",
+      "scenarios": {
+        "normal_nonstationary": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 220023,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0,
+            "gpu": 0.9953,
+            "quantized": 0.0047
+          },
+          "effective_share": {
+            "cpu": 0.0,
+            "gpu": 0.9953,
+            "quantized": 0.0047
+          },
+          "mean_action_probs": {
+            "cpu": 0.0082,
+            "gpu": 0.9543,
+            "quantized": 0.0376
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 218978,
+            "quantized->quantized": 1045
+          },
+          "status": {
+            "success": 218952,
+            "failed_error": 1071
+          }
+        },
+        "traffic_burst": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 222292,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0,
+            "gpu": 0.9595,
+            "quantized": 0.0405
+          },
+          "effective_share": {
+            "cpu": 0.0,
+            "gpu": 0.9595,
+            "quantized": 0.0405
+          },
+          "mean_action_probs": {
+            "cpu": 0.0205,
+            "gpu": 0.9116,
+            "quantized": 0.0679
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 213289,
+            "quantized->quantized": 9003
+          },
+          "status": {
+            "success": 218452,
+            "failed_error": 1086,
+            "timeout_late": 1838,
+            "timeout_queue": 916
+          }
+        },
+        "worker_failures": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 214339,
+          "router_fallbacks": 7265,
+          "fallbacks_policy_chose_ineligible": 7265,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0036,
+            "gpu": 0.9569,
+            "quantized": 0.0394
+          },
+          "effective_share": {
+            "cpu": 0.0233,
+            "gpu": 0.9282,
+            "quantized": 0.0485
+          },
+          "mean_action_probs": {
+            "cpu": 0.023,
+            "gpu": 0.9115,
+            "quantized": 0.0655
+          },
+          "ineligibility_reasons": {
+            "crashed_detected_replacement_pending": 7265
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 198850,
+            "quantized->quantized": 7469,
+            "cpu->cpu": 755,
+            "gpu->cpu": 3356,
+            "gpu->quantized": 2904,
+            "quantized->cpu": 883,
+            "quantized->gpu": 96,
+            "cpu->quantized": 26
+          },
+          "status": {
+            "success": 204401,
+            "failed_error": 2046,
+            "failed_crash": 79,
+            "timeout_queue": 5644,
+            "timeout_late": 2169
+          },
+          "status_after_fallback": {
+            "success": 1757,
+            "timeout_late": 2120,
+            "timeout_queue": 3342,
+            "failed_error": 38,
+            "failed_crash": 8
+          }
+        },
+        "delayed_provisioning": {
+          "seeds": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009
+          ],
+          "decisions": 297679,
+          "router_fallbacks": 0,
+          "fallbacks_policy_chose_ineligible": 0,
+          "fallbacks_no_eligible_pool": 0,
+          "chosen_share": {
+            "cpu": 0.0,
+            "gpu": 0.9503,
+            "quantized": 0.0497
+          },
+          "effective_share": {
+            "cpu": 0.0,
+            "gpu": 0.9503,
+            "quantized": 0.0497
+          },
+          "mean_action_probs": {
+            "cpu": 0.0244,
+            "gpu": 0.8646,
+            "quantized": 0.111
+          },
+          "chosen_to_effective": {
+            "gpu->gpu": 282882,
+            "quantized->quantized": 14797
+          },
+          "status": {
+            "success": 296178,
+            "failed_error": 1501
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+name: fallback_followup_g0_selfreplay
+description: G0 R0 self-replay, s12 and s13, worker_failures, dev seeds 8000-8004
+registration_sha256: faf3194fefbdc3c6589bb4744321262d66f4e1e7c60e13a10b2972d235a3bda4
+scenarios:
+- worker_failures
+evaluation_seeds:
+  start: 8000
+  count: 5
+checkpoints:
+  routing_s12: models/candidates/routing_sim_s12.zip
+  routing_s13: models/candidates/routing_sim_s13.zip
+strategies:
+  s12_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s12
+    scaler: threshold
+    groups:
+    - r0
+    - infrastructure_source
+  s12_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s12
+    scaler: replay
+    replay_source: s12_r0_threshold
+    groups:
+    - r0
+    - self_replay
+  s13_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s13
+    scaler: threshold
+    groups:
+    - r0
+    - infrastructure_source
+  s13_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s13
+    scaler: replay
+    replay_source: s13_r0_threshold
+    groups:
+    - r0
+    - self_replay
+comparisons:
+- - s12_r0_selfreplay
+  - s12_r0_threshold
+- - s13_r0_selfreplay
+  - s13_r0_threshold
+workers: 1
+save_request_traces: false

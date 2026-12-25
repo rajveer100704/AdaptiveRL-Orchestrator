@@ -1,0 +1,321 @@
+name: fallback_followup_selfreplay
+description: D12 holdout R0 self-replay, 16 checkpoints, worker_failures, seeds 9000-9019
+registration:
+  path: docs/fallback_ranking_followup_registration.yaml
+  version: '1.0'
+  sha256: faf3194fefbdc3c6589bb4744321262d66f4e1e7c60e13a10b2972d235a3bda4
+  sha256_lf: faf3194fefbdc3c6589bb4744321262d66f4e1e7c60e13a10b2972d235a3bda4
+scenarios:
+- worker_failures
+evaluation_seeds:
+  start: 9000
+  count: 20
+checkpoints:
+  routing_s40: models/candidates/routing_sim_s40.zip
+  routing_s48: models/candidates/routing_sim_s48.zip
+  routing_s56: models/candidates/routing_sim_s56.zip
+  routing_s64: models/candidates/routing_sim_s64.zip
+  routing_s72: models/candidates/routing_sim_s72.zip
+  routing_s80: models/candidates/routing_sim_s80.zip
+  routing_s88: models/candidates/routing_sim_s88.zip
+  routing_s96: models/candidates/routing_sim_s96.zip
+  routing_s104: models/candidates/routing_sim_s104.zip
+  routing_s112: models/candidates/routing_sim_s112.zip
+  routing_s120: models/candidates/routing_sim_s120.zip
+  routing_s128: models/candidates/routing_sim_s128.zip
+  routing_s136: models/candidates/routing_sim_s136.zip
+  routing_s144: models/candidates/routing_sim_s144.zip
+  routing_s152: models/candidates/routing_sim_s152.zip
+  routing_s160: models/candidates/routing_sim_s160.zip
+strategies:
+  s40_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s40
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s40
+  s40_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s40
+    scaler: replay
+    replay_source: s40_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s40
+  s48_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s48
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s48
+  s48_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s48
+    scaler: replay
+    replay_source: s48_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s48
+  s56_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s56
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s56
+  s56_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s56
+    scaler: replay
+    replay_source: s56_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s56
+  s64_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s64
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s64
+  s64_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s64
+    scaler: replay
+    replay_source: s64_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s64
+  s72_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s72
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s72
+  s72_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s72
+    scaler: replay
+    replay_source: s72_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s72
+  s80_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s80
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s80
+  s80_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s80
+    scaler: replay
+    replay_source: s80_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s80
+  s88_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s88
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s88
+  s88_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s88
+    scaler: replay
+    replay_source: s88_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s88
+  s96_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s96
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s96
+  s96_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s96
+    scaler: replay
+    replay_source: s96_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s96
+  s104_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s104
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s104
+  s104_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s104
+    scaler: replay
+    replay_source: s104_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s104
+  s112_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s112
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s112
+  s112_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s112
+    scaler: replay
+    replay_source: s112_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s112
+  s120_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s120
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s120
+  s120_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s120
+    scaler: replay
+    replay_source: s120_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s120
+  s128_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s128
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s128
+  s128_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s128
+    scaler: replay
+    replay_source: s128_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s128
+  s136_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s136
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s136
+  s136_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s136
+    scaler: replay
+    replay_source: s136_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s136
+  s144_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s144
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s144
+  s144_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s144
+    scaler: replay
+    replay_source: s144_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s144
+  s152_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s152
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s152
+  s152_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s152
+    scaler: replay
+    replay_source: s152_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s152
+  s160_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s160
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - infrastructure_source
+    - s160
+  s160_r0_selfreplay:
+    router: ppo_r0
+    routing_checkpoint: routing_s160
+    scaler: replay
+    replay_source: s160_r0_threshold
+    groups:
+    - r0
+    - self_replay
+    - s160
+comparisons: []
+workers: 1
+save_request_traces: false

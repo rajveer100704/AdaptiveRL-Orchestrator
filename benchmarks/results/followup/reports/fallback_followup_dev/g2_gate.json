@@ -1,0 +1,12 @@
+{
+  "gate": "G2",
+  "passed": true,
+  "episodes": 400,
+  "errors": 0,
+  "non_worker_failure_identity": {
+    "compared": 180,
+    "identical": 180,
+    "mismatches": []
+  },
+  "problems": []
+}

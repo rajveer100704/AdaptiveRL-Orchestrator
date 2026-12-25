@@ -1,0 +1,719 @@
+{
+  "experiment": "fallback_followup_retroactive",
+  "metric_version": "metrics-v1",
+  "code_fingerprint": "72d079644d021a59f000a591371bafa5f674205eda92d958984fd60dc29a6494",
+  "evaluation_seeds": [
+    7000,
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006,
+    7007,
+    7008,
+    7009,
+    7010,
+    7011,
+    7012,
+    7013,
+    7014,
+    7015,
+    7016,
+    7017,
+    7018,
+    7019
+  ],
+  "scenarios": [
+    "normal_nonstationary",
+    "traffic_burst",
+    "worker_failures",
+    "delayed_provisioning"
+  ],
+  "strategies": {
+    "s13_r1_static": {
+      "router": "ppo_rank",
+      "scaler": "static",
+      "groups": [
+        "r1",
+        "static"
+      ]
+    },
+    "s13_r1_threshold": {
+      "router": "ppo_rank",
+      "scaler": "threshold",
+      "groups": [
+        "r1",
+        "threshold"
+      ]
+    }
+  },
+  "checkpoints": {
+    "routing": {
+      "path": "models/candidates/routing_sim_s13.zip",
+      "sha256": "576bbeb52546914e2875c2a8823805cb57e34f2de9ce99ffd11554a8a1f96aea",
+      "training": {
+        "trained_utc": "2026-12-14T16:26:03.977561+00:00",
+        "checkpoint_sha256": "576bbeb52546914e2875c2a8823805cb57e34f2de9ce99ffd11554a8a1f96aea",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 13,
+        "vec_env_seeds": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "wall_time_s": 370.1,
+        "progress_csv": "routing_sim_s13.progress.csv"
+      }
+    }
+  },
+  "integrity": {
+    "expected_episodes": 160,
+    "ok_episodes": 160,
+    "missing_episodes": [],
+    "error_episodes": [],
+    "stale_records_ignored": 0,
+    "paired_trace_consistency": "ok",
+    "raw_episodes_sha256": "e52ad7226517b5374c17cc82f35256ff204e1589dd0d535f94dbf2a98332557b"
+  },
+  "primary_metrics": {
+    "normal_nonstationary": {
+      "s13_r1_static": {
+        "latency_p95_s": {
+          "mean": 0.42868542428158884,
+          "ci": [
+            0.427613706279324,
+            0.4298246823844134
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 0.4791102427633492,
+          "ci": [
+            0.477128091601276,
+            0.48156510074991715
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 36.39101851851852,
+          "ci": [
+            36.28768055555555,
+            36.486946759259254
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9951845461619697,
+          "ci": [
+            0.9949836467940499,
+            0.9953908747731812
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 70.2,
+          "ci": [
+            70.2,
+            70.2
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.0035724456197165607,
+          "ci": [
+            0.0035630169045616474,
+            0.003582656562656123
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 4.390462962962963,
+          "ci": [
+            4.334351851851853,
+            4.446854166666666
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "n": 20
+        }
+      },
+      "s13_r1_threshold": {
+        "latency_p95_s": {
+          "mean": 0.17518542774061757,
+          "ci": [
+            0.15764619576549607,
+            0.19428894830927398
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 0.31667571863875466,
+          "ci": [
+            0.2757523859867703,
+            0.3538714329627229
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 36.405833333333334,
+          "ci": [
+            36.30175694444445,
+            36.502500000000005
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9951845461619697,
+          "ci": [
+            0.9949836467940499,
+            0.9953908747731812
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 140.13,
+          "ci": [
+            129.54999999999998,
+            150.82012500000002
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.007129445078112771,
+          "ci": [
+            0.006589328997780736,
+            0.007680098586267389
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 0.319537037037037,
+          "ci": [
+            0.23897916666666666,
+            0.39898379629629627
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "n": 20
+        }
+      }
+    },
+    "traffic_burst": {
+      "s13_r1_static": {
+        "latency_p95_s": {
+          "mean": 1.3235304522274816,
+          "ci": [
+            1.220131890896869,
+            1.427175944055374
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 3.427802897019693,
+          "ci": [
+            3.3088527601401245,
+            3.5436972745112874
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 37.763240740740734,
+          "ci": [
+            37.63648148148148,
+            37.90055787037037
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9858100102883286,
+          "ci": [
+            0.9842250044777799,
+            0.9874674311776779
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 70.2,
+          "ci": [
+            70.2,
+            70.2
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.0034427216395297895,
+          "ci": [
+            0.0034303173085529002,
+            0.0034542248352322042
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 12.564722222222224,
+          "ci": [
+            12.174907407407407,
+            12.928249999999998
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "n": 20
+        }
+      },
+      "s13_r1_threshold": {
+        "latency_p95_s": {
+          "mean": 0.6595666473708317,
+          "ci": [
+            0.6457090862867475,
+            0.6723961302468231
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 3.4272703865817222,
+          "ci": [
+            3.3094505941726258,
+            3.5429476594039904
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 37.7636111111111,
+          "ci": [
+            37.63684953703704,
+            37.90083796296296
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9858100102883286,
+          "ci": [
+            0.9842250044777799,
+            0.9874674311776779
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 165.544,
+          "ci": [
+            160.1019,
+            171.810075
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.00811745749559463,
+          "ci": [
+            0.007855072579664137,
+            0.008420625473256631
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 6.105740740740741,
+          "ci": [
+            5.88518287037037,
+            6.331678240740741
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.1,
+          "ci": [
+            1.0,
+            1.25
+          ],
+          "n": 20
+        }
+      }
+    },
+    "worker_failures": {
+      "s13_r1_static": {
+        "latency_p95_s": {
+          "mean": 0.5017372573340231,
+          "ci": [
+            0.4147150665205631,
+            0.6541984121325339
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 1.1974680663556168,
+          "ci": [
+            0.7859644743710263,
+            1.7010653408042837
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 34.53555555555556,
+          "ci": [
+            34.275456018518526,
+            34.783706018518515
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9738146163591435,
+          "ci": [
+            0.966340642882212,
+            0.9804816002879112
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 70.2,
+          "ci": [
+            70.2,
+            70.2
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.0037653442592993996,
+          "ci": [
+            0.0037380205695901076,
+            0.003794136785447438
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 6.749259259259259,
+          "ci": [
+            5.219287037037036,
+            8.416034722222223
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "n": 20
+        }
+      },
+      "s13_r1_threshold": {
+        "latency_p95_s": {
+          "mean": 0.3326966419325726,
+          "ci": [
+            0.24438676854205071,
+            0.47346712902389315
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 0.8508918001643428,
+          "ci": [
+            0.5630026107170121,
+            1.2705405096291427
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 34.69759259259259,
+          "ci": [
+            34.53351620370371,
+            34.854819444444445
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9783818551516046,
+          "ci": [
+            0.9744120958463063,
+            0.9814530347149303
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 154.252,
+          "ci": [
+            142.95965,
+            165.15625
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008235568568686532,
+          "ci": [
+            0.0076250600984772,
+            0.008826856550080536
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 3.126203703703704,
+          "ci": [
+            2.3050879629629626,
+            4.122979166666667
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 0.5,
+          "ci": [
+            0.3,
+            0.7
+          ],
+          "n": 20
+        }
+      }
+    },
+    "delayed_provisioning": {
+      "s13_r1_static": {
+        "latency_p95_s": {
+          "mean": 1.4500356307247828,
+          "ci": [
+            1.258636018403664,
+            1.65396957295652
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 4.822957476673189,
+          "ci": [
+            4.755531634839542,
+            4.874509792014323
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 49.98379629629629,
+          "ci": [
+            49.81722222222222,
+            50.151481481481476
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9570445187003859,
+          "ci": [
+            0.9536318434932552,
+            0.960728069542573
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 70.2,
+          "ci": [
+            70.2,
+            70.2
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.0026009917013655242,
+          "ci": [
+            0.002592311256626333,
+            0.002609646451787495
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 30.147129629629625,
+          "ci": [
+            29.236988425925922,
+            30.984361111111117
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "n": 20
+        }
+      },
+      "s13_r1_threshold": {
+        "latency_p95_s": {
+          "mean": 0.5172816042548651,
+          "ci": [
+            0.39083818675281357,
+            0.7008052688125525
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 0.9207970179889953,
+          "ci": [
+            0.46383404080580937,
+            1.5792880561713374
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 51.78435185185185,
+          "ci": [
+            51.42953472222222,
+            52.07185416666667
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9910152384634273,
+          "ci": [
+            0.9849903502223597,
+            0.9951169121181174
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 148.58300000000003,
+          "ci": [
+            143.092775,
+            153.914075
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.005312052003201879,
+          "ci": [
+            0.005130133985583867,
+            0.005492107096399927
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 5.765555555555555,
+          "ci": [
+            3.106659722222222,
+            9.341687499999997
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "n": 20
+        }
+      }
+    }
+  },
+  "comparisons": [],
+  "pareto": [
+    {
+      "scenario": "normal_nonstationary",
+      "strategy": "s13_r1_static",
+      "mean_cost_total": 70.2,
+      "mean_latency_p95_s": 0.42868542428158884,
+      "mean_success_rate": 0.9951845461619697,
+      "pareto_optimal": true
+    },
+    {
+      "scenario": "normal_nonstationary",
+      "strategy": "s13_r1_threshold",
+      "mean_cost_total": 140.13,
+      "mean_latency_p95_s": 0.17518542774061757,
+      "mean_success_rate": 0.9951845461619697,
+      "pareto_optimal": true
+    },
+    {
+      "scenario": "traffic_burst",
+      "strategy": "s13_r1_static",
+      "mean_cost_total": 70.2,
+      "mean_latency_p95_s": 1.3235304522274816,
+      "mean_success_rate": 0.9858100102883286,
+      "pareto_optimal": true
+    },
+    {
+      "scenario": "traffic_burst",
+      "strategy": "s13_r1_threshold",
+      "mean_cost_total": 165.544,
+      "mean_latency_p95_s": 0.6595666473708317,
+      "mean_success_rate": 0.9858100102883286,
+      "pareto_optimal": true
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s13_r1_static",
+      "mean_cost_total": 70.2,
+      "mean_latency_p95_s": 0.5017372573340231,
+      "mean_success_rate": 0.9738146163591435,
+      "pareto_optimal": true
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s13_r1_threshold",
+      "mean_cost_total": 154.252,
+      "mean_latency_p95_s": 0.3326966419325726,
+      "mean_success_rate": 0.9783818551516046,
+      "pareto_optimal": true
+    },
+    {
+      "scenario": "delayed_provisioning",
+      "strategy": "s13_r1_static",
+      "mean_cost_total": 70.2,
+      "mean_latency_p95_s": 1.4500356307247828,
+      "mean_success_rate": 0.9570445187003859,
+      "pareto_optimal": true
+    },
+    {
+      "scenario": "delayed_provisioning",
+      "strategy": "s13_r1_threshold",
+      "mean_cost_total": 148.58300000000003,
+      "mean_latency_p95_s": 0.5172816042548651,
+      "mean_success_rate": 0.9910152384634273,
+      "pareto_optimal": true
+    }
+  ]
+}

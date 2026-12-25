@@ -1,0 +1,76 @@
+name: fallback_followup_g0_regression
+description: 'G0 simulator-unchanged regression: masked_routing_holdout strategies,
+  seeds 7000-7001'
+scenarios:
+- normal_nonstationary
+- traffic_burst
+- worker_failures
+- delayed_provisioning
+evaluation_seeds:
+  start: 7000
+  count: 2
+checkpoints:
+  routing: models/candidates/routing_sim_s13.zip
+  routing_v1: models/ppo_v2.zip
+strategies:
+  least_loaded_static:
+    router: least_loaded
+    scaler: static
+    groups:
+    - routing
+    - baseline
+  ppo_v2_static:
+    router: ppo
+    routing_checkpoint: routing_v1
+    scaler: static
+    groups:
+    - routing
+  s13_static:
+    router: ppo
+    scaler: static
+    groups:
+    - routing
+  s13_masked_static:
+    router: ppo_masked
+    scaler: static
+    groups:
+    - routing
+  ll_threshold:
+    router: least_loaded
+    scaler: threshold
+    groups:
+    - threshold
+    - baseline
+  ppo_v2_threshold:
+    router: ppo
+    routing_checkpoint: routing_v1
+    scaler: threshold
+    groups:
+    - threshold
+  s13_threshold:
+    router: ppo
+    scaler: threshold
+    groups:
+    - threshold
+  s13_masked_threshold:
+    router: ppo_masked
+    scaler: threshold
+    groups:
+    - threshold
+comparisons:
+- - s13_masked_threshold
+  - s13_threshold
+- - s13_masked_static
+  - s13_static
+- - s13_masked_threshold
+  - ll_threshold
+- - s13_masked_static
+  - least_loaded_static
+- - s13_threshold
+  - ll_threshold
+- - ppo_v2_threshold
+  - ll_threshold
+- - ppo_v2_static
+  - least_loaded_static
+workers: 2
+save_request_traces: false

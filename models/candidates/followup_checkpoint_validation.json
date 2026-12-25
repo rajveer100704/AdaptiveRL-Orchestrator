@@ -1,0 +1,310 @@
+{
+  "gate": "G1",
+  "valid": true,
+  "checkpoints": [
+    {
+      "seed": 40,
+      "path": "models/candidates/routing_sim_s40.zip",
+      "problems": [],
+      "sha256": "6074397be7fdba5d313c960ca05c0f22bbaadcaec9fcba21124564d6a62493c5",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T08:28:18.416174+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 748.8,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 48,
+      "path": "models/candidates/routing_sim_s48.zip",
+      "problems": [],
+      "sha256": "3a97955a2e9ba047a35f34bcce27d4984dbd92b38d893e9950d3a265122d710c",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T08:40:18.953930+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 707.8,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 56,
+      "path": "models/candidates/routing_sim_s56.zip",
+      "problems": [],
+      "sha256": "d692b6523a6996f88512e4347f8429147030a84df22164f9871674bd5e14e87f",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T08:45:12.750746+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 282.2,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 64,
+      "path": "models/candidates/routing_sim_s64.zip",
+      "problems": [],
+      "sha256": "785642695e97d428ef73c37abd5de37ca47d574546790eb682460c10dec98036",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T08:49:25.372842+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 240.7,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 72,
+      "path": "models/candidates/routing_sim_s72.zip",
+      "problems": [],
+      "sha256": "e084b707f7e028ae4a69be24c4bafc8debedc56d445437f93bb91a294e765e79",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T08:52:38.103821+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 181.1,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 80,
+      "path": "models/candidates/routing_sim_s80.zip",
+      "problems": [],
+      "sha256": "1679686a7666afbc7bd8e4e8118f7d644449e4581130eb9f6a57eb807f8e4e25",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T08:57:23.037977+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 273.6,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 88,
+      "path": "models/candidates/routing_sim_s88.zip",
+      "problems": [],
+      "sha256": "394c3ca8b8275e80cfadb3226442f183b35e5be17c7e71924ec4f6f526ab315b",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T09:00:39.013301+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 185.6,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 96,
+      "path": "models/candidates/routing_sim_s96.zip",
+      "problems": [],
+      "sha256": "7f78d2706664c59f3851aa4deec688efb1607572b449df0bb8a4acdba468ecb0",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T09:04:43.928953+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 235.3,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 104,
+      "path": "models/candidates/routing_sim_s104.zip",
+      "problems": [],
+      "sha256": "4acaeb3a4f91beebc985f31a3617a08165d089f0c53e01f99e3054bc0e921921",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T09:14:10.236942+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 556.6,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 112,
+      "path": "models/candidates/routing_sim_s112.zip",
+      "problems": [],
+      "sha256": "bc714a0696c8f568bac0981515f71a2f9e5a0709728171f74b4f6dfcb863469a",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T09:18:48.999196+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 269.1,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 120,
+      "path": "models/candidates/routing_sim_s120.zip",
+      "problems": [],
+      "sha256": "b8b3e5d87bbd2fc6ec21a5dd838dd9f05f055cede4d255e124319babf90d70ae",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T09:28:59.459628+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 599.6,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 128,
+      "path": "models/candidates/routing_sim_s128.zip",
+      "problems": [],
+      "sha256": "dab4283c6bf34e34821a9b339fc206f65a48cdc3c430cbbfd1eddbffec1f6cee",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T09:35:39.858648+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 390.6,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 136,
+      "path": "models/candidates/routing_sim_s136.zip",
+      "problems": [],
+      "sha256": "3b19fd64b3fef9a789a42e1a503dce745d5cc8a3a8c94d39c989a430f2281830",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T09:53:02.388203+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 1032.9,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 144,
+      "path": "models/candidates/routing_sim_s144.zip",
+      "problems": [],
+      "sha256": "be032fe4b4b81e4a27c6087934de4a95363f5d9250dcd035b33503f628e124a9",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T09:56:04.103953+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 172.1,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 152,
+      "path": "models/candidates/routing_sim_s152.zip",
+      "problems": [],
+      "sha256": "04da51f23cb8d6ce900f0c49181240906129d451788dd4d5c898dacab23e73d9",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T10:25:32.191541+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 1757.0,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    },
+    {
+      "seed": 160,
+      "path": "models/candidates/routing_sim_s160.zip",
+      "problems": [],
+      "sha256": "bc3e7d50f71ea552692a903a83ec76e3c6b60501c57c56555297e0cd8e8fddfc",
+      "sanity_action": 1,
+      "meta": {
+        "trained_utc": "2026-12-23T10:28:40.715047+00:00",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "wall_time_s": 177.3,
+        "vec_env": "DummyVecEnv",
+        "total_timesteps": 303104
+      }
+    }
+  ]
+}

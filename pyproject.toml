@@ -80,7 +80,7 @@ skip_empty = true
 python_version = "3.11"
 ignore_missing_imports = true
 follow_imports = "silent"
-files = ["rl/scenarios.py", "rl/cluster_sim.py", "rl/policies.py", "rl/sim_env.py", "rl/pipeline.py", "routing/policy_core.py", "evaluation"]
+files = ["rl/scenarios.py", "rl/cluster_sim.py", "rl/policies.py", "rl/sim_env.py", "rl/pipeline.py", "rl/fallback_routers.py", "rl/episode_instrumentation.py", "routing/policy_core.py", "evaluation"]
 
 [tool.bandit]
 exclude_dirs = ["tests", ".venv", "benchmarks/results"]

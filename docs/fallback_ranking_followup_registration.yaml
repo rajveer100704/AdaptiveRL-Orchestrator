@@ -1,0 +1,783 @@
+# Pre-registration: eligible-pool fallback follow-up to the masked-routing holdout.
+#
+# STATUS: Version 1.0 — signed off by the user on 2026-12-23; Phase 1 authorized. NON-EXECUTABLE.
+#   * This file is a registration record, not an experiment config. It is deliberately stored in
+#     docs/ (not configs/experiments/) and does not follow the `python -m evaluation run` schema,
+#     so it cannot be run by accident.
+#   * Executable configs are generated from it in Phase 1 (authorized 2026-12-23) and must reproduce
+#     every seed, arm, scenario and checkpoint listed here; any deviation needs a dated amendment.
+#   * Decisions D1-D13 and design changes C1, C2, C4, C6, C7 and F3 were decided by the user on
+#     2026-12-17 (see decisions and approved_design_changes). The registration as a whole still
+#     needs final sign-off.
+#   * Design rationale, power analysis and resource estimates: docs/fallback_ranking_followup_plan.md
+#
+# Prior evidence this builds on (frozen, not re-analysed here): masked_routing_holdout, seeds
+# 7000-7019, 640 episodes. In worker_failures only, policy-ranked eligible fallback
+# (ppo_masked) outperformed the simulator's uniform random eligible fallback for checkpoint
+# routing_sim_s13; all other families were bit-identical by construction.
+
+registration:
+  id: fallback_ranking_followup
+  version: "1.0"
+  drafted: 2026-12-17
+  signed_off: 2026-12-23
+  status_line: "Version 1.0 — signed off by the user on 2026-12-23; Phase 1 authorized."
+  approved_phase: 1              # Phase 1 (G0-G3 and the registered analysis) authorized
+  phase1_authorized: true
+  executable: false              # this file is a registration record; executable configs are generated from it
+  approval_status: signed_off
+  approval_history:
+    - "2026-12-17: user approved the recommended decision set from the Draft 0.3 decision brief: D1-D12 approved, D13 rejected; design changes C1 (Option M matrix), C2, C4, C6, C7 and F3 approved. Final registration sign-off and Phase 1 authorization are still pending."
+    - "2026-12-23: user gave full authority to complete the remaining work, which signs off this registration and authorizes Phase 1 (G0-G3 and the registered analysis). Optional D11 and D12 are part of that instruction. Recorded before any follow-up code, training or evaluation exists."
+  revision_log:
+    - "0.1-draft 2026-12-17: initial draft (superseded)"
+    - "0.2-draft 2026-12-17: pre-approval consistency audit (superseded)"
+    - "0.3-draft 2026-12-17: documentation corrections; canonical D1-D13 register (superseded)"
+    - "1.0 2026-12-23: sign-off; LF-normalised hashes added for text artifacts (git stores them with LF; the recorded sha256 values are over the CRLF bytes on the machine that produced them); open sign-off items resolved or carried as limitations; execution environment recorded."
+    - "0.4-draft 2026-12-17: user decisions recorded; K = 16 confirmatory checkpoints (seeds 40-160 step 8, reserves 168 and 176); dummy vec-env training; Option M matrix (R1-R3 in worker_failures only; 340 episodes per checkpoint); D3 alternative success criterion; post-divergence topology agreement; corrected R3 rationale; C2 interpretation categories; quality-degradation guard extended to H2-H4; exploratory p99 log-ratio and conditional-fallback analyses; power recomputed for K = 16 (65,536 sign patterns); mandatory 7,094 episodes, 7,574 with approved optional D11 and D12."
+  superseded_history: >
+    Superseded draft 0.3 design (kept for traceability only): K = 10 checkpoints, full matrix of
+    700 episodes per checkpoint (640 without exploratory replay), mandatory 9,734 episodes,
+    9,894 with the retroactive check and 10,274 with all optional activities (holdout self-replay
+    200, development screening 180); exact test over 1,024 sign patterns; acceptance consistency
+    rule 8 of 10 favourable and 3 or more unfavourable; success lower bound >= +0.005; R3
+    rationale based on 80 / 60 / 26.7 requests/s.
+  amendments:                    # post-sign-off changes only; dated entries; never edit fields silently
+    - id: A1
+      date: 2026-12-23
+      change: "G1: the 16 confirmatory checkpoint hashes are frozen (checkpoints.confirmatory_population.checkpoint_hashes), before any evaluation of them."
+      evidence: "all 16 trained on the first attempt (no retry, no reserve seed); all pass the registered exclusion checks (scripts/validate_followup_checkpoints.py -> models/candidates/followup_checkpoint_validation.json); training log models/candidates/followup_training_log.jsonl"
+    - id: A2
+      date: 2026-12-23
+      change: "Implementation notes (no change to any hypothesis, test, margin or matrix): R0 runs as router ppo_r0, a logging wrapper proven bit-identical to ppo (G0); intended actions are stored as compressed arrays with a sha256 instead of run-length encoding; divergence is located from the full final-pool arrays (exact) instead of unusual-decision rows only; full dump (D8) restricted to worker_failures; the G3 structural stop applies to the holdout and exploratory runs and is disabled for D11 (R1 on s13 in all families is a retroactive check, not covered by the structural rule); D12 re-runs its 320 R0 threshold sources in its own results root."
+  repository_head_at_drafting: 9770f95649ca038a757afc75d22bbf9e5085c339
+
+# ---------------------------------------------------------------------------------------------
+# Frozen reference artifacts (read-only; any change invalidates the prior-evidence citation)
+# ---------------------------------------------------------------------------------------------
+frozen_artifacts:
+  note: >
+    Reference hashes of the completed masked-routing holdout, computed 2026-12-17. The holdout
+    ran in two segments (run 20261216T165516Z-c788e2c6: 288 episodes, no manifest; run
+    20261217T042851Z-b641351c: 352 new + 288 reused, wrote the manifest). These directories
+    must not be written to by any phase of this follow-up.
+  holdout_config:
+    configs/experiments/masked_routing_holdout.yaml: 8093ed3c2f244a63b6689bea8d7b1de5d38d031b1b0a3aff730aaf33f892c5e9
+  raw:
+    benchmarks/results/raw/masked_routing_holdout/episodes.jsonl: eff46cbbd47ff8fc0e3653cfb48c6485037fd6ea3250f39a351ff9572a30ad15
+    benchmarks/results/raw/masked_routing_holdout/manifest.json: 10a2f63c16855f3815fc91455552e6eeec10e308d2c5de7bea5061c9af045fc8
+    benchmarks/results/raw/masked_routing_holdout/config/experiment.yaml: 06586e01b95af1d8eeb5e1312850d5386d8a9fcbd2c016cc872de220dd84844a
+    benchmarks/results/raw/masked_routing_holdout/config/scenarios/delayed_provisioning.yaml: e432564f6458b318bc010f9e953249d89851d10a29465bdb7f15a643aa243955
+    benchmarks/results/raw/masked_routing_holdout/config/scenarios/normal_nonstationary.yaml: 36d34c7bf2ae348430f22da9cebbb06dfc5e6b87612d35dda5789e37b3b611f0
+    benchmarks/results/raw/masked_routing_holdout/config/scenarios/traffic_burst.yaml: bc1de35151dc240aa9dbddb24f7288b7a71e7599ea8ea3925899e4b2bc97c655
+    benchmarks/results/raw/masked_routing_holdout/config/scenarios/worker_failures.yaml: a651b175e6953c6f8ed09412dcc7b7d745f74fd56ae1370d49357222ab39bab8
+  original_288_record_prefix:
+    bytes: 7605277
+    sha256: 1cc8c5382c4c56a526810a5e29d2e66618babb52f8d1fe902d811fcab424c267
+  aggregated:
+    benchmarks/results/aggregated/masked_routing_holdout/comparisons.csv: 041e24597a46d69723ab9843d8eedb9f5f03c80408a303fcd7fca485272f8fcb
+    benchmarks/results/aggregated/masked_routing_holdout/episodes.csv: 79e84ed1ae4e3ef77c4f7b7463b67a607a62a0f06bdbbd4c6cff75bcb14ae016
+    benchmarks/results/aggregated/masked_routing_holdout/pareto.csv: b2728bf203a5ff1fcbc349824386f847909ab61c18f694d5ea624c2bc94d2bc1
+    benchmarks/results/aggregated/masked_routing_holdout/summary.csv: ba6a3c46e7d443496957bd51991a38d89d4a0dc1dbb70cd506aac11400a21760
+    benchmarks/results/aggregated/masked_routing_holdout/summary.json: 186d30ff001d20b854434e351f5cd019a3fefab6ab0b8df32761d9bfd0b4e020
+  report:
+    benchmarks/results/reports/masked_routing_holdout/report.md: 9c0fb939c955c2e858eec79d49d0167081b5f350573dbcb613f23263b37e8958
+    figures_directory_note: >
+      18 PNG figures under benchmarks/results/reports/masked_routing_holdout/figures/; their
+      sha256 values are listed in docs/fallback_ranking_followup_plan.md (section 12).
+  checkpoints:
+    models/candidates/routing_sim_s11.zip: 3f239d5bc9ca63216216d082d9cba5534ed2f9bf3b74e43df321b4905c7a1745
+    models/candidates/routing_sim_s12.zip: 50eb8f949c565e25e14e1d549829484208061c917bdf9fb6cee5e0dc0f66ae26
+    models/candidates/routing_sim_s13.zip: 576bbeb52546914e2875c2a8823805cb57e34f2de9ce99ffd11554a8a1f96aea
+    models/ppo_v2.zip: 472df9cbbcd8bec164aa93c0f13c877252f832dae7ef3b260187bd26682e2fcf
+  masked_router_code_hash: b2419abbcb732cc7   # rl/masked_router.py; that file stays unchanged
+  sha256_lf:
+    note: >
+      The sha256 values above are over the bytes on the producing machine, where generated text
+      files have CRLF line endings. Git stores these files with LF (.gitattributes eol=lf), so a
+      fresh checkout reproduces the values below instead. Either value identifies the artifact; PNG
+      figures and checkpoints are binary and unaffected. episodes.jsonl is gitignored and exists only
+      on the producing machine.
+    configs/experiments/masked_routing_holdout.yaml: 8093ed3c2f244a63b6689bea8d7b1de5d38d031b1b0a3aff730aaf33f892c5e9
+    benchmarks/results/raw/masked_routing_holdout/episodes.jsonl: 4debf05d6eb8ac3b6aa08aacb2e9cab30610f2946d5d7409fd136c637479cf56
+    benchmarks/results/raw/masked_routing_holdout/manifest.json: d3b7ea5420394d93550088fce81ea4bc8f7f1f38ec41e59d26c3925c28f672f4
+    benchmarks/results/raw/masked_routing_holdout/config/experiment.yaml: 03c2b03ff529af872896414482481ccbb1234ef02b471b22d97b5d5def295023
+    benchmarks/results/raw/masked_routing_holdout/config/scenarios/delayed_provisioning.yaml: 3d583366d06a63989377ec26eee456c6ae7e9187b62f442955b6267c57cfb11d
+    benchmarks/results/raw/masked_routing_holdout/config/scenarios/normal_nonstationary.yaml: 8e8acaabf1401a96fdea8c031421d7e9c10cd1f36586ace4e56ea8cbbfb1e376
+    benchmarks/results/raw/masked_routing_holdout/config/scenarios/traffic_burst.yaml: 6d25c7811e975f98d527aa60c1d7d1af9f176e108257bb775cee4466c31844ca
+    benchmarks/results/raw/masked_routing_holdout/config/scenarios/worker_failures.yaml: 2175942f1ab7754b5310be6b0f469099573146b82656e88e64c5a8c64cdc87b9
+    benchmarks/results/aggregated/masked_routing_holdout/comparisons.csv: 2dd680224e21ab5865b8209b01dd2121ed398b80178fda9f939aef6f276a3991
+    benchmarks/results/aggregated/masked_routing_holdout/episodes.csv: 0b0d0bda1c678bbfdd004d83a702939262cc228fc37f8dd0a7f22f75771cef8d
+    benchmarks/results/aggregated/masked_routing_holdout/pareto.csv: 8560da63e01945676d6149eedffedbfaf99fea07b3b463633286e02eee59bc3e
+    benchmarks/results/aggregated/masked_routing_holdout/summary.csv: caa93e505784964546c07500d39fcb9b309dd24d8f814051025a027c64af1b02
+    benchmarks/results/aggregated/masked_routing_holdout/summary.json: 1855ad953a150fda5c7d7c5051e43299f9cd5bd2d73166b63bc83a69c20e2e00
+    benchmarks/results/reports/masked_routing_holdout/report.md: 009d7c8fc803f208e3e179280cab2f75fad2538f9773ea5a8463d2f7f9411982
+    original_288_record_prefix: {bytes: 7604989, sha256: fcea4ba0cdb6f19e4d0f6453d6fdaca5257145bfd89b1133ca4035514a6f38f7}
+
+# ---------------------------------------------------------------------------------------------
+# Hypotheses. Confirmatory family = exactly the 10 tests listed in confirmatory_family.
+# All confirmatory contrasts are evaluated in the worker_failures family only.
+# Contrast sign convention: d = A - B per (checkpoint, seed); "A" is always R1.
+# ---------------------------------------------------------------------------------------------
+hypotheses:
+  H1s:
+    statement: Ranked eligible fallback beats uniform random eligible fallback under static capacity.
+    contrast: {A: R1, B: R0, capacity: static, family: worker_failures}
+    estimand: direct routing effect (topology fixed by the static scaler)
+    confirmatory_tests: [H1s.success_sup, H1s.p99_ni]
+    exploratory_only: [p99 superiority of R1 over R0 (reported, never confirmatory)]
+  H1t:
+    statement: Same contrast under the natural threshold autoscaler.
+    contrast: {A: R1, B: R0, capacity: threshold_natural, family: worker_failures}
+    estimand: total effect (direct + downstream scaling + changed failure targets)
+    confirmatory_tests: [H1t.success_sup, H1t.p99_ni]
+    exploratory_only: [p99 superiority of R1 over R0 (reported, never confirmatory)]
+  H2:
+    statement: Policy ranking beats the pre-specified configuration-informed static priority fallback R3.
+    contrast: {A: R1, B: R3, capacity: static, family: worker_failures}
+    estimand: value of policy ranking beyond a fixed configuration-informed priority order
+    confirmatory_tests: [H2.success_sup, H2.p99_sup]
+  H3:
+    statement: Policy ranking is non-inferior to a load-aware least-loaded eligible fallback.
+    contrast: {A: R1, B: R2, capacity: static, family: worker_failures}
+    estimand: policy ranking versus a load-aware heuristic fallback (non-inferiority only)
+    confirmatory_tests: [H3.success_ni, H3.p99_ni]
+  H4:
+    statement: >
+      Ranked fallback beats random fallback when the treatment arm replays the baseline's
+      capacity actions under worker failures. ACTION-CONTROLLED SENSITIVITY COMPARISON, not a
+      formal decomposition of direct and mediated effects: replaying actions does not guarantee
+      identical worker topology (terminate picks the least-loaded worker, crash targets index the
+      live-worker set, spawns can be blocked differently, and a replayed terminate can empty a pool).
+    contrast: {A: R1, B: R0, capacity: threshold_action_replay, family: worker_failures}
+    replay_source: R0 under threshold_natural, same checkpoint, scenario and seed
+    manipulation_check: topology_agreement   # D2, analysis.manipulation_checks
+    confirmatory_tests: [H4.success_sup, H4.p99_sup]
+
+# Every confirmatory test is one-sided, with one metric, one direction and (for NI) one margin.
+# Delta_k = mean over the 20 holdout seeds of (A - B) for checkpoint k (absolute metric units).
+# rho_k   = Delta_k / (mean over the 20 seeds of B) for checkpoint k (relative change).
+confirmatory_family:
+  confirmatory_test_count: 10
+  sidedness: one-sided (direction fixed in advance)
+  alpha_one_sided: 0.025
+  familywise_error_rate_one_sided: 0.025
+  correction: holm                # step-down Holm over exactly the 10 one-sided p-values in test_ids
+  two_sided_equivalence_note: >
+    Explanatory convention only, not a second multiplicity family: for directional tests fixed
+    in advance, one-sided 0.025 has the same stringency as a conventional two-sided 0.05 test.
+    The familywise error rate of this family is 0.025 one-sided.
+  test_ids: [H1s.success_sup, H1s.p99_ni, H1t.success_sup, H1t.p99_ni, H2.success_sup,
+             H2.p99_sup, H3.success_ni, H3.p99_ni, H4.success_sup, H4.p99_sup]
+  tests:                          # canonical test definition map (one entry per test_id)
+    H1s.success_sup: {contrast: H1s, metric: success_rate,  type: superiority,     statistic: Delta, H0: "mu <= 0",     H1: "mu > 0"}
+    H1s.p99_ni:      {contrast: H1s, metric: latency_p99_s, type: non_inferiority, statistic: rho,   margin: +0.10, H0: "mu >= +0.10", H1: "mu < +0.10"}
+    H1t.success_sup: {contrast: H1t, metric: success_rate,  type: superiority,     statistic: Delta, H0: "mu <= 0",     H1: "mu > 0"}
+    H1t.p99_ni:      {contrast: H1t, metric: latency_p99_s, type: non_inferiority, statistic: rho,   margin: +0.10, H0: "mu >= +0.10", H1: "mu < +0.10"}
+    H2.success_sup:  {contrast: H2,  metric: success_rate,  type: superiority,     statistic: Delta, H0: "mu <= 0",     H1: "mu > 0"}
+    H2.p99_sup:      {contrast: H2,  metric: latency_p99_s, type: superiority,     statistic: Delta, H0: "mu >= 0",     H1: "mu < 0"}
+    H3.success_ni:   {contrast: H3,  metric: success_rate,  type: non_inferiority, statistic: Delta, margin: -0.005, H0: "mu <= -0.005", H1: "mu > -0.005"}
+    H3.p99_ni:       {contrast: H3,  metric: latency_p99_s, type: non_inferiority, statistic: rho,   margin: +0.10, H0: "mu >= +0.10", H1: "mu < +0.10"}
+    H4.success_sup:  {contrast: H4,  metric: success_rate,  type: superiority,     statistic: Delta, H0: "mu <= 0",     H1: "mu > 0"}
+    H4.p99_sup:      {contrast: H4,  metric: latency_p99_s, type: superiority,     statistic: Delta, H0: "mu >= 0",     H1: "mu < 0"}
+  not_confirmatory: >
+    p99 superiority for H1s/H1t; R2-R0; R3-R0; any contrast with H_LL; threshold versions of
+    H2/H3; the three non-worker-failure families (structural identity verification only); all
+    secondary metrics, harm checks and exploratory analyses (p99 log-ratio, conditional fallback
+    analysis); every result on the exploratory checkpoint set.
+
+# ---------------------------------------------------------------------------------------------
+# Arms
+# ---------------------------------------------------------------------------------------------
+routers:
+  R0:
+    name: ppo
+    implementation: existing PPORouterV2 (rl/sim_env.py) + existing simulator fallback
+    eligible_choice: argmax(logits) via NumpyMlpPolicy.act
+    ineligible_choice: uniform random eligible pool from the simulator's policy_rng (rl/cluster_sim.py _route), unchanged
+    code_change: none
+  R1:
+    name: ppo_rank   # new router; rl/masked_router.py (ppo_masked) is NOT modified
+    eligible_choice: identical to R0 (same original-logit argmax helper as NumpyMlpPolicy.act)
+    ineligible_choice: "np.argmax(np.where(eligible_mask, logits, -np.inf))"
+    rules:
+      - routing decisions never use softmax probabilities
+      - ties resolve to the lowest pool index (numpy argmax semantics), as in R0
+      - softmax over eligible logits (log-sum-exp) may be computed for logging only
+      - empty eligible set keeps the existing simulator path (request to CPU queue, router not called)
+      - deterministic; consumes no random numbers
+  R2:
+    name: ppo_ll
+    eligible_choice: identical to R0
+    ineligible_choice: least_loaded_choice restricted to eligible pools (existing routing/policy_core logic)
+    rules: [deterministic, no random draws, empty set handled by simulator as in R0]
+  R3:
+    name: ppo_fixed
+    role: pre-specified configuration-informed static priority baseline (not a generic deterministic fallback)
+    eligible_choice: identical to R0
+    ineligible_choice: first eligible pool in the priority order below
+    priority_order: [gpu, quantized, cpu]
+    priority_order_status: APPROVED BY USER — DRAFT 0.4 (D1)
+    rationale: >
+      Service time per request is base_service_s + complexity_service_s x complexity
+      (rl/cluster_sim.py:322), with complexity uniform on [0.1, 0.9] (rl/scenarios.py:286, mean
+      0.5) and complexity_service_s = 0.10 s for every pool (configs/scenarios/_base.yaml). At mean
+      complexity the nominal capacity of each pool under static capacity (one worker per pool, so
+      pool capacity equals that worker's slots / mean service time, excluding model-load time) is
+      gpu 4 / 0.10 s = 40, quantized 6 / 0.15 s = 40 and cpu 8 / 0.35 s = 22.9 requests/s. GPU and
+      quantized are tied on throughput; GPU is placed first for its lower per-request service time
+      (0.10 s versus 0.15 s) and zero quality degradation (quantized 0.05 per request); CPU is last
+      as the slowest pool. Superseded: the draft 0.3 figures of 80 / 60 / 26.7 requests/s used
+      base_service_s alone and ignored complexity-dependent service time.
+    alternatives_considered:
+      pool_index_order: [cpu, gpu, quantized]      # arbitrary code order; CPU first; weak control
+      descending_slots: [cpu, quantized, gpu]      # CPU first; slowest pool; strawman
+      ascending_cost_per_s: [cpu, quantized, gpu]  # same order as descending slots
+      quality_preserving: [gpu, cpu, quantized]    # avoids quality degradation but falls back to CPU first
+    rules: [deterministic, no random draws, state-independent, policy-uninformed, fixed before any follow-up data, never revised from results]
+  H_LL:
+    name: least_loaded
+    implementation: existing LeastLoadedRouter (no PPO); checkpoint-independent
+    capacity: [static, threshold_natural]
+
+capacity_designs:
+  static:
+    scaler: static
+    role: primary clean direct-routing comparison
+  threshold_natural:
+    scaler: threshold (ThresholdScalerConfig defaults, routing/policy_core.py; min_workers = 1)
+    role: total effect including downstream autoscaling consequences
+  threshold_action_replay:
+    scaler: none at runtime; per-decision-tick capacity actions taken from the R0 threshold_natural
+            episode with the same checkpoint, scenario and seed, applied via
+            ClusterSimulator.step_tick(t, capacity_actions)
+    role: action-controlled sensitivity comparison (not a formal decomposition of direct and mediated effects)
+    arms: [R1, R2, R3]
+    scope: worker_failures only (D9)
+    dependency: the source R0 threshold_natural episode must exist and match its recorded action-sequence hash
+    known_artifact: >
+      The simulator's own floor is lifecycle.min_workers_per_pool = 0 (configs/scenarios/_base.yaml;
+      ClusterSimulator.terminate), while the natural threshold scaler only terminates above
+      min_workers = 1. A replayed terminate that meets a pool with one live worker in the replay
+      episode can therefore empty that pool, which the natural scaler never does. Such
+      replay-created empty-pool events are recorded and reported (D2).
+
+# ---------------------------------------------------------------------------------------------
+# Checkpoints
+# ---------------------------------------------------------------------------------------------
+checkpoints:
+  confirmatory_population:
+    count: 16
+    training_recipe: "python -m rl.train_sim --kind routing --seed <S> --timesteps 300000 --vec dummy --output models/candidates/routing_sim_s<S>.zip"
+    recipe_note: same algorithm, budget and hyperparameters as routing_sim_s11-s13 (303,104 timesteps after rounding, 8 envs, obs v2); vec-env mode dummy (D7)
+    training_seeds: [40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160]
+    vec_env_seeds:
+      40: [40, 47]
+      48: [48, 55]
+      56: [56, 63]
+      64: [64, 71]
+      72: [72, 79]
+      80: [80, 87]
+      88: [88, 95]
+      96: [96, 103]
+      104: [104, 111]
+      112: [112, 119]
+      120: [120, 127]
+      128: [128, 135]
+      136: [136, 143]
+      144: [144, 151]
+      152: [152, 159]
+      160: [160, 167]
+    vec_env_seed_rule: >
+      Seed S uses vec-env seeds S..S+7 (rl/train_sim.py). The 16 training blocks and the two
+      reserve blocks (40-183 in total) are pairwise disjoint and disjoint from the 11-33 range used
+      or attempted before, the development seeds 8000-8004 and the holdout seeds 9000-9019.
+    reserve_seeds: {168: [168, 175], 176: [176, 183]}   # used only under the exclusion rule
+    vec_env_mode: dummy   # APPROVED BY USER — DRAFT 0.4 (D7)
+    checkpoint_hashes:             # frozen by amendment A1, 2026-12-23, before any evaluation
+      40: 6074397be7fdba5d313c960ca05c0f22bbaadcaec9fcba21124564d6a62493c5   # models/candidates/routing_sim_s40.zip
+      48: 3a97955a2e9ba047a35f34bcce27d4984dbd92b38d893e9950d3a265122d710c   # models/candidates/routing_sim_s48.zip
+      56: d692b6523a6996f88512e4347f8429147030a84df22164f9871674bd5e14e87f   # models/candidates/routing_sim_s56.zip
+      64: 785642695e97d428ef73c37abd5de37ca47d574546790eb682460c10dec98036   # models/candidates/routing_sim_s64.zip
+      72: e084b707f7e028ae4a69be24c4bafc8debedc56d445437f93bb91a294e765e79   # models/candidates/routing_sim_s72.zip
+      80: 1679686a7666afbc7bd8e4e8118f7d644449e4581130eb9f6a57eb807f8e4e25   # models/candidates/routing_sim_s80.zip
+      88: 394c3ca8b8275e80cfadb3226442f183b35e5be17c7e71924ec4f6f526ab315b   # models/candidates/routing_sim_s88.zip
+      96: 7f78d2706664c59f3851aa4deec688efb1607572b449df0bb8a4acdba468ecb0   # models/candidates/routing_sim_s96.zip
+      104: 4acaeb3a4f91beebc985f31a3617a08165d089f0c53e01f99e3054bc0e921921   # models/candidates/routing_sim_s104.zip
+      112: bc714a0696c8f568bac0981515f71a2f9e5a0709728171f74b4f6dfcb863469a   # models/candidates/routing_sim_s112.zip
+      120: b8b3e5d87bbd2fc6ec21a5dd838dd9f05f055cede4d255e124319babf90d70ae   # models/candidates/routing_sim_s120.zip
+      128: dab4283c6bf34e34821a9b339fc206f65a48cdc3c430cbbfd1eddbffec1f6cee   # models/candidates/routing_sim_s128.zip
+      136: 3b19fd64b3fef9a789a42e1a503dce745d5cc8a3a8c94d39c989a430f2281830   # models/candidates/routing_sim_s136.zip
+      144: be032fe4b4b81e4a27c6087934de4a95363f5d9250dcd035b33503f628e124a9   # models/candidates/routing_sim_s144.zip
+      152: 04da51f23cb8d6ce900f0c49181240906129d451788dd4d5c898dacab23e73d9   # models/candidates/routing_sim_s152.zip
+      160: bc3e7d50f71ea552692a903a83ec76e3c6b60501c57c56555297e0cd8e8fddfc   # models/candidates/routing_sim_s160.zip
+  inclusion_rules:
+    - every successfully trained confirmatory checkpoint is evaluated; no selection on performance
+    - all 16 checkpoints stay in the primary population, including any without ineligible picks (C4)
+    - no evaluation of any kind (including development) before all 16 hashes are frozen here by amendment
+  exclusion_rules:
+    allowed_reasons_only:
+      - training process fails or is interrupted
+      - non-finite weights
+      - checkpoint fails to load, or is not a 20-dim (obs v2), Discrete(3) routing policy
+      - meta.json missing or inconsistent with the requested seed or with vec_env DummyVecEnv
+    procedure: >
+      Retry the same seed once with the identical command. If it fails again, replace it with
+      the next reserve seed in order (168, then 176). Record every attempt. Never exclude for
+      evaluation outcomes.
+  exploratory_set:
+    checkpoints: [routing_sim_s11, routing_sim_s12, routing_sim_s13]
+    why_exploratory: >
+      s13 was selected as the best of the three on validation seeds 1000-1009; the three share
+      6 of 8 vec-env training streams (seeds 11-18 / 12-19 / 13-20) and were trained with subproc.
+    pooling: never pooled with the confirmatory population; reported separately
+
+# ---------------------------------------------------------------------------------------------
+# Seeds and scenarios
+# ---------------------------------------------------------------------------------------------
+scenarios: [normal_nonstationary, traffic_burst, worker_failures, delayed_provisioning]
+seeds:
+  development: {first: 8000, last: 8004, count: 5}
+  holdout: {first: 9000, last: 9019, count: 20}
+  collision_check: >
+    Not used by any stored raw record (evaluation seeds in raw/: 0-19, 1000-1009, 2000-2019,
+    6000-6009, 7000-7019), any experiment config, source file or doc as a seed. Also disjoint
+    from 3000-3009 and 5000-5015 (diagnostics) and training-trace seeds >= 1,000,000.
+  development_use: >
+    Pipeline completeness, error checks, the structural identity check (G2) and manipulation
+    checks only. Checkpoints: s13 and confirmatory seed 40. Outcomes are not inspected for
+    decisions and never change this registration except to fix a technical defect (documented by
+    amendment).
+  paired_trace_design: >
+    The trace depends only on (scenario, evaluation seed), so every arm and every checkpoint
+    replays the identical trace for a task; verified by trace_hash in every record.
+
+# ---------------------------------------------------------------------------------------------
+# Experiment matrix and episode counts (Option M, C1; arithmetic in the plan, section 7)
+# ---------------------------------------------------------------------------------------------
+matrix:
+  design: option_M   # APPROVED BY USER — DRAFT 0.4 (C1)
+  structural_basis: >
+    Outside worker_failures every pool always has at least one healthy ACTIVE worker (D9), so no
+    ineligible pick can occur and R1, R2 and R3 behave identically to R0. R0 keeps all four
+    families; R1-R3 run in worker_failures only. The three other families provide structural
+    and identity verification, not independent evidence of a routing benefit.
+  per_checkpoint_holdout:
+    R0_static_and_threshold: {arms: [R0], families: [normal_nonstationary, traffic_burst, worker_failures, delayed_provisioning], capacity: [static, threshold_natural], seeds: 20, episodes: 160}
+    R1_R2_R3_static_and_threshold: {arms: [R1, R2, R3], families: [worker_failures], capacity: [static, threshold_natural], seeds: 20, episodes: 120}
+    R1_R2_R3_action_replay: {arms: [R1, R2, R3], families: [worker_failures], capacity: [threshold_action_replay], seeds: 20, episodes: 60}
+    total: 340
+    total_without_replay: 280
+  checkpoint_independent_holdout:
+    H_LL: {arms: [H_LL], families: [normal_nonstationary, traffic_burst, worker_failures, delayed_provisioning], capacity: [static, threshold_natural], seeds: 20, episodes: 160}
+  mandatory:
+    primary_holdout: 5600          # 16 x 340 + 160 (H_LL)
+    exploratory_holdout: 1020      # 3 x 340 (s11-s13, replay included per D10; 3 x 280 = 840 without)
+    development: 400               # 2 x (4x4x5 static + 4x4x5 threshold + 3x1x5 replay + 1x1x5 R0 self-replay) + 2x4x5 H_LL; full arm-by-family identity check
+    verification_G0: 74            # 64 regression (8 strategies x 4 families x 2 seeds) + 10 self-replay (2 checkpoints x 5 dev seeds)
+    total: 7094
+  optional:                        # approved for inclusion; execution needs its own authorization
+    D11_retroactive_R1_check: 160  # 2 capacity settings x 4 families x 20 seeds (holdout seeds 7000-7019), separate results root
+    D12_holdout_R0_self_replay: 320   # 16 confirmatory checkpoints x 1 family (worker_failures) x 20 seeds, separate results root
+    D13_development_screening: 0   # REJECTED BY USER — DRAFT 0.4
+  totals:
+    mandatory: 7094
+    mandatory_plus_approved_optional: 7574
+
+# ---------------------------------------------------------------------------------------------
+# Metrics and margins
+# ---------------------------------------------------------------------------------------------
+metrics:
+  definitions_source: evaluation/metrics.py METRIC_DEFINITIONS (metric_version metrics-v1)
+  primary: success_rate            # higher is better
+  co_primary: latency_p99_s        # lower is better
+  secondary: [latency_p95_s, latency_p50_s, timeout_rate, queue_backlog_mean, cost_total,
+              cost_per_successful_request, quality_degradation_mean, scaling_oscillations]
+  diagnostics: [n_orig_ineligible, n_override, n_empty_eligible, n_random_fallback,
+                n_rank_discrepancy, topology_agreement_post_divergence,
+                topology_agreement_whole_episode, first_divergence_tick,
+                replay_created_empty_pool_events]
+
+margins:
+  minimum_practically_significant:
+    success_rate: +0.005             # absolute (+0.5 percentage points); point-estimate criterion (D3)
+    latency_p99_s: -0.10             # relative (exploratory reporting only)
+    timeout_rate: -0.20              # relative (secondary)
+  non_inferiority:
+    success_rate: -0.005             # absolute (H3)
+    latency_p99_s: +0.10             # relative to the comparator mean, per checkpoint (H1s, H1t, H3; D4)
+  harm:                              # secondary guards; can only make acceptance harder
+    cost_total: +0.02                # relative; H1s, H1t
+    latency_p50_s: +0.05             # relative; H1s, H1t
+    latency_p95_s: +0.10             # relative; H1s, H1t
+    quality_degradation_mean: +0.005 # absolute; H1s, H1t, H2, H3, H4 (C7)
+  harm_guard_scope:
+    H1s: [cost_total, latency_p50_s, latency_p95_s, quality_degradation_mean]
+    H1t: [cost_total, latency_p50_s, latency_p95_s, quality_degradation_mean]
+    H2: [quality_degradation_mean]
+    H3: [quality_degradation_mean]
+    H4: [quality_degradation_mean]
+  harm_flag_rule: point estimate beyond the margin AND the two-sided 95 % hierarchical CI excludes 0 in the harmful direction
+
+# ---------------------------------------------------------------------------------------------
+# Statistical analysis
+# ---------------------------------------------------------------------------------------------
+analysis:
+  unit_of_inference: checkpoint (confirmatory population, K = 16)
+  test_procedure: >
+    Exact one-sided sign-flip test over the 16 checkpoint values X_k (X_k = Delta_k, Delta_k +
+    0.005, or rho_k - 0.10, see below), enumerating all 2^16 = 65,536 sign patterns (observed
+    pattern included, float tolerance 1e-12). For H1 "mu > c": shift Y_k = X_k - c and
+    p = #{patterns e : mean(e * Y) >= mean(Y)} / 65,536. For H1 "mu < c":
+    p = #{patterns e : mean(e * Y) <= mean(Y)} / 65,536. Smallest attainable p = 1/65,536.
+  shifts:
+    success_sup: "Y_k = Delta_k"                       # H1: mu > 0
+    p99_sup: "Y_k = Delta_k"                           # H1: mu < 0
+    success_ni: "Y_k = Delta_k + 0.005"                # H1: mu > -0.005
+    p99_ni: "Y_k = rho_k - 0.10"                       # H1: mu_rho < +0.10
+  assumption: >
+    Under the boundary of H0 the checkpoint-level values Y_k are symmetric about 0
+    (sign-exchangeable). This is a symmetry test, not a randomization test: checkpoints are not
+    randomized to arms. The assumption is weakest for the ratio-based rho_k (see the exploratory
+    log-ratio analysis).
+  p_value_convention: >
+    (D5) One-sided p-values are reported and used directly in Holm at one-sided alpha 0.025,
+    one-sided familywise error rate 0.025 over the 10 confirmatory tests. No doubling is applied.
+  confidence_bounds: >
+    Hierarchical percentile bootstrap, 10,000 resamples, numpy default_rng(0): resample the 16
+    checkpoints with replacement, then seeds within each resampled checkpoint (rho recomputed
+    per resampled checkpoint). One-sided 97.5 % bounds: lower bound = 2.5th percentile for
+    "mu > c" tests, upper bound = 97.5th percentile for "mu < c" tests. Two-sided 95 % intervals
+    are reported for all secondary results.
+  test_pass_rule: >
+    A confirmatory test passes if its Holm-adjusted one-sided p < 0.025 AND its one-sided 97.5 %
+    bootstrap bound lies on the alternative side of the boundary c. If the two disagree, the
+    test fails (conservative).
+  per_checkpoint_descriptive: existing evaluation.stats.paired_comparison (20 seeds per checkpoint)
+  also_report: [number of checkpoints favourable, between-checkpoint SD of Delta_k, per-checkpoint ineligible-pick and fallback rate]
+  multiplicity:
+    confirmatory: Holm over the 10 one-sided p-values in confirmatory_family.test_ids (familywise_error_rate_one_sided 0.025)
+    secondary: >
+      Holm within each metric across the worker_failures contrasts among R0-R3 (both capacity
+      designs and replay). The three other families contain only R0 and H_LL and are reported
+      descriptively, never as evidence of a routing difference.
+  exploratory:                       # never change the confirmatory family or any pass rule
+    p99_log_ratio_sensitivity: >
+      (C6, D5) For each p99 contrast, L_k = mean over the 20 seeds of log(p99_A / p99_B) per
+      checkpoint; report the mean, a two-sided 95 % hierarchical-bootstrap interval and an
+      exploratory sign-flip p-value, with log(1.10) shown as the descriptive counterpart of the
+      +10 % margin.
+    conditional_fallback_analysis: >
+      (C4) Effect restricted to the checkpoints with at least one ineligible original policy pick
+      in the paired episodes of that contrast, reported with the number of included checkpoints;
+      plus the per-checkpoint ineligible-pick and fallback rates. Conditional and exploratory; it
+      does not replace the all-checkpoint primary result.
+  manipulation_checks:
+    topology_agreement:
+      status: APPROVED BY USER — DRAFT 0.4 (D2)
+      decision_ticks: >
+        t = 0, 1, ..., 599: every tick with t < duration_s and t % decision_interval_s == 0;
+        decision_interval_s = 1 and duration_s = 600 in all four families (configs/scenarios/_base.yaml).
+      snapshot_point: inside ClusterSimulator.step_tick, after _apply_failures and _lifecycle and before capacity actions are applied
+      canonical_representation_primary: >
+        Count level. For each pool in (cpu, gpu, quantized): the number of workers in each of
+        PROVISIONING, WARMING, ACTIVE and healthy at t, ACTIVE and not healthy at t (stalled),
+        DRAINING, FAILED but still visible to the control plane (crash not yet detected,
+        as in visible_active); plus the eligible-pool set at t as a 3-bit mask.
+        Excluded: TERMINATED workers, FAILED workers no longer visible, worker ids, model caches,
+        in-flight requests and slot timers.
+      pairing: each R1 threshold_action_replay episode with its R0 threshold_natural source episode (same checkpoint and seed)
+      divergence_definition: >
+        The first routing decision (same request index in both episodes) at which the two episodes
+        select different final pools, found from the stored unusual-decision rows (before it all
+        decisions are identical). t_div = the first decision tick at or after that decision's
+        arrival time.
+      primary_measure: >
+        Post-divergence agreement A_post_e = share of ticks t_div..599 with C_rep(t) == C_src(t),
+        as a percentage. A pair with no routing divergence before tick 600 is assigned 100 % and
+        the number of such no-divergence pairs is reported separately.
+      primary_threshold: median of A_post_e over the 320 R1 action-replay worker_failures episodes (16 checkpoints x 20 seeds) >= 90 %
+      secondary_measures:
+        - whole-episode agreement over the 600 ticks t = 0..599
+        - percentage of episodes below 90 % agreement (post-divergence and whole-episode)
+        - identity-level agreement (sorted tuples of pool, worker id, state, healthy, visible), reported only
+        - replay-created empty-pool events (a replayed terminate leaving a pool with no non-terminated worker)
+        - first divergence tick, agreement over the metric window t >= 60, R2/R3 replay agreement
+      missing_snapshots: >
+        Each replay episode and its R0 source must each contain exactly 600 snapshots indexed
+        0-599. A tick agrees only if both snapshots exist and are equal. A missing snapshot counts
+        as disagreement, is never dropped from the denominator, and flags the episode as an
+        instrumentation defect (gate G3) to be rerun after a documented fix.
+      consequence: >
+        H4 is always tested and stays in the Holm family. Only if the primary threshold is met may
+        H4 be interpreted as a routing effect with capacity actions held at R0's values, and then
+        only as an action-controlled sensitivity comparison, not a formal decomposition of direct
+        and mediated effects. Otherwise H4 is reported as "action replay did not hold topology".
+    action_realization_agreement: share of replayed decision ticks whose realized spawns/terminations equal the source
+    self_replay: R0 replaying its own actions must be bit-identical to R0 threshold_natural (G0, development, optional D12)
+
+# ---------------------------------------------------------------------------------------------
+# Decision rules (test pass rule as in analysis.test_pass_rule)
+# ---------------------------------------------------------------------------------------------
+# Each listed test must pass under analysis.test_pass_rule. The plan's acceptance table (section 14)
+# carries exactly the same strings; lists are joined there with "; " and an empty list is "none".
+# Outcome categories (C2): accepted, not accepted, inconclusive. "Not accepted" never establishes
+# that the comparator is superior or that the effect is zero.
+acceptance:
+  H1s:
+    required_tests: [H1s.success_sup, H1s.p99_ni]
+    required_conditions:
+      - "point estimate of the success-rate effect >= +0.005 (D3)"
+      - "one-sided 97.5 % hierarchical-bootstrap lower bound of the success-rate effect > 0 (D3)"
+      - "at least 13 of 16 checkpoints favourable (Delta_k > 0 for success_rate)"
+      - "no harm flag on cost_total, latency_p50_s, latency_p95_s or quality_degradation_mean"
+    separate_confirmatory_claims: []
+    reported_only: ["p99 superiority of R1 over R0 (exploratory, never confirmatory)"]
+    interpretation_requires: "none"
+    not_accepted_if: "one-sided 97.5 % lower bound of the success-rate effect <= 0, or 5 or more of 16 checkpoints with Delta_k < 0 for success_rate"
+    otherwise: "inconclusive (neither accepted nor not accepted)"
+  H1t:
+    required_tests: [H1t.success_sup, H1t.p99_ni]
+    required_conditions:
+      - "point estimate of the success-rate effect >= +0.005 (D3)"
+      - "one-sided 97.5 % hierarchical-bootstrap lower bound of the success-rate effect > 0 (D3)"
+      - "at least 13 of 16 checkpoints favourable (Delta_k > 0 for success_rate)"
+      - "no harm flag on cost_total, latency_p50_s, latency_p95_s or quality_degradation_mean"
+    separate_confirmatory_claims: []
+    reported_only: ["p99 superiority of R1 over R0 (exploratory, never confirmatory)"]
+    interpretation_requires: "none"
+    not_accepted_if: "one-sided 97.5 % lower bound of the success-rate effect <= 0, or 5 or more of 16 checkpoints with Delta_k < 0 for success_rate"
+    otherwise: "inconclusive (neither accepted nor not accepted)"
+  H2:
+    required_tests: [H2.success_sup]
+    required_conditions:
+      - "point estimate of the success-rate effect >= +0.005 (D3)"
+      - "one-sided 97.5 % hierarchical-bootstrap lower bound of the success-rate effect > 0 (D3)"
+      - "no harm flag on quality_degradation_mean"
+    separate_confirmatory_claims: [H2.p99_sup]   # "R1 lowers p99 versus R3"; tested and reported independently
+    reported_only: []
+    interpretation_requires: "none"
+    not_accepted_if: "any required test or condition is not met"
+    otherwise: "not accepted means superiority over R3 is not established; it does not show that R3 is equivalent or superior"
+  H3:
+    required_tests: [H3.success_ni, H3.p99_ni]
+    required_conditions:
+      - "no harm flag on quality_degradation_mean"
+    separate_confirmatory_claims: []
+    reported_only: []
+    interpretation_requires: "none"
+    not_accepted_if: "any required test or condition is not met"
+    otherwise: "not accepted means non-inferiority to R2 is not established; it does not establish that R2 is superior"
+  H4:
+    required_tests: [H4.success_sup]
+    required_conditions:
+      - "no harm flag on quality_degradation_mean"
+    separate_confirmatory_claims: [H4.p99_sup]   # tested and reported independently
+    reported_only: []
+    interpretation_requires: "direct-effect interpretation only if the D2 post-divergence topology check passes, and then only as an action-controlled sensitivity comparison"
+    not_accepted_if: "any required test or condition is not met"
+    otherwise: "not accepted means a routing benefit under replayed capacity actions is not established"
+  interpretation:
+    evidence_vs_uniform_random_fallback: "H1s accepted (static, direct routing effect) and/or H1t accepted (natural threshold, total effect)"
+    evidence_vs_configuration_informed_priority: "H2 accepted"
+    non_inferiority_to_load_aware_baseline: "H3 accepted"
+    policy_ranking_adds_value: "H2 accepted AND H3 accepted (success superiority over R3; success and p99 non-inferiority to R2)"
+    random_fallback_gain_without_priority_advantage: "H1s accepted and H2 not accepted: a gain over uniform random fallback is established, but no advantage over the configuration-informed static priority is established"
+    non_inferiority_not_established: "H3 not accepted: non-inferiority to R2 is not established; any statement that R2 is better than R1 is exploratory only"
+    action_controlled_sensitivity: "H4 accepted AND D2 topology check passed: a routing benefit with capacity actions held at R0's values (action-controlled sensitivity comparison, not a formal decomposition)"
+    consistent_with_scaling_contribution: "H1t accepted, H4 not accepted, D2 topology check passed: consistent with part of the threshold effect operating through scaling (heuristic only)"
+    not_interpretable: "D2 topology check failed: H4 is reported but receives no direct-effect interpretation"
+
+# ---------------------------------------------------------------------------------------------
+# Instrumentation (implemented in Phase 1; simulator behaviour must stay bit-identical)
+# ---------------------------------------------------------------------------------------------
+instrumentation:
+  per_decision_sidecar:
+    format: compressed binary sidecar per episode, referenced by path and sha256 in the record
+    fields: [request_index, time_s, logits_float64_x3, argmax_logits, argmax_softmax,
+             eligible_mask_3bit, original_pool, final_pool, original_eligible, override,
+             empty_eligible, random_fallback, fallback_draw_index, rule]
+    row_policy: >
+      Full rows only for unusual decisions: original pick ineligible, empty eligible set, or
+      argmax_logits != argmax_softmax. A rolling sha256 over ALL decisions in a canonical byte
+      encoding is stored per episode.
+    full_dump_subset: "D8: worker_failures only, seed 9000, 11 episodes per checkpoint (R0-R3 static, R0-R3 natural threshold, R1-R3 action replay) for 19 checkpoints = 209 episodes"
+  per_episode:
+    - n_decisions (router calls) and n_requests_routed
+    - n_orig_ineligible, n_override, n_empty_eligible, n_random_fallback, n_rank_discrepancy
+    - final-pool shares among overrides
+    - router_fallbacks split into fallback_ineligible and fallback_empty (sum must equal the old counter)
+    - decision-stream sha256
+    - intended capacity actions per decision tick (run-length encoded), realized spawns,
+      terminations, blocked spawns, lifecycle events
+    - all threshold episodes (natural and replay) - 600 canonical topology snapshots (count level, plus identity-level hash)
+    - action-replay episodes - source episode key, source action-sequence sha256, first divergence tick and replay-created empty-pool events
+    - minimum eligible-pool count over all decisions (structural check for the non-worker-failure families)
+  per_run:
+    - provenance written at run START (git, code fingerprint, config, lock, checkpoints,
+      environment), so an interrupted segment still has a manifest
+    - final manifest at run end, as today
+
+# ---------------------------------------------------------------------------------------------
+# Reproducibility
+# ---------------------------------------------------------------------------------------------
+reproducibility:
+  rng_streams: >
+    Trace streams unchanged (SeedSequence([seed, scenario_salt, stream]) for workload, failure,
+    provisioning). R0 keeps the simulator's policy_rng fallback exactly as in the holdout. R1, R2
+    and R3 are deterministic and draw nothing. No new stochastic component is introduced.
+  identity: >
+    Episode keys must include the code hash of every new router file, as the masked-router hash
+    does today. Instrumentation changes fingerprinted files (rl/cluster_sim.py,
+    rl/policies.py), so G0 must show bit-identical metrics on frozen holdout tasks.
+  outputs: >
+    New experiment names only (fallback_followup_dev, fallback_followup_holdout,
+    fallback_followup_exploratory); G0 verification, the optional D11 check
+    (fallback_followup_retroactive) and the optional D12 check (fallback_followup_selfreplay) each
+    in their own separate --results-root. Raw JSONL is append-only; aggregates and reports are
+    generated per experiment.
+  registration_freeze: >
+    This file, the source/code fingerprints and the 16 checkpoint hashes (by amendment after
+    training) are committed by the researcher before the relevant evaluation; the executable
+    configs record this file's sha256.
+
+# ---------------------------------------------------------------------------------------------
+# Go / no-go gates
+# ---------------------------------------------------------------------------------------------
+go_no_go:
+  G0_instrumentation:   # before any training
+    - unit tests - R1 == R0 whenever the original pick is eligible; R1, R2 and R3 == R0 whenever all pools are eligible; near-tie logits (z, nextafter(z)) where argmax(softmax) and argmax(logits) disagree are routed by logits
+    - simulator-unchanged regression (separate results root) - the 8 holdout strategies x 4 families x seeds 7000-7001 = 64 episodes; all 70 metrics bit-identical to the frozen records, including the non-worker-failure families
+    - R0 self-replay bit-identical (separate results root) - 2 existing checkpoints (s12, s13) x worker_failures x dev seeds 8000-8004 = 10 episodes
+  G1_training: all 16 confirmatory checkpoints valid (dummy vec-env); hashes frozen by amendment before any evaluation
+  G2_development: >
+    400 episodes complete, 0 errors, manipulation checks computable, no tuning against the
+    holdout; in the three non-worker-failure families R1, R2 and R3 must be bit-identical to R0
+    (all metrics and decision-stream hash) for both development checkpoints (empirical identity
+    check that the reduced matrix relies on)
+  G3_holdout_segment: >
+    each segment ends with complete records and a manifest; every threshold episode has 600
+    topology snapshots; disk/RAM guards never triggered mid-record; any non-worker-failure holdout
+    episode with an ineligible pick or fewer than three eligible pools at a decision stops the
+    run for review (structural assumption violated)
+  optional_checks: D11 and D12 run only after separate execution authorization, each in its own results root
+  stop_conditions: any gate failure stops progression until a documented fix is reviewed
+
+# ---------------------------------------------------------------------------------------------
+# Run segmentation and resource safeguards
+# ---------------------------------------------------------------------------------------------
+execution:
+  workers: 1
+  segmentation: >
+    One segment per (checkpoint, capacity design), each its own run_id and run-start provenance.
+    Order: H_LL; then per confirmatory checkpoint in seed order: static, threshold_natural,
+    threshold_action_replay; then the exploratory set. Resume relies on episode keys.
+  safeguards:
+    start_requires: {free_disk_gb: 3.0, available_ram_gb: 1.5, no_other_evaluation_or_training_process: true}
+    stop_own_process_if: {free_disk_gb_below: 1.5}
+    stop_only_at_record_boundary: true
+    never_delete_to_make_room: true
+  estimates:
+    note: uncertain planning estimates, not measurements; derivation in the plan, section 9
+    runtime_hours: {training: [1.10, 6.58], evaluation: [11.05, 17.93], mandatory: [12.1, 24.5], mandatory_plus_approved_optional: [12.9, 25.7]}
+    disk_gb: {mandatory: [0.38, 1.01], approved_optional_additional_max: 0.055}
+
+# ---------------------------------------------------------------------------------------------
+# Decision register (canonical; the plan's section 16 table carries identical strings)
+# ---------------------------------------------------------------------------------------------
+decisions:
+  D1:
+    decision: "R3 priority order"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "[gpu, quantized, cpu]. R3 is a pre-specified configuration-informed static priority baseline, not a generic deterministic fallback. Service time is base_service_s + complexity_service_s x complexity, so at mean complexity 0.5 the nominal capacity of each pool under static capacity (one worker per pool) is gpu 40, quantized 40 and cpu 22.9 requests/s, excluding model-load time. GPU and quantized are tied on throughput; GPU is placed first for its lower per-request service time (0.10 s versus 0.15 s) and zero quality degradation (quantized 0.05), and CPU is last as the slowest pool. Superseded: the draft 0.3 figures of 80 / 60 / 26.7 requests/s ignored complexity-dependent service time. Alternatives considered: pool index [cpu, gpu, quantized]; descending slots [cpu, quantized, gpu]; ascending cost per second [cpu, quantized, gpu]; quality-preserving [gpu, cpu, quantized]."
+  D2:
+    decision: "Topology agreement"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "Count-level worker-state representation plus the 3-bit eligible-pool mask, snapshot after failures and lifecycle updates and before capacity actions at each decision tick t = 0..599. Primary: post-divergence agreement for each R1 action-replay episode and its R0 natural-threshold source, over ticks t_div..599, where t_div is the first decision tick at or after the first routing decision at which the two select different pools; a pair without routing divergence is assigned 100 % and counted separately. Primary threshold: median post-divergence agreement >= 90 % over the 320 R1 action-replay worker_failures episodes. Secondary: whole-episode 600-tick agreement, percentage of episodes below 90 %, identity-level agreement and replay-created empty-pool events. Missing snapshots count as disagreement and are never dropped. H4 receives a direct-effect interpretation only if the check passes, and then only as an action-controlled sensitivity comparison, not a formal decomposition of direct and mediated effects."
+  D3:
+    decision: "Success-rate practical-significance criterion"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "For H1s, H1t and H2: the registered success_sup test must pass its Holm-adjusted criterion, the point estimate of the success-rate effect must be >= +0.005 absolute (+0.5 percentage points), and the one-sided 97.5 % hierarchical-bootstrap lower bound must be > 0; the lower bound is not required to reach +0.005. This requires a practically meaningful point estimate and statistical evidence of a positive effect without requiring the whole interval to lie above the threshold. All 16 checkpoints stay in the population, including any without ineligible picks."
+  D4:
+    decision: "p99 non-inferiority margin"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "+10 % relative to the comparator's mean p99 latency, per checkpoint (rho_k), for H1s.p99_ni, H1t.p99_ni and H3.p99_ni; direction and margin unchanged. Limitation: the power of H3.p99_ni is not established because the mean and spread of rho_k are unknown; plan section 8.4 gives a sensitivity table."
+  D5:
+    decision: "Statistical convention"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "Exact one-sided sign-flip tests over all 2^16 = 65,536 sign patterns (smallest attainable p = 1/65,536), one-sided alpha 0.025, Holm correction across exactly the ten confirmatory p-values, one-sided familywise error rate 0.025. The two-sided 0.05 equivalence is an explanatory convention, not a second multiplicity family. Exploratory only: p99 log-ratio sensitivity analysis log(p99_A / p99_B), which changes no pass rule and adds no confirmatory test."
+  D6:
+    decision: "Confirmatory checkpoint count"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "K = 16 newly trained independent confirmatory checkpoints with training seeds 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152 and 160, and reserve seeds 168 and 176; seed S uses vec-env seeds S..S+7. Consistency rules keep the K = 10 proportions: acceptance needs at least 13 of 16 checkpoints favourable (ceil(0.8 x 16)); an H1 hypothesis is not accepted if 5 or more of 16 have a negative effect (ceil(0.3 x 16)). s11-s13 are never pooled with this set."
+  D7:
+    decision: "Training vector-environment mode"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "dummy for all 16 confirmatory checkpoints (rl/train_sim.py --vec dummy, supported by the existing code). Rationale: RAM safety with about 1-2 GB available and one consistent training mode across the confirmatory set; matching the subproc mode of s11-s13 is not required because they are never pooled. The training-time penalty is an unmeasured estimate (1x to 4x the measured subproc time). No retraining comparability experiment is planned."
+  D8:
+    decision: "Full decision-dump subset"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "worker_failures only, evaluation seed 9000, 11 episodes per checkpoint (R0, R1, R2 and R3 static; R0, R1, R2 and R3 natural threshold; R1, R2 and R3 action replay) for all 19 checkpoints (16 confirmatory plus s11, s12 and s13): 19 x 11 = 209 episodes, about 216 MB uncompressed. The three other families are excluded because their arms are identical by construction, which the per-episode decision hash verifies."
+  D9:
+    decision: "Action-replay scope"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "worker_failures only. Structural rationale: outside worker_failures every pool always has at least one healthy ACTIVE worker (one initial ACTIVE worker per pool, no crash, stall or random-crash events, heartbeats every 5 s against a 15 s timeout, the static scaler never terminates and the threshold scaler terminates only above min_workers = 1), so no ineligible pick can occur and R1, R2 and R3 cannot differ from R0. Replay is never expanded automatically."
+  D10:
+    decision: "Action replay for exploratory checkpoints"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "Include threshold action replay for s11, s12 and s13: under the Option M matrix 340 episodes per checkpoint with replay and 280 without, i.e. 60 replay episodes per checkpoint and 180 in total; exploratory holdout 3 x 340 = 1,020 episodes."
+  D11:
+    decision: "Optional retroactive R1 check"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "Approved optional activity: 160 R1 episodes (2 capacity settings x 4 families x 20 seeds) on the frozen holdout seeds 7000-7019 in a separate results root, compared with the frozen ppo_masked records; it must not modify the frozen holdout. Inclusion in the plan does not authorize execution."
+  D12:
+    decision: "Optional holdout R0 self-replay"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "Approved optional activity: 320 R0 self-replay episodes (16 confirmatory checkpoints x 20 worker_failures holdout seeds) in a separate results root, outside the mandatory matrix and the frozen holdout. Inclusion in the plan does not authorize execution."
+  D13:
+    decision: "Optional development R0 natural-threshold screening"
+    status: "REJECTED BY USER — DRAFT 0.4"
+    resolution: "Rejected; its 180 episodes are removed from the optional workload and no replacement activity is added. The code and configuration audit (D9) shows that the other three families cannot produce an ineligible pool under the current simulator setup, so the screening has no purpose for its stated objective."
+
+approved_design_changes:
+  C1:
+    change: "Option M evaluation matrix"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "R0 in all four families under static and natural threshold capacity; R1, R2 and R3 in worker_failures only (static, natural threshold and action replay); H-LL unchanged; development (400) and G0 (74) unchanged. 340 episodes per checkpoint. The three other families provide structural and identity verification, not independent evidence of a routing benefit."
+  C2:
+    change: "Hypothesis outcome categories and interpretation map"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "Outcomes are accepted, not accepted or inconclusive; not accepted never establishes that the comparator is superior. R3 is described as a configuration-informed static priority baseline. Policy ranking adds value only if H2 and H3 are both accepted."
+  C4:
+    change: "Checkpoints without ineligible picks"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "All 16 checkpoints stay in the primary population. Exploratory only: per-checkpoint ineligible-pick and fallback rates and the effect restricted to checkpoints with at least one ineligible original policy pick."
+  C6:
+    change: "p99 log-ratio sensitivity"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "Exploratory analysis of log(p99_A / p99_B); it does not change the p99 non-inferiority pass rule."
+  C7:
+    change: "Quality-degradation harm guard"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "The registered quality_degradation_mean guard (+0.005 absolute, harm_flag_rule unchanged) applies to H2, H3 and H4 as well as H1s and H1t; harm guards remain secondary safeguards, not confirmatory tests."
+  F3:
+    change: "R3 throughput rationale"
+    status: "APPROVED BY USER — DRAFT 0.4"
+    resolution: "Capacities recomputed with complexity-dependent service time (gpu 40, quantized 40, cpu 22.9 requests/s at mean complexity 0.5, one worker per pool); GPU precedes quantized for latency and quality, not throughput."
+
+final_signoff_open_items:
+  - "resolved 2026-12-23: the registration is signed off and Phase 1 is authorized"
+  - "resolved 2026-12-23: the masked-routing code it depends on (evaluation/runner.py, tests/test_runner.py, rl/masked_router.py, rl/decision_log.py and their tests), the diagnostics and the masked-routing results are committed (e1d04a2, 4fa4628, 65c0b66); the remaining local-only files are gitignored, so run-start provenance can record a clean tree"
+  - "carried as a limitation: the power of H3.p99_ni is not established (plan section 8.4)"
+  - "carried as a limitation: dummy vec-env training time and RAM use are estimates, not measurements (D7, plan section 9)"
+  - "carried as a step: the 16 checkpoint hashes are frozen by amendment only after training (G1)"
+
+execution_environment:
+  note: >
+    Experiments run in the repository's existing Windows .venv (Python 3.11.0, torch 2.11.0+cpu,
+    numpy 2.4.4, SB3 2.8.0), the environment that produced the masked-routing holdout and every
+    earlier reported result, so the G0 regression can be bit-identical to the frozen records.
+    Since PR #2 (2026-12-23), uv.lock pins torch 2.13.0 and Pillow to a source commit that cannot be
+    built on this Windows machine, so the .venv is NOT synced to uv.lock and commands call
+    .venv/Scripts/python directly (no `uv run`). Every manifest records the actual package versions;
+    results are attributed to that environment, not to uv.lock.

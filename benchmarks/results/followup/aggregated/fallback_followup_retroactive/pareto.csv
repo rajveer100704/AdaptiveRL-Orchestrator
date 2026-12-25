@@ -1,0 +1,9 @@
+scenario,strategy,mean_cost_total,mean_latency_p95_s,mean_success_rate,pareto_optimal
+normal_nonstationary,s13_r1_static,70.2,0.42868542428158884,0.9951845461619697,True
+normal_nonstationary,s13_r1_threshold,140.13,0.17518542774061757,0.9951845461619697,True
+traffic_burst,s13_r1_static,70.2,1.3235304522274816,0.9858100102883286,True
+traffic_burst,s13_r1_threshold,165.544,0.6595666473708317,0.9858100102883286,True
+worker_failures,s13_r1_static,70.2,0.5017372573340231,0.9738146163591435,True
+worker_failures,s13_r1_threshold,154.252,0.3326966419325726,0.9783818551516046,True
+delayed_provisioning,s13_r1_static,70.2,1.4500356307247828,0.9570445187003859,True
+delayed_provisioning,s13_r1_threshold,148.58300000000003,0.5172816042548651,0.9910152384634273,True
