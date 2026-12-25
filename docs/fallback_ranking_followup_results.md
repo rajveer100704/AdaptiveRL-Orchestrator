@@ -75,8 +75,9 @@ Registered interpretation map:
 
 * evidence_vs_configuration_informed_priority: **yes** (H2 accepted).
 * evidence_vs_uniform_random_fallback: no (neither H1s nor H1t accepted).
-* non_inferiority_to_load_aware_baseline: no; non_inferiority_not_established applies (H3 not
-  accepted; any statement that R2 is better than R1 is exploratory only).
+* non_inferiority_to_load_aware_baseline: no.
+* non_inferiority_not_established: **yes** (H3 not accepted; any statement that R2 is better than
+  R1 is exploratory only).
 * policy_ranking_adds_value: no (requires H2 and H3).
 * random_fallback_gain_without_priority_advantage, action_controlled_sensitivity,
   consistent_with_scaling_contribution, not_interpretable: no.
@@ -155,8 +156,10 @@ estimate being optimistic relative to the population of independently trained ch
   at start, 1.5 GB disk stop, workers = 1) were not changed.
 * **Accidental raw commit.** The G2 development raw records were committed once in `7160ea7`
   because of a wrong ignore pattern and untracked in `8ff0fb3`; history was not rewritten.
-* Analysis-driver flag list omits the registered reading `non_inferiority_not_established`; it is
-  applied manually above (H3 not accepted).
+* The first version of the analysis driver omitted the registered reading
+  `non_inferiority_not_established`. It was added afterwards and both analyses were regenerated;
+  the only change in the reports is that one added line (every test, estimate and verdict is
+  unchanged).
 
 ## 7. Limitations
 

@@ -50,6 +50,7 @@ def test_clear_effect_is_accepted(tmp_path):
     assert all(a["verdict"] == "accepted" for a in res["acceptance"].values())
     assert res["topology"]["R1"]["passed"]
     assert res["interpretation"]["policy_ranking_adds_value"]
+    assert not res["interpretation"]["non_inferiority_not_established"]
     md = fa.render_markdown(res)
     assert "| H1s | **accepted** | none |" in md
 
@@ -61,6 +62,14 @@ def test_no_effect_is_not_accepted(tmp_path):
     assert res["acceptance"]["H1s"]["verdict"] in ("not accepted", "inconclusive")
     # identical arms are non-inferior on p99 (rho = 0 < +0.10)
     assert res["tests"]["H3.p99_ni"]["passed"]
+    assert res["interpretation"]["non_inferiority_not_established"] == (res["acceptance"]["H3"]["verdict"] != "accepted")
+
+
+def test_r1_worse_than_r2_flags_non_inferiority_not_established(tmp_path):
+    res = fa.run_analysis(_write(tmp_path, -0.02), 16, "confirmatory", n_boot=200)
+    assert res["acceptance"]["H3"]["verdict"] == "not accepted"
+    assert res["interpretation"]["non_inferiority_not_established"]
+    assert not res["interpretation"]["non_inferiority_to_load_aware_baseline"]
 
 
 def test_missing_checkpoint_invalidates(tmp_path):

@@ -274,6 +274,7 @@ def run_analysis(records: Path, expected_k: int, label: str, n_boot: int = fs.N_
         "non_inferiority_to_load_aware_baseline": ok["H3"],
         "policy_ranking_adds_value": ok["H2"] and ok["H3"],
         "random_fallback_gain_without_priority_advantage": ok["H1s"] and not ok["H2"],
+        "non_inferiority_not_established": not ok["H3"],
         "action_controlled_sensitivity": ok["H4"] and topo_pass,
         "consistent_with_scaling_contribution": ok["H1t"] and not ok["H4"] and topo_pass,
         "not_interpretable_H4": not topo_pass,

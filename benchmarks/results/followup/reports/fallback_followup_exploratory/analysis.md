@@ -44,6 +44,7 @@ Registered interpretation flags:
 * non_inferiority_to_load_aware_baseline: no
 * policy_ranking_adds_value: no
 * random_fallback_gain_without_priority_advantage: no
+* non_inferiority_not_established: yes
 * action_controlled_sensitivity: no
 * consistent_with_scaling_contribution: no
 * not_interpretable_H4: no

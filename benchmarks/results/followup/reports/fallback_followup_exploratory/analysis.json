@@ -500,6 +500,7 @@
   "non_inferiority_to_load_aware_baseline": false,
   "policy_ranking_adds_value": false,
   "random_fallback_gain_without_priority_advantage": false,
+  "non_inferiority_not_established": true,
   "action_controlled_sensitivity": false,
   "consistent_with_scaling_contribution": false,
   "not_interpretable_H4": false
