@@ -8,7 +8,7 @@ Single source of truth for what works. Categories:
 * **Partially implemented**: some of the described behaviour exists, some does not.
 * **Planned**: not implemented. Nothing in this category is claimed anywhere else.
 
-Last validated: 2026-12-14, Windows 11, Python 3.11.0 (uv venv), CPU only.
+Last validated: 2026-12-25, Windows 11, Python 3.11.0 (venv), CPU only; Linux via GitHub Actions.
 
 ## Implemented and tested
 
@@ -36,6 +36,11 @@ Last validated: 2026-12-14, Windows 11, Python 3.11.0 (uv venv), CPU only.
 | Autoscaler syntax error fixed; `decide()` cycle | `scaling/autoscaler.py` | `tests/test_gateway_components.py` (Redis mocked) |
 | Live benchmark metric summary (all-sample percentiles, completion-based throughput) | `benchmarks/evaluate_temporal.py` | `tests/test_live_benchmark.py` |
 | Lint (Ruff), types (mypy on simulation/evaluation packages), Bandit | `pyproject.toml` | run locally: all pass (see final report) |
+| GitHub Actions `ci.yml` (Ruff, mypy, tests on Python 3.11 and 3.13 on ubuntu-latest with torch 2.13.0+cpu, smoke experiment, Compose config) and `security.yml` (dependency audit), SHA-pinned actions | `.github/workflows/` | running on GitHub since 2026-12-16; all CI and Security runs on `main` and `research/fallback-ranking-followup` pass since the Pillow fix (PR #2), e.g. 264 tests passed on both Python versions on 2026-12-25 |
+| Eligible-pool routing: masked PPO router (`ppo_masked`) and fallback routers R0-R3 (uniform random wrapper, policy-logit rank, least loaded, fixed priority) with per-decision logs and decision-stream hashes | `rl/masked_router.py`, `rl/fallback_routers.py` | `tests/test_fallback_routers.py`; G0 gate: 64/64 regression episodes identical to the frozen holdout (`benchmarks/results/followup_g0/reports/g0_gate.json`) |
+| Episode instrumentation: count-level topology snapshots, capacity-action recording and action replay (`ReplayScaler`), per-episode sidecars | `rl/episode_instrumentation.py`, `evaluation/runner.py` | G0 and D12: 330/330 R0 self-replays bit-identical to their sources, 100 % topology agreement |
+| Segmented resumable runs with registered start/stop guards (disk, RAM, other processes) and structural stop | `scripts/run_followup_segments.py`, `evaluation/runner.py` | `tests/test_followup_segments.py`; 5,600-episode holdout resumed across interruptions with 0 duplicate keys |
+| Pre-registered follow-up analysis: exact sign-flip test, hierarchical bootstrap, Holm, acceptance rules, harm guards, topology check | `evaluation/followup_stats.py`, `evaluation/followup_analysis.py` | `tests/test_followup_stats.py`, `tests/test_followup_analysis.py`; results in `docs/fallback_ranking_followup_results.md` |
 
 ## Implemented, not fully validated
 
@@ -43,10 +48,9 @@ Last validated: 2026-12-14, Windows 11, Python 3.11.0 (uv venv), CPU only.
 |---|---|
 | Docker images and Compose stack (gateway, worker-manager, autoscaler, Redis, Postgres, Prometheus, Grafana, Jaeger) | `docker compose config` validates. Phase 2: three image builds failed (BuildKit EOF twice, a download timeout once) under host memory pressure; **no image was built and the stack was never run**. `benchmarks/live_validation.py` exists but has never been executed |
 | Live benchmark replay `benchmarks/evaluate_temporal.py` | metric function unit-tested; never run against a live stack |
-| GitHub Actions `ci.yml`, `security.yml` | written with SHA-pinned actions; **not executed** (nothing was pushed) |
 | Live PPO autoscaler | Phase 2 aligned its observation with the training env (`rl/capacity_feature_extractor.py`, test-asserted); never run live. No v2 (candidate) checkpoint support in the live services |
 | Phase 2 candidate retraining | only 3 routing + 2 capacity seeds; capacity seed 23 and the budget control (31-33) were not produced (memory pressure); capacity critics did not learn. Both selected candidates were rejected by the guardrails |
-| torch 2.13.0 / setuptools 84.2.1 lock upgrade | `uv lock --check` passes; pip-audit clean for auditable packages (the torch+cpu wheel cannot be audited; `torch==2.13.0` and `setuptools==84.2.1` audited separately, clean). **Checked on Windows only** in a separate environment (Windows, Python 3.11.0, torch 2.13.0+cpu, setuptools 84.2.1, SB3 2.8.0, gymnasium 1.2.3, NumPy 2.4.4): 145 tests passed, 0 skipped, 0 failed; Ruff and mypy (15 files) pass; all 8 checkpoints load, and the 7 with a matching environment give actions identical to torch 2.11 over 300 deterministic predictions each (`ppo_v1` deserializes only). **Not verified:** Linux CI, re-running experiments or training under torch 2.13, Docker. All reported results were produced with torch 2.11.0+cpu, which the `.venv` still uses. See `docs/security.md` |
+| torch 2.13.0 / setuptools 84.2.1 lock upgrade | `uv lock --check` passes; pip-audit clean for auditable packages (the torch+cpu wheel cannot be audited; `torch==2.13.0` and `setuptools==84.2.1` audited separately, clean). **Checked on Windows** in a separate environment (Windows, Python 3.11.0, torch 2.13.0+cpu, setuptools 84.2.1, SB3 2.8.0, gymnasium 1.2.3, NumPy 2.4.4): 145 tests passed, 0 skipped, 0 failed; Ruff and mypy (15 files) pass; all 8 checkpoints load, and the 7 with a matching environment give actions identical to torch 2.11 over 300 deterministic predictions each (`ppo_v1` deserializes only). **Linux CI** (ubuntu-latest, torch 2.13.0+cpu) now passes the test suite on Python 3.11 and 3.13. **Not verified:** re-running experiments or training under torch 2.13, Docker. All reported results were produced with torch 2.11.0+cpu, which the `.venv` still uses. See `docs/security.md` |
 
 ## Partially implemented
 
@@ -59,9 +63,6 @@ Last validated: 2026-12-14, Windows 11, Python 3.11.0 (uv venv), CPU only.
 
 ## Planned (not implemented)
 
-* Retraining the routing policy in `cluster-sim-v1` (congested, multi-request) instead of the
-  one-request-per-step environment, and recording training seeds.
-* A Gymnasium wrapper over `cluster-sim-v1` for training.
 * Real model execution in workers (currently `asyncio.sleep` of a modeled latency).
 * Kubernetes backend, forecasting features, SLO-constrained rewards, multi-region control.
 * Rendered PNG/SVG copies of the Mermaid diagrams.

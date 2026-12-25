@@ -125,7 +125,8 @@ terms; use the mean difference and its CI for magnitude.
 * All runs used torch 2.11.0+cpu, and no experiment was re-run under torch 2.13. `uv.lock` now pins
   torch 2.13.0. A compatibility check on Windows only (test suite; checkpoint loading; actions
   identical to torch 2.11 over 300 deterministic predictions per checkpoint with a matching
-  environment) passed; Linux CI has not run ([security.md](security.md)). The results are therefore
+  environment) passed, and Linux CI (torch 2.13.0+cpu, Python 3.11 and 3.13) passes the test
+  suite ([security.md](security.md)). The results are therefore
   torch 2.11 results. No experiment ran on the Docker stack, which was not validated.
 
 ## 9. Reproduction

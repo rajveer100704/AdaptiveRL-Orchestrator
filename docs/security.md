@@ -97,7 +97,7 @@ local attack vector; fixed in 2.13.0). The project never calls `torch.jit` (0 ma
 packages and tests), so it is not reachable here either. Because of this skip, a clean pip-audit
 run does **not** by itself cover torch: audit the matching PyPI version separately.
 
-## Resolution: torch 2.13.0 (runtime checked on Windows only; Linux CI not yet run)
+## Resolution: torch 2.13.0 (runtime checked on Windows; Linux CI passes)
 
 torch's published metadata (PyPI JSON API, checked 2026-12-14): 2.12.0 still requires
 `setuptools<82`; 2.13.0 and later require `setuptools>=77.0.3`. The lock was changed with
@@ -137,12 +137,13 @@ from the installed `.venv` in exactly two pins: torch and setuptools.
 |---|---|
 | advisory and lock-file resolution | **resolved in the lock**: setuptools 84.2.1 is above both fixed versions (83.0.0, 84.1.0); torch 2.13.0 is the fixed version for PYSEC-2025-194 / CVE-2025-3000 / GHSA-rrmf-rvhw-rf47 (one advisory, three IDs); `uv lock --check` passes |
 | pip-audit findings | new lock and the installed torch 2.13 environment: no known vulnerabilities **among the packages pip-audit could audit**; `torch==2.13.0+cpu` is skipped ("not found on PyPI"), so torch was audited separately as `torch==2.13.0` (clean) and `setuptools==84.2.1` likewise (clean). A pip-audit pass is **not** a result for the CPU wheel itself, which pip-audit cannot audit. |
-| runtime compatibility (import, test suite, determinism under torch 2.13) | **verified on Windows only**: 145 passed, 0 skipped, 0 failed (includes the determinism and SB3-vs-NumPy tests). Linux CI has not run |
+| runtime compatibility (import, test suite, determinism under torch 2.13) | **verified on Windows only**: 145 passed, 0 skipped, 0 failed (includes the determinism and SB3-vs-NumPy tests). Linux CI (GitHub Actions, ubuntu-latest, torch 2.13.0+cpu) passes the full suite on Python 3.11 and 3.13 (264 tests on 2026-12-25) |
 | SB3 inference / checkpoint compatibility (loading the 3 original and 5 candidate checkpoints with SB3 2.8.0 on torch 2.13; NumPy-vs-SB3 equality) | **verified on Windows only** for the 7 checkpoints with a matching environment (actions identical to torch 2.11); `ppo_v1` deserializes only (no environment) |
 | experiment results under torch 2.13 | **not reproduced**: every reported result was produced with torch 2.11.0+cpu; nothing was re-run or retrained under torch 2.13 |
 
 Status: **security findings resolved in the lock file; runtime and checkpoint compatibility verified
-on Windows only; Linux CI, experiment reproduction and the Docker/live stack not verified.** The
+on Windows; test suite passing in Linux CI; experiment reproduction and the Docker/live stack not
+verified.** The
 upgrade is kept in its own commit, after the Phase 1 dependency commit, so it can be reviewed or
 reverted on its own. The pre-upgrade lock (torch 2.11.0 / setuptools 81.0.0, the versions every test
 and experiment in this repository ran on) is preserved in Git history as the `uv.lock` of the Phase 1
