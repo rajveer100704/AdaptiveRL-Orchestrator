@@ -22,13 +22,21 @@ The GitHub Actions workflows in `.github/workflows/` (CI: lint, type check, test
 
 ## 1. Project overview
 
+**Decision layers.** Each layer can run a hand-written heuristic or a learned PPO policy.
+
 | Layer | Heuristic options | Learned option | Code |
 |---|---|---|---|
 | Routing (per request) | random, round robin, least loaded, cache aware | PPO `models/ppo_v2.zip` | `routing/policy_core.py`, `rl/policies.py` |
 | Capacity (every 1 s, 30 s spawn cooldown) | static, threshold autoscaler | PPO `models/ppo_capacity_v1.zip` | `routing/policy_core.py`, `rl/policies.py` |
-| Simulator | | | `rl/cluster_sim.py`, `rl/scenarios.py` |
-| Evaluation | | | `evaluation/` (runner, metrics, stats, report) |
-| Live stack | | | `gateway/`, `broker/`, `workers/`, `scaling/`, `docker/` |
+
+**Supporting components.** These run, measure or deploy the decision layers; they have no
+heuristic or learned variant.
+
+| Component | What it does | Code |
+|---|---|---|
+| Simulator | Deterministic request-level cluster simulator: worker lifecycle, failures, heartbeats, model caches, timeouts, bounded queues and modeled cost, driven by seeded scenario traces | `rl/cluster_sim.py`, `rl/scenarios.py` |
+| Evaluation | Config-driven, resumable experiment runner; metrics; paired statistics (bootstrap CI, permutation tests, Holm); aggregation and generated reports | `evaluation/` (runner, metrics, stats, report) |
+| Live stack | FastAPI gateway, Redis Streams queues, simulated worker manager and autoscaler, with Prometheus, Grafana and Jaeger in Docker Compose | `gateway/`, `broker/`, `workers/`, `scaling/`, `docker/` |
 
 ## 2. Research question
 
