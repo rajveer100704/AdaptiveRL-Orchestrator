@@ -1,0 +1,33 @@
+name: fallback_followup_retroactive
+description: D11 retroactive ppo_rank (R1) check, s13, frozen holdout seeds 7000-7019
+registration:
+  path: docs/fallback_ranking_followup_registration.yaml
+  version: '1.0'
+  sha256: faf3194fefbdc3c6589bb4744321262d66f4e1e7c60e13a10b2972d235a3bda4
+  sha256_lf: faf3194fefbdc3c6589bb4744321262d66f4e1e7c60e13a10b2972d235a3bda4
+scenarios:
+- normal_nonstationary
+- traffic_burst
+- worker_failures
+- delayed_provisioning
+evaluation_seeds:
+  start: 7000
+  count: 20
+checkpoints:
+  routing: models/candidates/routing_sim_s13.zip
+strategies:
+  s13_r1_static:
+    router: ppo_rank
+    scaler: static
+    groups:
+    - r1
+    - static
+  s13_r1_threshold:
+    router: ppo_rank
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+comparisons: []
+workers: 1
+save_request_traces: false

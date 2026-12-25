@@ -1,0 +1,2658 @@
+name: fallback_followup_holdout
+description: Fallback follow-up confirmatory holdout, 16 checkpoints, seeds 9000-9019
+registration:
+  path: docs/fallback_ranking_followup_registration.yaml
+  version: '1.0'
+  sha256: faf3194fefbdc3c6589bb4744321262d66f4e1e7c60e13a10b2972d235a3bda4
+  sha256_lf: faf3194fefbdc3c6589bb4744321262d66f4e1e7c60e13a10b2972d235a3bda4
+scenarios:
+- normal_nonstationary
+- traffic_burst
+- worker_failures
+- delayed_provisioning
+evaluation_seeds:
+  start: 9000
+  count: 20
+checkpoints:
+  routing_s40: models/candidates/routing_sim_s40.zip
+  routing_s48: models/candidates/routing_sim_s48.zip
+  routing_s56: models/candidates/routing_sim_s56.zip
+  routing_s64: models/candidates/routing_sim_s64.zip
+  routing_s72: models/candidates/routing_sim_s72.zip
+  routing_s80: models/candidates/routing_sim_s80.zip
+  routing_s88: models/candidates/routing_sim_s88.zip
+  routing_s96: models/candidates/routing_sim_s96.zip
+  routing_s104: models/candidates/routing_sim_s104.zip
+  routing_s112: models/candidates/routing_sim_s112.zip
+  routing_s120: models/candidates/routing_sim_s120.zip
+  routing_s128: models/candidates/routing_sim_s128.zip
+  routing_s136: models/candidates/routing_sim_s136.zip
+  routing_s144: models/candidates/routing_sim_s144.zip
+  routing_s152: models/candidates/routing_sim_s152.zip
+  routing_s160: models/candidates/routing_sim_s160.zip
+strategies:
+  s40_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s40
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s40
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s40_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s40
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s40
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s40_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s40
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s40
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s40_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s40
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s40
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s40_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s40
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s40
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s40_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s40
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s40
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s40_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s40
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s40
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s40_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s40
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s40
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s40_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s40
+    scaler: replay
+    replay_source: s40_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s40
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s40_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s40
+    scaler: replay
+    replay_source: s40_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s40
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s40_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s40
+    scaler: replay
+    replay_source: s40_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s40
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s48_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s48
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s48
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s48_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s48
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s48
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s48_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s48
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s48
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s48_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s48
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s48
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s48_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s48
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s48
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s48_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s48
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s48
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s48_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s48
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s48
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s48_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s48
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s48
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s48_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s48
+    scaler: replay
+    replay_source: s48_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s48
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s48_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s48
+    scaler: replay
+    replay_source: s48_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s48
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s48_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s48
+    scaler: replay
+    replay_source: s48_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s48
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s56_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s56
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s56
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s56_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s56
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s56
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s56_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s56
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s56
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s56_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s56
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s56
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s56_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s56
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s56
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s56_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s56
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s56
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s56_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s56
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s56
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s56_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s56
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s56
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s56_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s56
+    scaler: replay
+    replay_source: s56_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s56
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s56_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s56
+    scaler: replay
+    replay_source: s56_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s56
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s56_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s56
+    scaler: replay
+    replay_source: s56_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s56
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s64_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s64
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s64
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s64_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s64
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s64
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s64_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s64
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s64
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s64_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s64
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s64
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s64_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s64
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s64
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s64_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s64
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s64
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s64_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s64
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s64
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s64_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s64
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s64
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s64_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s64
+    scaler: replay
+    replay_source: s64_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s64
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s64_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s64
+    scaler: replay
+    replay_source: s64_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s64
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s64_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s64
+    scaler: replay
+    replay_source: s64_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s64
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s72_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s72
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s72
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s72_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s72
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s72
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s72_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s72
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s72
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s72_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s72
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s72
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s72_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s72
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s72
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s72_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s72
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s72
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s72_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s72
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s72
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s72_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s72
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s72
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s72_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s72
+    scaler: replay
+    replay_source: s72_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s72
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s72_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s72
+    scaler: replay
+    replay_source: s72_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s72
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s72_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s72
+    scaler: replay
+    replay_source: s72_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s72
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s80_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s80
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s80
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s80_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s80
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s80
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s80_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s80
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s80
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s80_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s80
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s80
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s80_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s80
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s80
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s80_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s80
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s80
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s80_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s80
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s80
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s80_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s80
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s80
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s80_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s80
+    scaler: replay
+    replay_source: s80_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s80
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s80_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s80
+    scaler: replay
+    replay_source: s80_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s80
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s80_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s80
+    scaler: replay
+    replay_source: s80_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s80
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s88_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s88
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s88
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s88_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s88
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s88
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s88_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s88
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s88
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s88_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s88
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s88
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s88_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s88
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s88
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s88_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s88
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s88
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s88_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s88
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s88
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s88_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s88
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s88
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s88_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s88
+    scaler: replay
+    replay_source: s88_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s88
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s88_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s88
+    scaler: replay
+    replay_source: s88_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s88
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s88_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s88
+    scaler: replay
+    replay_source: s88_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s88
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s96_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s96
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s96
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s96_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s96
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s96
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s96_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s96
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s96
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s96_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s96
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s96
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s96_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s96
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s96
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s96_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s96
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s96
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s96_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s96
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s96
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s96_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s96
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s96
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s96_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s96
+    scaler: replay
+    replay_source: s96_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s96
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s96_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s96
+    scaler: replay
+    replay_source: s96_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s96
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s96_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s96
+    scaler: replay
+    replay_source: s96_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s96
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s104_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s104
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s104
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s104_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s104
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s104
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s104_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s104
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s104
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s104_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s104
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s104
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s104_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s104
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s104
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s104_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s104
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s104
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s104_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s104
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s104
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s104_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s104
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s104
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s104_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s104
+    scaler: replay
+    replay_source: s104_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s104
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s104_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s104
+    scaler: replay
+    replay_source: s104_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s104
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s104_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s104
+    scaler: replay
+    replay_source: s104_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s104
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s112_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s112
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s112
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s112_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s112
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s112
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s112_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s112
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s112
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s112_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s112
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s112
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s112_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s112
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s112
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s112_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s112
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s112
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s112_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s112
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s112
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s112_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s112
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s112
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s112_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s112
+    scaler: replay
+    replay_source: s112_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s112
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s112_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s112
+    scaler: replay
+    replay_source: s112_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s112
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s112_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s112
+    scaler: replay
+    replay_source: s112_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s112
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s120_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s120
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s120
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s120_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s120
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s120
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s120_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s120
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s120
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s120_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s120
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s120
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s120_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s120
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s120
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s120_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s120
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s120
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s120_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s120
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s120
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s120_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s120
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s120
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s120_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s120
+    scaler: replay
+    replay_source: s120_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s120
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s120_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s120
+    scaler: replay
+    replay_source: s120_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s120
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s120_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s120
+    scaler: replay
+    replay_source: s120_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s120
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s128_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s128
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s128
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s128_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s128
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s128
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s128_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s128
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s128
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s128_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s128
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s128
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s128_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s128
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s128
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s128_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s128
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s128
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s128_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s128
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s128
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s128_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s128
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s128
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s128_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s128
+    scaler: replay
+    replay_source: s128_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s128
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s128_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s128
+    scaler: replay
+    replay_source: s128_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s128
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s128_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s128
+    scaler: replay
+    replay_source: s128_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s128
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s136_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s136
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s136
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s136_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s136
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s136
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s136_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s136
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s136
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s136_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s136
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s136
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s136_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s136
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s136
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s136_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s136
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s136
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s136_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s136
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s136
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s136_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s136
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s136
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s136_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s136
+    scaler: replay
+    replay_source: s136_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s136
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s136_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s136
+    scaler: replay
+    replay_source: s136_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s136
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s136_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s136
+    scaler: replay
+    replay_source: s136_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s136
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s144_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s144
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s144
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s144_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s144
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s144
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s144_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s144
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s144
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s144_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s144
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s144
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s144_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s144
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s144
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s144_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s144
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s144
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s144_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s144
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s144
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s144_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s144
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s144
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s144_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s144
+    scaler: replay
+    replay_source: s144_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s144
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s144_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s144
+    scaler: replay
+    replay_source: s144_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s144
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s144_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s144
+    scaler: replay
+    replay_source: s144_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s144
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s152_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s152
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s152
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s152_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s152
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s152
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s152_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s152
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s152
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s152_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s152
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s152
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s152_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s152
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s152
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s152_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s152
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s152
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s152_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s152
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s152
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s152_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s152
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s152
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s152_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s152
+    scaler: replay
+    replay_source: s152_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s152
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s152_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s152
+    scaler: replay
+    replay_source: s152_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s152
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s152_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s152
+    scaler: replay
+    replay_source: s152_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s152
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s160_r0_static:
+    router: ppo_r0
+    routing_checkpoint: routing_s160
+    scaler: static
+    groups:
+    - r0
+    - static
+    - s160
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s160_r1_static:
+    router: ppo_rank
+    routing_checkpoint: routing_s160
+    scaler: static
+    groups:
+    - r1
+    - static
+    - s160
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s160_r2_static:
+    router: ppo_ll
+    routing_checkpoint: routing_s160
+    scaler: static
+    groups:
+    - r2
+    - static
+    - s160
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s160_r3_static:
+    router: ppo_fixed
+    routing_checkpoint: routing_s160
+    scaler: static
+    groups:
+    - r3
+    - static
+    - s160
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s160_r0_threshold:
+    router: ppo_r0
+    routing_checkpoint: routing_s160
+    scaler: threshold
+    groups:
+    - r0
+    - threshold
+    - s160
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s160_r1_threshold:
+    router: ppo_rank
+    routing_checkpoint: routing_s160
+    scaler: threshold
+    groups:
+    - r1
+    - threshold
+    - s160
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s160_r2_threshold:
+    router: ppo_ll
+    routing_checkpoint: routing_s160
+    scaler: threshold
+    groups:
+    - r2
+    - threshold
+    - s160
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s160_r3_threshold:
+    router: ppo_fixed
+    routing_checkpoint: routing_s160
+    scaler: threshold
+    groups:
+    - r3
+    - threshold
+    - s160
+    scenarios:
+    - worker_failures
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s160_r1_replay:
+    router: ppo_rank
+    routing_checkpoint: routing_s160
+    scaler: replay
+    replay_source: s160_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r1
+    - replay
+    - s160
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s160_r2_replay:
+    router: ppo_ll
+    routing_checkpoint: routing_s160
+    scaler: replay
+    replay_source: s160_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r2
+    - replay
+    - s160
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  s160_r3_replay:
+    router: ppo_fixed
+    routing_checkpoint: routing_s160
+    scaler: replay
+    replay_source: s160_r0_threshold
+    scenarios:
+    - worker_failures
+    groups:
+    - r3
+    - replay
+    - s160
+    full_dump_seeds:
+    - 9000
+    full_dump_scenarios:
+    - worker_failures
+  hll_static:
+    router: least_loaded
+    scaler: static
+    instrument: true
+    groups:
+    - h_ll
+    - static
+  hll_threshold:
+    router: least_loaded
+    scaler: threshold
+    instrument: true
+    groups:
+    - h_ll
+    - threshold
+comparisons:
+- - s40_r1_static
+  - s40_r0_static
+- - s40_r1_threshold
+  - s40_r0_threshold
+- - s40_r1_static
+  - s40_r3_static
+- - s40_r1_static
+  - s40_r2_static
+- - s40_r1_replay
+  - s40_r0_threshold
+- - s48_r1_static
+  - s48_r0_static
+- - s48_r1_threshold
+  - s48_r0_threshold
+- - s48_r1_static
+  - s48_r3_static
+- - s48_r1_static
+  - s48_r2_static
+- - s48_r1_replay
+  - s48_r0_threshold
+- - s56_r1_static
+  - s56_r0_static
+- - s56_r1_threshold
+  - s56_r0_threshold
+- - s56_r1_static
+  - s56_r3_static
+- - s56_r1_static
+  - s56_r2_static
+- - s56_r1_replay
+  - s56_r0_threshold
+- - s64_r1_static
+  - s64_r0_static
+- - s64_r1_threshold
+  - s64_r0_threshold
+- - s64_r1_static
+  - s64_r3_static
+- - s64_r1_static
+  - s64_r2_static
+- - s64_r1_replay
+  - s64_r0_threshold
+- - s72_r1_static
+  - s72_r0_static
+- - s72_r1_threshold
+  - s72_r0_threshold
+- - s72_r1_static
+  - s72_r3_static
+- - s72_r1_static
+  - s72_r2_static
+- - s72_r1_replay
+  - s72_r0_threshold
+- - s80_r1_static
+  - s80_r0_static
+- - s80_r1_threshold
+  - s80_r0_threshold
+- - s80_r1_static
+  - s80_r3_static
+- - s80_r1_static
+  - s80_r2_static
+- - s80_r1_replay
+  - s80_r0_threshold
+- - s88_r1_static
+  - s88_r0_static
+- - s88_r1_threshold
+  - s88_r0_threshold
+- - s88_r1_static
+  - s88_r3_static
+- - s88_r1_static
+  - s88_r2_static
+- - s88_r1_replay
+  - s88_r0_threshold
+- - s96_r1_static
+  - s96_r0_static
+- - s96_r1_threshold
+  - s96_r0_threshold
+- - s96_r1_static
+  - s96_r3_static
+- - s96_r1_static
+  - s96_r2_static
+- - s96_r1_replay
+  - s96_r0_threshold
+- - s104_r1_static
+  - s104_r0_static
+- - s104_r1_threshold
+  - s104_r0_threshold
+- - s104_r1_static
+  - s104_r3_static
+- - s104_r1_static
+  - s104_r2_static
+- - s104_r1_replay
+  - s104_r0_threshold
+- - s112_r1_static
+  - s112_r0_static
+- - s112_r1_threshold
+  - s112_r0_threshold
+- - s112_r1_static
+  - s112_r3_static
+- - s112_r1_static
+  - s112_r2_static
+- - s112_r1_replay
+  - s112_r0_threshold
+- - s120_r1_static
+  - s120_r0_static
+- - s120_r1_threshold
+  - s120_r0_threshold
+- - s120_r1_static
+  - s120_r3_static
+- - s120_r1_static
+  - s120_r2_static
+- - s120_r1_replay
+  - s120_r0_threshold
+- - s128_r1_static
+  - s128_r0_static
+- - s128_r1_threshold
+  - s128_r0_threshold
+- - s128_r1_static
+  - s128_r3_static
+- - s128_r1_static
+  - s128_r2_static
+- - s128_r1_replay
+  - s128_r0_threshold
+- - s136_r1_static
+  - s136_r0_static
+- - s136_r1_threshold
+  - s136_r0_threshold
+- - s136_r1_static
+  - s136_r3_static
+- - s136_r1_static
+  - s136_r2_static
+- - s136_r1_replay
+  - s136_r0_threshold
+- - s144_r1_static
+  - s144_r0_static
+- - s144_r1_threshold
+  - s144_r0_threshold
+- - s144_r1_static
+  - s144_r3_static
+- - s144_r1_static
+  - s144_r2_static
+- - s144_r1_replay
+  - s144_r0_threshold
+- - s152_r1_static
+  - s152_r0_static
+- - s152_r1_threshold
+  - s152_r0_threshold
+- - s152_r1_static
+  - s152_r3_static
+- - s152_r1_static
+  - s152_r2_static
+- - s152_r1_replay
+  - s152_r0_threshold
+- - s160_r1_static
+  - s160_r0_static
+- - s160_r1_threshold
+  - s160_r0_threshold
+- - s160_r1_static
+  - s160_r3_static
+- - s160_r1_static
+  - s160_r2_static
+- - s160_r1_replay
+  - s160_r0_threshold
+workers: 1
+save_request_traces: false

@@ -1,0 +1,37 @@
+{
+  "compared_fields": [
+    "metrics",
+    "counters",
+    "timeseries_5s",
+    "events"
+  ],
+  "D11": {
+    "experiment": "fallback_followup_retroactive",
+    "episodes": 160,
+    "expected": 160,
+    "identical_to_frozen_ppo_masked": 160,
+    "episodes_with_rank_discrepancy": 0,
+    "total_rank_discrepancies": 0,
+    "episodes_with_ineligible_original_pick": 39,
+    "non_identical": [],
+    "published_masked_holdout_affected": false
+  },
+  "D12": {
+    "experiment": "fallback_followup_selfreplay",
+    "episodes": 640,
+    "expected": 640,
+    "self_replay": {
+      "replay_episodes": 320,
+      "expected": 320,
+      "identical": 320,
+      "mismatches": [],
+      "passed": true
+    },
+    "sources_vs_holdout_r0_threshold": {
+      "sources": 320,
+      "expected": 320,
+      "identical": 320,
+      "mismatches": []
+    }
+  }
+}

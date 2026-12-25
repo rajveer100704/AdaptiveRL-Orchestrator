@@ -1,0 +1,3618 @@
+{
+  "experiment": "fallback_followup_selfreplay",
+  "metric_version": "metrics-v1",
+  "code_fingerprint": "72d079644d021a59f000a591371bafa5f674205eda92d958984fd60dc29a6494",
+  "evaluation_seeds": [
+    9000,
+    9001,
+    9002,
+    9003,
+    9004,
+    9005,
+    9006,
+    9007,
+    9008,
+    9009,
+    9010,
+    9011,
+    9012,
+    9013,
+    9014,
+    9015,
+    9016,
+    9017,
+    9018,
+    9019
+  ],
+  "scenarios": [
+    "worker_failures"
+  ],
+  "strategies": {
+    "s40_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s40",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s40"
+      ]
+    },
+    "s40_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s40",
+      "scaler": "replay",
+      "replay_source": "s40_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s40"
+      ]
+    },
+    "s48_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s48",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s48"
+      ]
+    },
+    "s48_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s48",
+      "scaler": "replay",
+      "replay_source": "s48_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s48"
+      ]
+    },
+    "s56_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s56",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s56"
+      ]
+    },
+    "s56_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s56",
+      "scaler": "replay",
+      "replay_source": "s56_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s56"
+      ]
+    },
+    "s64_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s64",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s64"
+      ]
+    },
+    "s64_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s64",
+      "scaler": "replay",
+      "replay_source": "s64_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s64"
+      ]
+    },
+    "s72_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s72",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s72"
+      ]
+    },
+    "s72_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s72",
+      "scaler": "replay",
+      "replay_source": "s72_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s72"
+      ]
+    },
+    "s80_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s80",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s80"
+      ]
+    },
+    "s80_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s80",
+      "scaler": "replay",
+      "replay_source": "s80_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s80"
+      ]
+    },
+    "s88_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s88",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s88"
+      ]
+    },
+    "s88_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s88",
+      "scaler": "replay",
+      "replay_source": "s88_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s88"
+      ]
+    },
+    "s96_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s96",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s96"
+      ]
+    },
+    "s96_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s96",
+      "scaler": "replay",
+      "replay_source": "s96_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s96"
+      ]
+    },
+    "s104_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s104",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s104"
+      ]
+    },
+    "s104_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s104",
+      "scaler": "replay",
+      "replay_source": "s104_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s104"
+      ]
+    },
+    "s112_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s112",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s112"
+      ]
+    },
+    "s112_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s112",
+      "scaler": "replay",
+      "replay_source": "s112_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s112"
+      ]
+    },
+    "s120_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s120",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s120"
+      ]
+    },
+    "s120_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s120",
+      "scaler": "replay",
+      "replay_source": "s120_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s120"
+      ]
+    },
+    "s128_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s128",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s128"
+      ]
+    },
+    "s128_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s128",
+      "scaler": "replay",
+      "replay_source": "s128_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s128"
+      ]
+    },
+    "s136_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s136",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s136"
+      ]
+    },
+    "s136_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s136",
+      "scaler": "replay",
+      "replay_source": "s136_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s136"
+      ]
+    },
+    "s144_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s144",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s144"
+      ]
+    },
+    "s144_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s144",
+      "scaler": "replay",
+      "replay_source": "s144_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s144"
+      ]
+    },
+    "s152_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s152",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s152"
+      ]
+    },
+    "s152_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s152",
+      "scaler": "replay",
+      "replay_source": "s152_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s152"
+      ]
+    },
+    "s160_r0_threshold": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s160",
+      "scaler": "threshold",
+      "groups": [
+        "r0",
+        "threshold",
+        "infrastructure_source",
+        "s160"
+      ]
+    },
+    "s160_r0_selfreplay": {
+      "router": "ppo_r0",
+      "routing_checkpoint": "routing_s160",
+      "scaler": "replay",
+      "replay_source": "s160_r0_threshold",
+      "groups": [
+        "r0",
+        "self_replay",
+        "s160"
+      ]
+    }
+  },
+  "checkpoints": {
+    "routing_s104": {
+      "path": "models/candidates/routing_sim_s104.zip",
+      "sha256": "4acaeb3a4f91beebc985f31a3617a08165d089f0c53e01f99e3054bc0e921921",
+      "training": {
+        "trained_utc": "2026-12-23T09:14:10.236942+00:00",
+        "checkpoint_sha256": "4acaeb3a4f91beebc985f31a3617a08165d089f0c53e01f99e3054bc0e921921",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 104,
+        "vec_env_seeds": [
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 556.6,
+        "progress_csv": "routing_sim_s104.progress.csv"
+      }
+    },
+    "routing_s112": {
+      "path": "models/candidates/routing_sim_s112.zip",
+      "sha256": "bc714a0696c8f568bac0981515f71a2f9e5a0709728171f74b4f6dfcb863469a",
+      "training": {
+        "trained_utc": "2026-12-23T09:18:48.999196+00:00",
+        "checkpoint_sha256": "bc714a0696c8f568bac0981515f71a2f9e5a0709728171f74b4f6dfcb863469a",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 112,
+        "vec_env_seeds": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 269.1,
+        "progress_csv": "routing_sim_s112.progress.csv"
+      }
+    },
+    "routing_s120": {
+      "path": "models/candidates/routing_sim_s120.zip",
+      "sha256": "b8b3e5d87bbd2fc6ec21a5dd838dd9f05f055cede4d255e124319babf90d70ae",
+      "training": {
+        "trained_utc": "2026-12-23T09:28:59.459628+00:00",
+        "checkpoint_sha256": "b8b3e5d87bbd2fc6ec21a5dd838dd9f05f055cede4d255e124319babf90d70ae",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 120,
+        "vec_env_seeds": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 599.6,
+        "progress_csv": "routing_sim_s120.progress.csv"
+      }
+    },
+    "routing_s128": {
+      "path": "models/candidates/routing_sim_s128.zip",
+      "sha256": "dab4283c6bf34e34821a9b339fc206f65a48cdc3c430cbbfd1eddbffec1f6cee",
+      "training": {
+        "trained_utc": "2026-12-23T09:35:39.858648+00:00",
+        "checkpoint_sha256": "dab4283c6bf34e34821a9b339fc206f65a48cdc3c430cbbfd1eddbffec1f6cee",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 128,
+        "vec_env_seeds": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 390.6,
+        "progress_csv": "routing_sim_s128.progress.csv"
+      }
+    },
+    "routing_s136": {
+      "path": "models/candidates/routing_sim_s136.zip",
+      "sha256": "3b19fd64b3fef9a789a42e1a503dce745d5cc8a3a8c94d39c989a430f2281830",
+      "training": {
+        "trained_utc": "2026-12-23T09:53:02.388203+00:00",
+        "checkpoint_sha256": "3b19fd64b3fef9a789a42e1a503dce745d5cc8a3a8c94d39c989a430f2281830",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 136,
+        "vec_env_seeds": [
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 1032.9,
+        "progress_csv": "routing_sim_s136.progress.csv"
+      }
+    },
+    "routing_s144": {
+      "path": "models/candidates/routing_sim_s144.zip",
+      "sha256": "be032fe4b4b81e4a27c6087934de4a95363f5d9250dcd035b33503f628e124a9",
+      "training": {
+        "trained_utc": "2026-12-23T09:56:04.103953+00:00",
+        "checkpoint_sha256": "be032fe4b4b81e4a27c6087934de4a95363f5d9250dcd035b33503f628e124a9",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 144,
+        "vec_env_seeds": [
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 172.1,
+        "progress_csv": "routing_sim_s144.progress.csv"
+      }
+    },
+    "routing_s152": {
+      "path": "models/candidates/routing_sim_s152.zip",
+      "sha256": "04da51f23cb8d6ce900f0c49181240906129d451788dd4d5c898dacab23e73d9",
+      "training": {
+        "trained_utc": "2026-12-23T10:25:32.191541+00:00",
+        "checkpoint_sha256": "04da51f23cb8d6ce900f0c49181240906129d451788dd4d5c898dacab23e73d9",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 152,
+        "vec_env_seeds": [
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 1757.0,
+        "progress_csv": "routing_sim_s152.progress.csv"
+      }
+    },
+    "routing_s160": {
+      "path": "models/candidates/routing_sim_s160.zip",
+      "sha256": "bc3e7d50f71ea552692a903a83ec76e3c6b60501c57c56555297e0cd8e8fddfc",
+      "training": {
+        "trained_utc": "2026-12-23T10:28:40.715047+00:00",
+        "checkpoint_sha256": "bc3e7d50f71ea552692a903a83ec76e3c6b60501c57c56555297e0cd8e8fddfc",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 160,
+        "vec_env_seeds": [
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 177.3,
+        "progress_csv": "routing_sim_s160.progress.csv"
+      }
+    },
+    "routing_s40": {
+      "path": "models/candidates/routing_sim_s40.zip",
+      "sha256": "6074397be7fdba5d313c960ca05c0f22bbaadcaec9fcba21124564d6a62493c5",
+      "training": {
+        "trained_utc": "2026-12-23T08:28:18.416174+00:00",
+        "checkpoint_sha256": "6074397be7fdba5d313c960ca05c0f22bbaadcaec9fcba21124564d6a62493c5",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 40,
+        "vec_env_seeds": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 748.8,
+        "progress_csv": "routing_sim_s40.progress.csv"
+      }
+    },
+    "routing_s48": {
+      "path": "models/candidates/routing_sim_s48.zip",
+      "sha256": "3a97955a2e9ba047a35f34bcce27d4984dbd92b38d893e9950d3a265122d710c",
+      "training": {
+        "trained_utc": "2026-12-23T08:40:18.953930+00:00",
+        "checkpoint_sha256": "3a97955a2e9ba047a35f34bcce27d4984dbd92b38d893e9950d3a265122d710c",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 48,
+        "vec_env_seeds": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 707.8,
+        "progress_csv": "routing_sim_s48.progress.csv"
+      }
+    },
+    "routing_s56": {
+      "path": "models/candidates/routing_sim_s56.zip",
+      "sha256": "d692b6523a6996f88512e4347f8429147030a84df22164f9871674bd5e14e87f",
+      "training": {
+        "trained_utc": "2026-12-23T08:45:12.750746+00:00",
+        "checkpoint_sha256": "d692b6523a6996f88512e4347f8429147030a84df22164f9871674bd5e14e87f",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 56,
+        "vec_env_seeds": [
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 282.2,
+        "progress_csv": "routing_sim_s56.progress.csv"
+      }
+    },
+    "routing_s64": {
+      "path": "models/candidates/routing_sim_s64.zip",
+      "sha256": "785642695e97d428ef73c37abd5de37ca47d574546790eb682460c10dec98036",
+      "training": {
+        "trained_utc": "2026-12-23T08:49:25.372842+00:00",
+        "checkpoint_sha256": "785642695e97d428ef73c37abd5de37ca47d574546790eb682460c10dec98036",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 64,
+        "vec_env_seeds": [
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 240.7,
+        "progress_csv": "routing_sim_s64.progress.csv"
+      }
+    },
+    "routing_s72": {
+      "path": "models/candidates/routing_sim_s72.zip",
+      "sha256": "e084b707f7e028ae4a69be24c4bafc8debedc56d445437f93bb91a294e765e79",
+      "training": {
+        "trained_utc": "2026-12-23T08:52:38.103821+00:00",
+        "checkpoint_sha256": "e084b707f7e028ae4a69be24c4bafc8debedc56d445437f93bb91a294e765e79",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 72,
+        "vec_env_seeds": [
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 181.1,
+        "progress_csv": "routing_sim_s72.progress.csv"
+      }
+    },
+    "routing_s80": {
+      "path": "models/candidates/routing_sim_s80.zip",
+      "sha256": "1679686a7666afbc7bd8e4e8118f7d644449e4581130eb9f6a57eb807f8e4e25",
+      "training": {
+        "trained_utc": "2026-12-23T08:57:23.037977+00:00",
+        "checkpoint_sha256": "1679686a7666afbc7bd8e4e8118f7d644449e4581130eb9f6a57eb807f8e4e25",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 80,
+        "vec_env_seeds": [
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 273.6,
+        "progress_csv": "routing_sim_s80.progress.csv"
+      }
+    },
+    "routing_s88": {
+      "path": "models/candidates/routing_sim_s88.zip",
+      "sha256": "394c3ca8b8275e80cfadb3226442f183b35e5be17c7e71924ec4f6f526ab315b",
+      "training": {
+        "trained_utc": "2026-12-23T09:00:39.013301+00:00",
+        "checkpoint_sha256": "394c3ca8b8275e80cfadb3226442f183b35e5be17c7e71924ec4f6f526ab315b",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 88,
+        "vec_env_seeds": [
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 185.6,
+        "progress_csv": "routing_sim_s88.progress.csv"
+      }
+    },
+    "routing_s96": {
+      "path": "models/candidates/routing_sim_s96.zip",
+      "sha256": "7f78d2706664c59f3851aa4deec688efb1607572b449df0bb8a4acdba468ecb0",
+      "training": {
+        "trained_utc": "2026-12-23T09:04:43.928953+00:00",
+        "checkpoint_sha256": "7f78d2706664c59f3851aa4deec688efb1607572b449df0bb8a4acdba468ecb0",
+        "python": "3.11.0",
+        "os": "Windows-10-10.0.26100-SP0",
+        "packages": {
+          "stable-baselines3": "2.8.0",
+          "torch": "2.11.0+cpu",
+          "gymnasium": "1.2.3",
+          "numpy": "2.4.4"
+        },
+        "training_seed": 96,
+        "vec_env_seeds": [
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103
+        ],
+        "kind": "routing",
+        "env_version": "sim-env-v2.0",
+        "obs_version": "v2",
+        "training_scenarios": "randomized generator rl.sim_env.sample_training_scenario (disjoint from configs/scenarios evaluation families)",
+        "reward": {
+          "lost_penalty": 6.0,
+          "quality_weight": 2.0,
+          "fallback_penalty": 0.5
+        },
+        "total_timesteps": 303104,
+        "algorithm": "PPO (stable-baselines3 MlpPolicy, 64-64 tanh)",
+        "hyperparameters": {
+          "n_steps": 1024,
+          "batch_size": 512,
+          "n_epochs": 10,
+          "learning_rate": 0.0003,
+          "gamma": 0.95,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5
+        },
+        "n_envs": 8,
+        "vec_env": "DummyVecEnv",
+        "wall_time_s": 235.3,
+        "progress_csv": "routing_sim_s96.progress.csv"
+      }
+    }
+  },
+  "integrity": {
+    "expected_episodes": 640,
+    "ok_episodes": 640,
+    "missing_episodes": [],
+    "error_episodes": [],
+    "stale_records_ignored": 0,
+    "paired_trace_consistency": "ok",
+    "raw_episodes_sha256": "3d19222195a5f61fea23827f45a69a522a840ceabfc223947291e68df18f2777"
+  },
+  "primary_metrics": {
+    "worker_failures": {
+      "s40_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.22533984964513035,
+          "ci": [
+            0.1816363986128955,
+            0.27580536811378026
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.75496997562086,
+          "ci": [
+            2.3399378783033957,
+            3.1408817348598497
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.51314814814815,
+          "ci": [
+            33.31731481481482,
+            33.719458333333336
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.943781876930941,
+          "ci": [
+            0.9388160908974241,
+            0.9488003273186502
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 152.5765,
+          "ci": [
+            141.7894875,
+            163.4630625
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008437434031338833,
+          "ci": [
+            0.007813784546827603,
+            0.009067996484502202
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 10.200555555555555,
+          "ci": [
+            9.386291666666668,
+            11.081534722222223
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 2.0,
+          "ci": [
+            1.65,
+            2.4
+          ],
+          "n": 20
+        }
+      },
+      "s40_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.22533984964513035,
+          "ci": [
+            0.1816363986128955,
+            0.27580536811378026
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.75496997562086,
+          "ci": [
+            2.3399378783033957,
+            3.1408817348598497
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.51314814814815,
+          "ci": [
+            33.31731481481482,
+            33.719458333333336
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.943781876930941,
+          "ci": [
+            0.9388160908974241,
+            0.9488003273186502
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 152.5765,
+          "ci": [
+            141.7894875,
+            163.4630625
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008437434031338833,
+          "ci": [
+            0.007813784546827603,
+            0.009067996484502202
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 10.200555555555555,
+          "ci": [
+            9.386291666666668,
+            11.081534722222223
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 2.0,
+          "ci": [
+            1.65,
+            2.4
+          ],
+          "n": 20
+        }
+      },
+      "s48_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.26414436011240194,
+          "ci": [
+            0.19742024561872584,
+            0.3380216634481769
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.3126116830000827,
+          "ci": [
+            1.9817884618017838,
+            2.6228130724890755
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.514722222222225,
+          "ci": [
+            33.36324074074074,
+            33.68685416666667
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9436978490730612,
+          "ci": [
+            0.9404541680761404,
+            0.9474265225151884
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 160.52900000000002,
+          "ci": [
+            149.68745000000004,
+            171.3571
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008881474883522505,
+          "ci": [
+            0.008243707245680396,
+            0.00950824438921102
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 10.078055555555554,
+          "ci": [
+            9.495247685185186,
+            10.656504629629632
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s48_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.26414436011240194,
+          "ci": [
+            0.19742024561872584,
+            0.3380216634481769
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.3126116830000827,
+          "ci": [
+            1.9817884618017838,
+            2.6228130724890755
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.514722222222225,
+          "ci": [
+            33.36324074074074,
+            33.68685416666667
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9436978490730612,
+          "ci": [
+            0.9404541680761404,
+            0.9474265225151884
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 160.52900000000002,
+          "ci": [
+            149.68745000000004,
+            171.3571
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008881474883522505,
+          "ci": [
+            0.008243707245680396,
+            0.00950824438921102
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 10.078055555555554,
+          "ci": [
+            9.495247685185186,
+            10.656504629629632
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s56_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.31276568731735865,
+          "ci": [
+            0.22198585065002452,
+            0.41151126570408053
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.7780629490186675,
+          "ci": [
+            2.415405297323284,
+            3.144755517807342
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.73398148148148,
+          "ci": [
+            33.58842361111111,
+            33.900560185185185
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9498299576733521,
+          "ci": [
+            0.9460836036621643,
+            0.953776857548108
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 174.1165,
+          "ci": [
+            165.7569125,
+            181.974125
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.009563041219927076,
+          "ci": [
+            0.009091681889762488,
+            0.010007824823336795
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.216574074074073,
+          "ci": [
+            8.476201388888889,
+            9.919310185185184
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.9,
+          "ci": [
+            1.65,
+            2.1
+          ],
+          "n": 20
+        }
+      },
+      "s56_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.31276568731735865,
+          "ci": [
+            0.22198585065002452,
+            0.41151126570408053
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.7780629490186675,
+          "ci": [
+            2.415405297323284,
+            3.144755517807342
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.73398148148148,
+          "ci": [
+            33.58842361111111,
+            33.900560185185185
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9498299576733521,
+          "ci": [
+            0.9460836036621643,
+            0.953776857548108
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 174.1165,
+          "ci": [
+            165.7569125,
+            181.974125
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.009563041219927076,
+          "ci": [
+            0.009091681889762488,
+            0.010007824823336795
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.216574074074073,
+          "ci": [
+            8.476201388888889,
+            9.919310185185184
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.9,
+          "ci": [
+            1.65,
+            2.1
+          ],
+          "n": 20
+        }
+      },
+      "s64_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.2559334941550697,
+          "ci": [
+            0.20473931910679985,
+            0.3182519368916756
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.460832505740465,
+          "ci": [
+            2.0549066790355726,
+            2.8347706645192665
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.79648148148148,
+          "ci": [
+            33.617222222222225,
+            33.99445601851851
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9517755934591754,
+          "ci": [
+            0.9473268706440037,
+            0.9565250764115659
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 147.353,
+          "ci": [
+            136.74646250000004,
+            158.15558750000002
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008083927237413257,
+          "ci": [
+            0.007478770683108525,
+            0.008703880678842821
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 8.728796296296293,
+          "ci": [
+            8.042942129629628,
+            9.41009259259259
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.9,
+          "ci": [
+            1.65,
+            2.1
+          ],
+          "n": 20
+        }
+      },
+      "s64_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.2559334941550697,
+          "ci": [
+            0.20473931910679985,
+            0.3182519368916756
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.460832505740465,
+          "ci": [
+            2.0549066790355726,
+            2.8347706645192665
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.79648148148148,
+          "ci": [
+            33.617222222222225,
+            33.99445601851851
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9517755934591754,
+          "ci": [
+            0.9473268706440037,
+            0.9565250764115659
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 147.353,
+          "ci": [
+            136.74646250000004,
+            158.15558750000002
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008083927237413257,
+          "ci": [
+            0.007478770683108525,
+            0.008703880678842821
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 8.728796296296293,
+          "ci": [
+            8.042942129629628,
+            9.41009259259259
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.9,
+          "ci": [
+            1.65,
+            2.1
+          ],
+          "n": 20
+        }
+      },
+      "s72_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.23673343438019595,
+          "ci": [
+            0.1982747342669178,
+            0.28317342752930397
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.7637395823315507,
+          "ci": [
+            2.3703401270768993,
+            3.0997391899752165
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.67685185185185,
+          "ci": [
+            33.51175694444445,
+            33.85981712962964
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9484410726447269,
+          "ci": [
+            0.9447753067060783,
+            0.9525368428702459
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 132.67000000000002,
+          "ci": [
+            126.15247500000001,
+            140.47658750000002
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.007303230676573907,
+          "ci": [
+            0.006919897039285892,
+            0.007767173718411022
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.50175925925926,
+          "ci": [
+            8.866729166666667,
+            10.101034722222222
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s72_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.23673343438019595,
+          "ci": [
+            0.1982747342669178,
+            0.28317342752930397
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.7637395823315507,
+          "ci": [
+            2.3703401270768993,
+            3.0997391899752165
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.67685185185185,
+          "ci": [
+            33.51175694444445,
+            33.85981712962964
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9484410726447269,
+          "ci": [
+            0.9447753067060783,
+            0.9525368428702459
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 132.67000000000002,
+          "ci": [
+            126.15247500000001,
+            140.47658750000002
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.007303230676573907,
+          "ci": [
+            0.006919897039285892,
+            0.007767173718411022
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.50175925925926,
+          "ci": [
+            8.866729166666667,
+            10.101034722222222
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s80_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.26966995595913645,
+          "ci": [
+            0.17545398250664102,
+            0.3864975923273563
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.3754814781820244,
+          "ci": [
+            2.087930505893763,
+            2.653057572533988
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.290925925925926,
+          "ci": [
+            33.137592592592604,
+            33.461851851851854
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9375165054117682,
+          "ci": [
+            0.9343982344028973,
+            0.9410437153791192
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 176.452,
+          "ci": [
+            168.48147500000005,
+            182.006525
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.009814910871530367,
+          "ci": [
+            0.009375024844035433,
+            0.010129974751285029
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 11.184537037037035,
+          "ci": [
+            10.481567129629628,
+            11.875856481481483
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s80_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.26966995595913645,
+          "ci": [
+            0.17545398250664102,
+            0.3864975923273563
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.3754814781820244,
+          "ci": [
+            2.087930505893763,
+            2.653057572533988
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.290925925925926,
+          "ci": [
+            33.137592592592604,
+            33.461851851851854
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9375165054117682,
+          "ci": [
+            0.9343982344028973,
+            0.9410437153791192
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 176.452,
+          "ci": [
+            168.48147500000005,
+            182.006525
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.009814910871530367,
+          "ci": [
+            0.009375024844035433,
+            0.010129974751285029
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 11.184537037037035,
+          "ci": [
+            10.481567129629628,
+            11.875856481481483
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s88_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.22295570287976826,
+          "ci": [
+            0.188114342558764,
+            0.26237086752703126
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.381395058146997,
+          "ci": [
+            2.123430011718932,
+            2.6157703235529106
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.615,
+          "ci": [
+            33.45850462962963,
+            33.79584490740741
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9466539210407561,
+          "ci": [
+            0.9433747418709105,
+            0.9505171816026386
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 142.22250000000003,
+          "ci": [
+            133.7375,
+            152.5335375
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.007843580015160428,
+          "ci": [
+            0.007336881261794536,
+            0.008435793753803888
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.468148148148149,
+          "ci": [
+            8.852726851851852,
+            10.063613425925926
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s88_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.22295570287976826,
+          "ci": [
+            0.188114342558764,
+            0.26237086752703126
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.381395058146997,
+          "ci": [
+            2.123430011718932,
+            2.6157703235529106
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.615,
+          "ci": [
+            33.45850462962963,
+            33.79584490740741
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9466539210407561,
+          "ci": [
+            0.9433747418709105,
+            0.9505171816026386
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 142.22250000000003,
+          "ci": [
+            133.7375,
+            152.5335375
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.007843580015160428,
+          "ci": [
+            0.007336881261794536,
+            0.008435793753803888
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.468148148148149,
+          "ci": [
+            8.852726851851852,
+            10.063613425925926
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s96_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.29281129621733604,
+          "ci": [
+            0.2188030997441352,
+            0.37242099210441054
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.7587434171607352,
+          "ci": [
+            2.535084752741024,
+            2.9747932446493515
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.6525925925926,
+          "ci": [
+            33.50092592592593,
+            33.83546759259259
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9475799397535607,
+          "ci": [
+            0.9441106585285184,
+            0.951778658646654
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 160.43300000000002,
+          "ci": [
+            149.496325,
+            171.30751249999997
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008839899650880194,
+          "ci": [
+            0.008204026279604034,
+            0.009465129022884993
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.689999999999998,
+          "ci": [
+            9.034956018518518,
+            10.310196759259258
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.9,
+          "ci": [
+            1.6,
+            2.2
+          ],
+          "n": 20
+        }
+      },
+      "s96_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.29281129621733604,
+          "ci": [
+            0.2188030997441352,
+            0.37242099210441054
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.7587434171607352,
+          "ci": [
+            2.535084752741024,
+            2.9747932446493515
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.6525925925926,
+          "ci": [
+            33.50092592592593,
+            33.83546759259259
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9475799397535607,
+          "ci": [
+            0.9441106585285184,
+            0.951778658646654
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 160.43300000000002,
+          "ci": [
+            149.496325,
+            171.30751249999997
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008839899650880194,
+          "ci": [
+            0.008204026279604034,
+            0.009465129022884993
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.689999999999998,
+          "ci": [
+            9.034956018518518,
+            10.310196759259258
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.9,
+          "ci": [
+            1.6,
+            2.2
+          ],
+          "n": 20
+        }
+      },
+      "s104_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.593169668475479,
+          "ci": [
+            0.25716868250973623,
+            1.0323218214511647
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 1.984105875768552,
+          "ci": [
+            1.5507002252833317,
+            2.437304625282176
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.01722222222222,
+          "ci": [
+            32.876201388888894,
+            33.18055787037037
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9292762773182721,
+          "ci": [
+            0.9268774299071644,
+            0.9323168296297591
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 178.612,
+          "ci": [
+            173.04985000000005,
+            181.72050000000004
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.010019373125762423,
+          "ci": [
+            0.009694689393269016,
+            0.010205793157223668
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 12.951296296296297,
+          "ci": [
+            11.957381944444442,
+            14.08574537037037
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.6,
+          "ci": [
+            1.25,
+            1.95
+          ],
+          "n": 20
+        }
+      },
+      "s104_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.593169668475479,
+          "ci": [
+            0.25716868250973623,
+            1.0323218214511647
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 1.984105875768552,
+          "ci": [
+            1.5507002252833317,
+            2.437304625282176
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.01722222222222,
+          "ci": [
+            32.876201388888894,
+            33.18055787037037
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9292762773182721,
+          "ci": [
+            0.9268774299071644,
+            0.9323168296297591
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 178.612,
+          "ci": [
+            173.04985000000005,
+            181.72050000000004
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.010019373125762423,
+          "ci": [
+            0.009694689393269016,
+            0.010205793157223668
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 12.951296296296297,
+          "ci": [
+            11.957381944444442,
+            14.08574537037037
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.6,
+          "ci": [
+            1.25,
+            1.95
+          ],
+          "n": 20
+        }
+      },
+      "s112_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.2706638599736025,
+          "ci": [
+            0.18691710449351756,
+            0.36812592162288754
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.3598938342321363,
+          "ci": [
+            2.0694463870248616,
+            2.6745425510138987
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.33962962962963,
+          "ci": [
+            33.19212731481481,
+            33.49454166666666
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9387525875630818,
+          "ci": [
+            0.9355771254535509,
+            0.941872968994892
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 171.40550000000002,
+          "ci": [
+            160.974925,
+            179.64410000000004
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.0095243908918016,
+          "ci": [
+            0.008932152991808384,
+            0.009989565443220546
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 10.928796296296298,
+          "ci": [
+            10.266449074074075,
+            11.685092592592593
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s112_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.2706638599736025,
+          "ci": [
+            0.18691710449351756,
+            0.36812592162288754
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.3598938342321363,
+          "ci": [
+            2.0694463870248616,
+            2.6745425510138987
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.33962962962963,
+          "ci": [
+            33.19212731481481,
+            33.49454166666666
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9387525875630818,
+          "ci": [
+            0.9355771254535509,
+            0.941872968994892
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 171.40550000000002,
+          "ci": [
+            160.974925,
+            179.64410000000004
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.0095243908918016,
+          "ci": [
+            0.008932152991808384,
+            0.009989565443220546
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 10.928796296296298,
+          "ci": [
+            10.266449074074075,
+            11.685092592592593
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s120_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.24249710214042483,
+          "ci": [
+            0.19102083178945498,
+            0.3002494033087482
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.4998995155069195,
+          "ci": [
+            2.106136285340464,
+            2.8605713825450576
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.4325925925926,
+          "ci": [
+            33.22953703703704,
+            33.656481481481485
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9413686901726359,
+          "ci": [
+            0.9357816591804407,
+            0.9471902322564099
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 158.0845,
+          "ci": [
+            147.096925,
+            168.92754999999997
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008764326381078543,
+          "ci": [
+            0.00810140949437499,
+            0.00938755765744469
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 10.561296296296298,
+          "ci": [
+            9.674976851851852,
+            11.479451388888888
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s120_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.24249710214042483,
+          "ci": [
+            0.19102083178945498,
+            0.3002494033087482
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.4998995155069195,
+          "ci": [
+            2.106136285340464,
+            2.8605713825450576
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.4325925925926,
+          "ci": [
+            33.22953703703704,
+            33.656481481481485
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9413686901726359,
+          "ci": [
+            0.9357816591804407,
+            0.9471902322564099
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 158.0845,
+          "ci": [
+            147.096925,
+            168.92754999999997
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008764326381078543,
+          "ci": [
+            0.00810140949437499,
+            0.00938755765744469
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 10.561296296296298,
+          "ci": [
+            9.674976851851852,
+            11.479451388888888
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s128_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.31010781469718846,
+          "ci": [
+            0.20893905557203113,
+            0.4213097117678516
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.698128720625856,
+          "ci": [
+            2.281091944564608,
+            3.081991596622316
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.58972222222222,
+          "ci": [
+            33.43629166666666,
+            33.775375
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9459285583860317,
+          "ci": [
+            0.9423638153093421,
+            0.9502375817640928
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 169.82850000000002,
+          "ci": [
+            159.53636250000002,
+            178.78605
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.009369558987370841,
+          "ci": [
+            0.008786769748265278,
+            0.009888046790425634
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.98175925925926,
+          "ci": [
+            9.29192361111111,
+            10.658712962962964
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s128_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.31010781469718846,
+          "ci": [
+            0.20893905557203113,
+            0.4213097117678516
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.698128720625856,
+          "ci": [
+            2.281091944564608,
+            3.081991596622316
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.58972222222222,
+          "ci": [
+            33.43629166666666,
+            33.775375
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9459285583860317,
+          "ci": [
+            0.9423638153093421,
+            0.9502375817640928
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 169.82850000000002,
+          "ci": [
+            159.53636250000002,
+            178.78605
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.009369558987370841,
+          "ci": [
+            0.008786769748265278,
+            0.009888046790425634
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.98175925925926,
+          "ci": [
+            9.29192361111111,
+            10.658712962962964
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s136_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.27279899001372526,
+          "ci": [
+            0.18897454790196233,
+            0.36747229464224934
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.9257305601853925,
+          "ci": [
+            2.526980214938338,
+            3.3124546080913495
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.16444444444444,
+          "ci": [
+            33.00656944444444,
+            33.33685879629629
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9338015368210127,
+          "ci": [
+            0.9304958491515192,
+            0.93760564479295
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 168.62050000000002,
+          "ci": [
+            157.93497500000004,
+            177.222325
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.009417022600383565,
+          "ci": [
+            0.008815717191404756,
+            0.009906882567642217
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 12.13564814814815,
+          "ci": [
+            11.468578703703702,
+            12.81296759259259
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.9,
+          "ci": [
+            1.6,
+            2.2
+          ],
+          "n": 20
+        }
+      },
+      "s136_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.27279899001372526,
+          "ci": [
+            0.18897454790196233,
+            0.36747229464224934
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.9257305601853925,
+          "ci": [
+            2.526980214938338,
+            3.3124546080913495
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.16444444444444,
+          "ci": [
+            33.00656944444444,
+            33.33685879629629
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9338015368210127,
+          "ci": [
+            0.9304958491515192,
+            0.93760564479295
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 168.62050000000002,
+          "ci": [
+            157.93497500000004,
+            177.222325
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.009417022600383565,
+          "ci": [
+            0.008815717191404756,
+            0.009906882567642217
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 12.13564814814815,
+          "ci": [
+            11.468578703703702,
+            12.81296759259259
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.9,
+          "ci": [
+            1.6,
+            2.2
+          ],
+          "n": 20
+        }
+      },
+      "s144_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.23962520906278076,
+          "ci": [
+            0.19537821725499588,
+            0.2888434574183799
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.5071264298514135,
+          "ci": [
+            2.164713519644732,
+            2.8436573404240177
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.69314814814815,
+          "ci": [
+            33.53101157407408,
+            33.87380092592593
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9487963483928791,
+          "ci": [
+            0.945386883400461,
+            0.9527700075240862
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 144.55450000000002,
+          "ci": [
+            134.10750000000002,
+            155.25701250000003
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.007952535762419504,
+          "ci": [
+            0.007362102626990205,
+            0.008564326102749724
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.228518518518518,
+          "ci": [
+            8.634252314814812,
+            9.778624999999998
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s144_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.23962520906278076,
+          "ci": [
+            0.19537821725499588,
+            0.2888434574183799
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.5071264298514135,
+          "ci": [
+            2.164713519644732,
+            2.8436573404240177
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.69314814814815,
+          "ci": [
+            33.53101157407408,
+            33.87380092592593
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9487963483928791,
+          "ci": [
+            0.945386883400461,
+            0.9527700075240862
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 144.55450000000002,
+          "ci": [
+            134.10750000000002,
+            155.25701250000003
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.007952535762419504,
+          "ci": [
+            0.007362102626990205,
+            0.008564326102749724
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.228518518518518,
+          "ci": [
+            8.634252314814812,
+            9.778624999999998
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s152_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.24737686514367482,
+          "ci": [
+            0.19349964869404496,
+            0.3092077027139875
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.661911369308401,
+          "ci": [
+            2.2594127026548696,
+            3.019150269093666
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.65574074074074,
+          "ci": [
+            33.4986087962963,
+            33.83685185185185
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9477635485785145,
+          "ci": [
+            0.9442081498332486,
+            0.9518810527288984
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 157.72100000000003,
+          "ci": [
+            146.80045000000004,
+            168.67851250000004
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008686581816216841,
+          "ci": [
+            0.008056484944070928,
+            0.009312285039682162
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.428425925925927,
+          "ci": [
+            8.78953240740741,
+            10.053622685185186
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s152_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.24737686514367482,
+          "ci": [
+            0.19349964869404496,
+            0.3092077027139875
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.661911369308401,
+          "ci": [
+            2.2594127026548696,
+            3.019150269093666
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 33.65574074074074,
+          "ci": [
+            33.4986087962963,
+            33.83685185185185
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9477635485785145,
+          "ci": [
+            0.9442081498332486,
+            0.9518810527288984
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 157.72100000000003,
+          "ci": [
+            146.80045000000004,
+            168.67851250000004
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.008686581816216841,
+          "ci": [
+            0.008056484944070928,
+            0.009312285039682162
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 9.428425925925927,
+          "ci": [
+            8.78953240740741,
+            10.053622685185186
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.95,
+          "ci": [
+            1.65,
+            2.25
+          ],
+          "n": 20
+        }
+      },
+      "s160_r0_threshold": {
+        "latency_p95_s": {
+          "mean": 0.23984670129132363,
+          "ci": [
+            0.199536845719965,
+            0.2835529179488735
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.643569194604868,
+          "ci": [
+            2.3616422068444196,
+            2.897666241360026
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 34.015648148148145,
+          "ci": [
+            33.837680555555565,
+            34.20954166666667
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9579072432390353,
+          "ci": [
+            0.9537051926868799,
+            0.9622430108458291
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 144.5225,
+          "ci": [
+            134.066875,
+            155.20811250000003
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.00787689881959111,
+          "ci": [
+            0.007292241584811745,
+            0.00848719860159758
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 7.617685185185185,
+          "ci": [
+            6.948604166666667,
+            8.325789351851851
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.9,
+          "ci": [
+            1.6,
+            2.2
+          ],
+          "n": 20
+        }
+      },
+      "s160_r0_selfreplay": {
+        "latency_p95_s": {
+          "mean": 0.23984670129132363,
+          "ci": [
+            0.199536845719965,
+            0.2835529179488735
+          ],
+          "n": 20
+        },
+        "latency_p99_s": {
+          "mean": 2.643569194604868,
+          "ci": [
+            2.3616422068444196,
+            2.897666241360026
+          ],
+          "n": 20
+        },
+        "successful_rps": {
+          "mean": 34.015648148148145,
+          "ci": [
+            33.837680555555565,
+            34.20954166666667
+          ],
+          "n": 20
+        },
+        "success_rate": {
+          "mean": 0.9579072432390353,
+          "ci": [
+            0.9537051926868799,
+            0.9622430108458291
+          ],
+          "n": 20
+        },
+        "cost_total": {
+          "mean": 144.5225,
+          "ci": [
+            134.066875,
+            155.20811250000003
+          ],
+          "n": 20
+        },
+        "cost_per_successful_request": {
+          "mean": 0.00787689881959111,
+          "ci": [
+            0.007292241584811745,
+            0.00848719860159758
+          ],
+          "n": 20
+        },
+        "queue_backlog_mean": {
+          "mean": 7.617685185185185,
+          "ci": [
+            6.948604166666667,
+            8.325789351851851
+          ],
+          "n": 20
+        },
+        "scaling_oscillations": {
+          "mean": 1.9,
+          "ci": [
+            1.6,
+            2.2
+          ],
+          "n": 20
+        }
+      }
+    }
+  },
+  "comparisons": [],
+  "pareto": [
+    {
+      "scenario": "worker_failures",
+      "strategy": "s40_r0_threshold",
+      "mean_cost_total": 152.5765,
+      "mean_latency_p95_s": 0.22533984964513035,
+      "mean_success_rate": 0.943781876930941,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s40_r0_selfreplay",
+      "mean_cost_total": 152.5765,
+      "mean_latency_p95_s": 0.22533984964513035,
+      "mean_success_rate": 0.943781876930941,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s48_r0_threshold",
+      "mean_cost_total": 160.52900000000002,
+      "mean_latency_p95_s": 0.26414436011240194,
+      "mean_success_rate": 0.9436978490730612,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s48_r0_selfreplay",
+      "mean_cost_total": 160.52900000000002,
+      "mean_latency_p95_s": 0.26414436011240194,
+      "mean_success_rate": 0.9436978490730612,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s56_r0_threshold",
+      "mean_cost_total": 174.1165,
+      "mean_latency_p95_s": 0.31276568731735865,
+      "mean_success_rate": 0.9498299576733521,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s56_r0_selfreplay",
+      "mean_cost_total": 174.1165,
+      "mean_latency_p95_s": 0.31276568731735865,
+      "mean_success_rate": 0.9498299576733521,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s64_r0_threshold",
+      "mean_cost_total": 147.353,
+      "mean_latency_p95_s": 0.2559334941550697,
+      "mean_success_rate": 0.9517755934591754,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s64_r0_selfreplay",
+      "mean_cost_total": 147.353,
+      "mean_latency_p95_s": 0.2559334941550697,
+      "mean_success_rate": 0.9517755934591754,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s72_r0_threshold",
+      "mean_cost_total": 132.67000000000002,
+      "mean_latency_p95_s": 0.23673343438019595,
+      "mean_success_rate": 0.9484410726447269,
+      "pareto_optimal": true
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s72_r0_selfreplay",
+      "mean_cost_total": 132.67000000000002,
+      "mean_latency_p95_s": 0.23673343438019595,
+      "mean_success_rate": 0.9484410726447269,
+      "pareto_optimal": true
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s80_r0_threshold",
+      "mean_cost_total": 176.452,
+      "mean_latency_p95_s": 0.26966995595913645,
+      "mean_success_rate": 0.9375165054117682,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s80_r0_selfreplay",
+      "mean_cost_total": 176.452,
+      "mean_latency_p95_s": 0.26966995595913645,
+      "mean_success_rate": 0.9375165054117682,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s88_r0_threshold",
+      "mean_cost_total": 142.22250000000003,
+      "mean_latency_p95_s": 0.22295570287976826,
+      "mean_success_rate": 0.9466539210407561,
+      "pareto_optimal": true
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s88_r0_selfreplay",
+      "mean_cost_total": 142.22250000000003,
+      "mean_latency_p95_s": 0.22295570287976826,
+      "mean_success_rate": 0.9466539210407561,
+      "pareto_optimal": true
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s96_r0_threshold",
+      "mean_cost_total": 160.43300000000002,
+      "mean_latency_p95_s": 0.29281129621733604,
+      "mean_success_rate": 0.9475799397535607,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s96_r0_selfreplay",
+      "mean_cost_total": 160.43300000000002,
+      "mean_latency_p95_s": 0.29281129621733604,
+      "mean_success_rate": 0.9475799397535607,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s104_r0_threshold",
+      "mean_cost_total": 178.612,
+      "mean_latency_p95_s": 0.593169668475479,
+      "mean_success_rate": 0.9292762773182721,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s104_r0_selfreplay",
+      "mean_cost_total": 178.612,
+      "mean_latency_p95_s": 0.593169668475479,
+      "mean_success_rate": 0.9292762773182721,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s112_r0_threshold",
+      "mean_cost_total": 171.40550000000002,
+      "mean_latency_p95_s": 0.2706638599736025,
+      "mean_success_rate": 0.9387525875630818,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s112_r0_selfreplay",
+      "mean_cost_total": 171.40550000000002,
+      "mean_latency_p95_s": 0.2706638599736025,
+      "mean_success_rate": 0.9387525875630818,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s120_r0_threshold",
+      "mean_cost_total": 158.0845,
+      "mean_latency_p95_s": 0.24249710214042483,
+      "mean_success_rate": 0.9413686901726359,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s120_r0_selfreplay",
+      "mean_cost_total": 158.0845,
+      "mean_latency_p95_s": 0.24249710214042483,
+      "mean_success_rate": 0.9413686901726359,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s128_r0_threshold",
+      "mean_cost_total": 169.82850000000002,
+      "mean_latency_p95_s": 0.31010781469718846,
+      "mean_success_rate": 0.9459285583860317,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s128_r0_selfreplay",
+      "mean_cost_total": 169.82850000000002,
+      "mean_latency_p95_s": 0.31010781469718846,
+      "mean_success_rate": 0.9459285583860317,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s136_r0_threshold",
+      "mean_cost_total": 168.62050000000002,
+      "mean_latency_p95_s": 0.27279899001372526,
+      "mean_success_rate": 0.9338015368210127,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s136_r0_selfreplay",
+      "mean_cost_total": 168.62050000000002,
+      "mean_latency_p95_s": 0.27279899001372526,
+      "mean_success_rate": 0.9338015368210127,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s144_r0_threshold",
+      "mean_cost_total": 144.55450000000002,
+      "mean_latency_p95_s": 0.23962520906278076,
+      "mean_success_rate": 0.9487963483928791,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s144_r0_selfreplay",
+      "mean_cost_total": 144.55450000000002,
+      "mean_latency_p95_s": 0.23962520906278076,
+      "mean_success_rate": 0.9487963483928791,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s152_r0_threshold",
+      "mean_cost_total": 157.72100000000003,
+      "mean_latency_p95_s": 0.24737686514367482,
+      "mean_success_rate": 0.9477635485785145,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s152_r0_selfreplay",
+      "mean_cost_total": 157.72100000000003,
+      "mean_latency_p95_s": 0.24737686514367482,
+      "mean_success_rate": 0.9477635485785145,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s160_r0_threshold",
+      "mean_cost_total": 144.5225,
+      "mean_latency_p95_s": 0.23984670129132363,
+      "mean_success_rate": 0.9579072432390353,
+      "pareto_optimal": false
+    },
+    {
+      "scenario": "worker_failures",
+      "strategy": "s160_r0_selfreplay",
+      "mean_cost_total": 144.5225,
+      "mean_latency_p95_s": 0.23984670129132363,
+      "mean_success_rate": 0.9579072432390353,
+      "pareto_optimal": false
+    }
+  ]
+}

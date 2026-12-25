@@ -1,0 +1,102 @@
+name: traffic_burst
+duration_s: 600
+warmup_s: 60
+drain_s: 30
+pools:
+  cpu:
+    slots: 8
+    base_service_s: 0.3
+    complexity_service_s: 0.1
+    cost_per_s: 0.01
+    memory_mb: 8000
+    quality_degradation: 0.0
+    initial_workers: 1
+  gpu:
+    slots: 4
+    base_service_s: 0.05
+    complexity_service_s: 0.1
+    cost_per_s: 0.1
+    memory_mb: 16000
+    quality_degradation: 0.0
+    initial_workers: 1
+  quantized:
+    slots: 6
+    base_service_s: 0.1
+    complexity_service_s: 0.1
+    cost_per_s: 0.02
+    memory_mb: 8000
+    quality_degradation: 0.05
+    initial_workers: 1
+models:
+  model_tiny:
+    size_mb: 500
+    load_time_s: 0.05
+  model_medium:
+    size_mb: 3000
+    load_time_s: 0.5
+  model_large:
+    size_mb: 7000
+    load_time_s: 3.0
+  default:
+    size_mb: 1000
+    load_time_s: 0.2
+lifecycle:
+  provisioning_s:
+    dist: constant
+    value: 30
+  warming_s: 15
+  provisioning_failure_probability: 0.0
+  provisioning_timeout_s: 180
+  spawn_cooldown_s: 30
+  max_spawns_per_decision: 1
+  max_workers_per_pool: 10
+  min_workers_per_pool: 0
+  heartbeat_interval_s: 5
+  heartbeat_timeout_s: 15
+  cold_start_multiplier: 1.0
+request:
+  timeout_s: 5.0
+  max_queue_per_pool: 1000
+cost:
+  unit: modeled cost units (CU)
+  spawn_cost: 1.0
+  provisioning_cost_fraction: 1.0
+workload:
+  base_rate: 25.0
+  complexity:
+  - 0.1
+  - 0.9
+  popularity:
+    model_tiny: 0.5
+    model_medium: 0.3
+    model_large: 0.1
+    default: 0.1
+  popularity_shifts: []
+  rate_profile:
+  - type: burst
+    start_s: 120
+    duration_s: 15
+    multiplier: 4.0
+  - type: burst
+    start_s: 220
+    duration_s: 90
+    multiplier: 3.0
+  - type: drop
+    start_s: 340
+    duration_s: 40
+    multiplier: 0.3
+  - type: repeated_burst
+    start_s: 420
+    period_s: 45
+    count: 3
+    duration_s: 12
+    multiplier: 3.5
+failures:
+  request_error_probability: 0.005
+  random_crash_rate_per_worker_hour: 0.0
+  events: []
+  auto_restart: true
+  restart_delay_s: 10
+control:
+  decision_interval_s: 1
+family: burst
